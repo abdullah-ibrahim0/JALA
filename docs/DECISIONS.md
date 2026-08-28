@@ -1,0 +1,101 @@
+# Decisions
+
+One entry per real decision: what was chosen, the rejected alternatives, and why.
+
+---
+
+## D-001 — Framework: Next.js (App Router)
+
+**Chosen:** Next.js 15, App Router, TypeScript strict, React Server Components where they fit.
+
+**Rejected:**
+- **Vite + React SPA** — client rendering can't set `<html lang dir>` before first paint without per-locale entry HTML or a prerender step, and SEO on ~500–2000 product pages would depend on bolted-on prerendering. Solving both well means rebuilding half of what Next.js ships.
+- **Astro** — excellent for the catalog pages, but the cart/checkout/admin surfaces are deeply interactive; we'd run a React SPA inside islands anyway and lose the single-mental-model benefit.
+- **Remix / React Router 7 framework mode** — viable, but no built-in image optimization pipeline and weaker ISR story for a large catalog; Next's `next/image` + ISR directly serves the LCP and SEO budgets in BRIEF §12.
+
+**Why in one sentence:** server-rendered `dir`/`lang` before first paint, indexable per-locale product pages, and a built-in image pipeline are three brief requirements Next.js satisfies out of the box and the alternatives make us hand-build.
+
+## D-002 — Skill install route: npm CLI (`uipro init`), not the plugin marketplace
+
+**Chosen:** `ui-ux-pro-max-cli` v2.15.0 → `.claude/skills/ui-ux-pro-max`, committed to the repo.
+
+**Rejected:** the marketplace route (`/plugin install …`) — it's an interactive Claude Code command the agent cannot execute; the brief sanctions the CLI fallback.
+
+**Note:** v2.15.0 has no `references/quick-reference.md` / `references/pro-rules.md` as the brief describes. Their content now lives in `SKILL.md` (Quick Reference + Pre-Delivery Checklist sections) and `data/ux-guidelines.csv`. Read and adopted as the equivalent. On this Windows machine the runner is `python`, not `python3`.
+
+## D-003 — Store identity
+
+**Chosen:** **JALA / جالا** (owner-provided, 2026-08-28). Happy accident: it echoes Arabic جلاء ("clarity, polish") — the copy voice can lean on that. Name lives in `settings` (DB), design tokens, and i18n message files only — a rename is a settings edit, not a codebase sweep.
+
+*(Superseded: an earlier mock "Nadara" was chosen before the owner supplied the real name; never shipped anywhere.)*
+
+## D-004 — Supabase client key: new-format publishable key
+
+**Chosen:** `sb_publishable_…` key as the browser client key, stored in `.env.local` (never committed). The legacy anon JWT the owner also supplied is recorded there as fallback but unused.
+
+**Rejected:** legacy anon JWT as primary — Supabase is migrating away from JWT-shaped anon keys; the publishable key is revocable independently and is the documented forward path.
+
+## D-005 — Items the owner deferred to me
+
+- **Free-shipping threshold:** seeded at **LE 1,500** in `settings`; admin-editable, announcement bar reads it live. Rejected hardcoding (owner would need a deploy) and leaving null (announcement bar logic would need a special case for a value that will always exist).
+- **Arabic copy:** written by me — MSA leaning Egyptian retail register, sentence case equivalents, no machine-translation dumps. Product names stay **English-only** per owner instruction (`name_ar` reserved for real Arabic names, per brief §13.10 — no transliterations).
+- **Contact number:** `01012398333` (+20 10 1239 8333) for consultation phone, WhatsApp (`wa.me/201012398333`), and wallet numbers. InstaPay handle mocked as `jala@instapay` until the real one exists.
+
+## D-006 — Brand list (owner-provided, 2026-08-28): K-beauty store
+
+The owner's 29-name list is almost entirely Korean skincare. **Positioning is therefore K-beauty–first premium**, which feeds the design queries, category taxonomy, and copy voice. Names normalized from WhatsApp spellings to registered brand names:
+
+| As given | Seeded as |
+|---|---|
+| Celimax | celimax |
+| Cosrex | COSRX |
+| Tirtir | TIRTIR |
+| Arencia | Arencia |
+| Anua | Anua |
+| Beauty of jeason | Beauty of Joseon |
+| Medicube | medicube |
+| Haru haru | Haruharu Wonder |
+| Isntree | Isntree |
+| Some by mi | SOME BY MI |
+| Axis -y | AXIS-Y |
+| Farmstay | FARMSTAY |
+| torriden | Torriden |
+| Dr althea | Dr. Althea |
+| Roundlab | ROUND LAB |
+| Tocobo | TOCOBO |
+| I'm from | I'm from |
+| Pourito | PURITO |
+| Mixsoon | mixsoon |
+| Poula choice | Paula's Choice |
+| Glow recipe | Glow Recipe |
+| Numbuzin | numbuzin |
+| Eqqual berry | EQQUALBERRY |
+| Mary and may | MARY&MAY |
+
+**Flagged for owner confirmation** (seeded as written, marked unverified in the DB row):
+- "Centella" — probably SKIN1004 (Madagascar Centella line), possibly Centellian24. Seeded as SKIN1004 with `search_aliases: ['Centella']` pending confirmation.
+- "Epii" — no confident match (Epimax? a Korean brand I can't identify?). Seeded as given.
+- "Seoul 1988" — no confident match. Seeded as given.
+- "Tresia" — no confident match (TREESIA?). Seeded as given.
+
+Logos: downloaded locally from official sources per brief §8.5 during the storefront phase; wordmark fallback in the display face where no clean official asset exists.
+
+## D-007 — Admin page overrides live under the admin slug
+
+Brief §3.2 lists the `admin-orders` page override under the storefront project slug, but also mandates a separate admin design-system pass with its own slug. Generating `admin-orders` under the **admin** slug — retrieval reads the admin MASTER when building admin pages, so the override must live where retrieval looks. Deviation noted here per the brief's "say so" rule.
+
+## D-008 — Design system: skill output reconciled against the brand photo
+
+**Chosen:** owner-sampled palette (magenta `#C81169` CTA + blush `#F2ABCE`/`#FDF2F7`
+atmosphere), Cormorant + Reem Kufi display, IBM Plex Sans + IBM Plex Sans Arabic body,
+custom "Blush Editorial" style. Full rationale, contrast audit, and self-critique in
+`docs/DESIGN-PLAN.md`; both `design-system/*/MASTER.md` files edited in place with a
+changelog note (no `--force` — the persisted files were amended, not regenerated).
+
+**Rejected:**
+- Skill's dark+gold "E-commerce Luxury" palette — template answer, ignores the brand photo the owner explicitly designated as the color source.
+- Skill's pink+lavender beauty palette — lavender accent drifts toward the banned purple-pink territory (it did validate our `#FDF2F7` surface tint independently).
+- "Liquid Glass" style — skill's own metadata scopes it to Apple system chrome; blur costs frames on mid-range Android; §4.4 bans glass floats.
+- Cormorant+Montserrat pairing — Montserrat has no Arabic sibling; Plex Sans/Plex Arabic are foundry siblings, which wins §4.2's optical-parity requirement.
+- Admin dark IoT palette + Fira Code — owner runs a beauty business; admin shares the store palette on light surfaces. Density-8 spacing kept.
+- Product-detail override's WebGL/Three.js recommendation — violates the §12 performance budget.

@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: https://onymmdukvmaxdgsmlhjn.supabase.co
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: RTL gate (no physical direction utilities)
+        run: npm run lint:rtl
+      - name: Unit tests
+        run: npm run test
+      - name: Format check
+        run: npm run format:check
+      - name: Build
+        run: npm run build
+      - name: Service-role key must not exist in the bundle
+        run: |
+          if grep -rIl "service_role" .next/static 2>/dev/null; then
+            echo "::error::service_role found in client bundle" && exit 1
+          fi
+          echo "Bundle clean."
