@@ -1,0 +1,80 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import {
+  getActivePromotions,
+  getProductBySlug,
+  getProductsByBrand,
+  getShippingZones,
+} from "@/features/catalog/api/catalog";
+import { loadSettings } from "@/features/catalog/api/load-settings";
+import { ProductDetail } from "@/features/catalog/components/product-detail";
+import { ProductRail } from "@/features/catalog/components/home-sections";
+import type { Locale } from "@/i18n/routing";
+import { pickLocalized } from "@/shared/lib/localized";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const product = await getProductBySlug(slug).catch(() => null);
+  if (!product) return {};
+  const name = pickLocalized(locale as Locale, product.nameEn, product.nameAr);
+  return {
+    title: `${name} — ${product.brand.nameEn}`,
+    description:
+      pickLocalized(
+        locale as Locale,
+        product.shortDescEn ?? "",
+        product.shortDescAr,
+      ) || undefined,
+    // One canonical Latin slug, per-locale alternates (BRIEF §13.1).
+    alternates: {
+      canonical: `/${locale}/p/${slug}`,
+      languages: { ar: `/ar/p/${slug}`, en: `/en/p/${slug}` },
+    },
+  };
+}
+
+export default async function ProductPage({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}) {
+  const { locale, slug } = await params;
+  setRequestLocale(locale);
+
+  const product = await getProductBySlug(slug).catch(() => null);
+  if (!product) notFound();
+
+  const t = await getTranslations("product");
+  const [promotions, zones, settings, brandProducts] = await Promise.all([
+    getActivePromotions().catch(() => []),
+    getShippingZones().catch(() => []),
+    loadSettings(),
+    getProductsByBrand(product.brandId, 9).catch(() => []),
+  ]);
+
+  const related = brandProducts.filter((p) => p.id !== product.id).slice(0, 8);
+
+  return (
+    <>
+      <ProductDetail
+        product={product}
+        promotions={promotions}
+        zones={zones}
+        whatsappNumber={settings.whatsappNumber}
+      />
+      {related.length > 0 && (
+        <ProductRail
+          title={t("sameBrand", { brand: product.brand.nameEn })}
+          href={`/b/${product.brand.slug}`}
+          products={related}
+          promotions={promotions}
+        />
+      )}
+    </>
+  );
+}

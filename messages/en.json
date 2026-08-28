@@ -58,8 +58,40 @@
     "shopByConcern": "Shop by concern",
     "bundles": "Bundles & sets",
     "productCount": "{count, plural, =0 {No products yet} one {# product} two {# products} few {# products} many {# products} other {# products}}",
-    "heroCta": "Shop bestsellers",
-    "heroDragHint": "Drag to see the change"
+    "heroCta": "Shop best sellers",
+    "heroDragHint": "Drag to see the change",
+    "heroTitle": "Glow you can feel",
+    "heroSubtitle": "Authentic Korean skincare, picked for Egyptian skin and Egyptian weather.",
+    "consultationTitle": "Not sure where to start?",
+    "consultationBody": "Tell us about your skin on WhatsApp and we'll build your routine together — free, no strings.",
+    "consultationCta": "Start the conversation"
+  },
+  "concerns": {
+    "title": "Shop by concern",
+    "acne": "Acne & breakouts",
+    "pigmentation": "Dark spots",
+    "dryness": "Dryness",
+    "aging": "Fine lines",
+    "sensitivity": "Sensitivity",
+    "oiliness": "Oily skin"
+  },
+  "shop": {
+    "title": "All products",
+    "sort": "Sort",
+    "sortNewest": "Newest",
+    "sortPriceLow": "Price: low to high",
+    "sortPriceHigh": "Price: high to low",
+    "empty": "No products here yet",
+    "emptyHint": "Check back soon — new stock lands weekly."
+  },
+  "brandsPage": {
+    "title": "All brands",
+    "searchPlaceholder": "Find a brand"
+  },
+  "offersPage": {
+    "title": "Offers & discounts",
+    "empty": "No live offers right now",
+    "emptyHint": "Follow us — offers drop here first."
   },
   "product": {
     "addToCart": "Add to cart",
