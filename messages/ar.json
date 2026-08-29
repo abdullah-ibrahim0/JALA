@@ -132,7 +132,17 @@
     "addToWishlist": "حفظ في المفضلة",
     "removeFromWishlist": "إزالة من المفضلة",
     "discountBadge": "-{percent}%",
-    "wasPrice": "بدلًا من {price}"
+    "wasPrice": "بدلًا من {price}",
+    "trustAuthentic": "منتجات أصلية 100%",
+    "trustCod": "الدفع عند الاستلام",
+    "trustShipping": "شحن مجاني فوق {amount}",
+    "trustConsult": "استشارة مجانية لبشرتك",
+    "details": "التفاصيل",
+    "forConcern": "المزيد لـ {concern}",
+    "quantity": "الكمية",
+    "gallery": "صورة المنتج {current} من {total}",
+    "inStock": "متوفر",
+    "lowStock": "باقي {count} فقط"
   },
   "cart": {
     "title": "السلة",

@@ -213,7 +213,7 @@ export async function ConcernTiles() {
                 className="group flex flex-col items-center gap-3 rounded-xl border border-blush bg-card px-4 py-6 text-center font-medium transition-all hover:-translate-y-0.5 hover:border-magenta hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring"
               >
                 <span className="flex h-12 w-12 items-center justify-center rounded-full bg-surface-blush text-magenta transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                  <ConcernIcon size={24} aria-hidden="true" />
+                  <ConcernIcon size={26} weight="duotone" aria-hidden="true" />
                 </span>
                 <span className="group-hover:text-magenta">{t(key)}</span>
               </Link>

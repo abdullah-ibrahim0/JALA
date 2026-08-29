@@ -132,7 +132,17 @@
     "addToWishlist": "Save to wishlist",
     "removeFromWishlist": "Remove from wishlist",
     "discountBadge": "-{percent}%",
-    "wasPrice": "Was {price}"
+    "wasPrice": "Was {price}",
+    "trustAuthentic": "100% authentic products",
+    "trustCod": "Cash on delivery",
+    "trustShipping": "Free shipping over {amount}",
+    "trustConsult": "Free skin consultation",
+    "details": "Details",
+    "forConcern": "More for {concern}",
+    "quantity": "Quantity",
+    "gallery": "Product photo {current} of {total}",
+    "inStock": "In stock",
+    "lowStock": "Only {count} left"
   },
   "cart": {
     "title": "Cart",

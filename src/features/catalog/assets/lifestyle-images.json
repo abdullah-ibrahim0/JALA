@@ -1,1 +1,101 @@
-{}
+{
+  "cat-cleanser": {
+    "path": "/lifestyle/cat-cleanser.webp",
+    "squarePath": "/lifestyle/cat-cleanser-sq.webp",
+    "photographer": "Shiny Diamond",
+    "sourcePage": "https://www.pexels.com/photo/woman-holding-pink-round-sponge-3762472/",
+    "sourceUrl": "https://images.pexels.com/photos/3762472/pexels-photo-3762472.jpeg",
+    "license": "Pexels License",
+    "retrievedAt": "2026-08-30",
+    "alt_en": "Smiling woman with clear skin holding a round pink cleansing sponge to her cheek, soft pink studio backdrop",
+    "status": "ok"
+  },
+  "cat-toner": {
+    "path": "/lifestyle/cat-toner.webp",
+    "squarePath": "/lifestyle/cat-toner-sq.webp",
+    "photographer": "SHVETS production",
+    "sourcePage": "https://www.pexels.com/photo/woman-putting-cosmetic-on-with-two-cotton-pads-9775159/",
+    "sourceUrl": "https://images.pexels.com/photos/9775159/pexels-photo-9775159.jpeg",
+    "license": "Pexels License",
+    "retrievedAt": "2026-08-30",
+    "alt_en": "Woman with curly hair in a white robe pressing a cotton pad to each cheek, looking at the camera, pink studio backdrop",
+    "status": "ok"
+  },
+  "cat-serum": {
+    "path": "/lifestyle/cat-serum.webp",
+    "squarePath": "/lifestyle/cat-serum-sq.webp",
+    "photographer": "Pırıl Şahin",
+    "sourcePage": "https://www.pexels.com/photo/close-up-of-woman-applying-face-serum-29752560/",
+    "sourceUrl": "https://images.pexels.com/photos/29752560/pexels-photo-29752560.jpeg",
+    "license": "Pexels License",
+    "retrievedAt": "2026-08-30",
+    "alt_en": "Beauty macro of a woman's eye and glowing cheek with a glass dropper releasing a drop of serum onto the skin",
+    "status": "ok"
+  },
+  "cat-moisturizer": {
+    "path": "/lifestyle/cat-moisturizer.webp",
+    "squarePath": "/lifestyle/cat-moisturizer-sq.webp",
+    "photographer": "Shobhit Bajpai",
+    "sourcePage": "https://www.pexels.com/photo/a-topless-woman-smiling-with-cream-on-her-face-5128003/",
+    "sourceUrl": "https://images.pexels.com/photos/5128003/pexels-photo-5128003.jpeg",
+    "license": "Pexels License",
+    "retrievedAt": "2026-08-30",
+    "alt_en": "Smiling woman with eyes closed and a dab of cream on her cheek, hand raised to her face, pink studio backdrop",
+    "status": "ok"
+  },
+  "cat-sun-care": {
+    "path": "/lifestyle/cat-sun-care.webp",
+    "squarePath": "/lifestyle/cat-sun-care-sq.webp",
+    "photographer": "Polina Tankilevitch",
+    "sourcePage": "https://www.pexels.com/photo/a-woman-putting-makeup-on-her-face-5468716/",
+    "sourceUrl": "https://images.pexels.com/photos/5468716/pexels-photo-5468716.jpeg",
+    "license": "Pexels License",
+    "retrievedAt": "2026-08-30",
+    "alt_en": "Woman in soft sunlight smoothing product onto her cheek with a sponge, light and shadow on a white wall",
+    "status": "ok"
+  },
+  "cat-mask": {
+    "path": "/lifestyle/cat-mask.webp",
+    "squarePath": "/lifestyle/cat-mask-sq.webp",
+    "photographer": "Vlad Deep",
+    "sourcePage": "https://www.pexels.com/photo/beauty-portrait-blonde-woman-applying-cosmetics-face-mask-on-face-16574941/",
+    "sourceUrl": "https://images.pexels.com/photos/16574941/pexels-photo-16574941.jpeg",
+    "license": "Pexels License",
+    "retrievedAt": "2026-08-30",
+    "alt_en": "Smiling blonde woman with eyes closed wearing a white cream face mask, hands resting on her cheeks, light neutral backdrop",
+    "status": "ok"
+  },
+  "cat-eye-lip": {
+    "path": "/lifestyle/cat-eye-lip.webp",
+    "squarePath": "/lifestyle/cat-eye-lip-sq.webp",
+    "photographer": "Nadine Wuchenauer",
+    "sourcePage": "https://www.pexels.com/photo/close-up-photo-of-a-woman-biting-her-lips-6690375/",
+    "sourceUrl": "https://images.pexels.com/photos/6690375/pexels-photo-6690375.jpeg",
+    "license": "Pexels License",
+    "retrievedAt": "2026-08-30",
+    "alt_en": "Beauty macro of a woman's glossy nude lips and smooth skin against a soft pink backdrop",
+    "status": "ok"
+  },
+  "cat-makeup": {
+    "path": "/lifestyle/cat-makeup.webp",
+    "squarePath": "/lifestyle/cat-makeup-sq.webp",
+    "photographer": "pedro furtado",
+    "sourcePage": "https://www.pexels.com/photo/a-woman-with-makeup-brushes-on-her-head-28112150/",
+    "sourceUrl": "https://images.pexels.com/photos/28112150/pexels-photo-28112150.jpeg",
+    "license": "Pexels License",
+    "retrievedAt": "2026-08-30",
+    "alt_en": "Editorial portrait of a woman with glowing skin and glossy lips, makeup brushes held beside her face, beige backdrop",
+    "status": "ok"
+  },
+  "cat-skincare": {
+    "path": "/lifestyle/cat-skincare.webp",
+    "squarePath": "/lifestyle/cat-skincare-sq.webp",
+    "photographer": "Minh Tâm Nguyễn Ngọc",
+    "sourcePage": "https://www.pexels.com/photo/young-beautiful-woman-posing-on-white-studio-background-17236550/",
+    "sourceUrl": "https://images.pexels.com/photos/17236550/pexels-photo-17236550.jpeg",
+    "license": "Pexels License",
+    "retrievedAt": "2026-08-30",
+    "alt_en": "Beauty portrait of a young woman with dewy bare skin resting her hand against her cheek, white studio backdrop",
+    "status": "ok"
+  }
+}

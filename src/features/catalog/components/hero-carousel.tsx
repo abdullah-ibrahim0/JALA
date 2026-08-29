@@ -15,6 +15,7 @@ import {
 import { useDirection } from "@/components/ui/direction";
 import { ShimmerButton } from "@/components/ui/shimmer-button";
 import { useRouter } from "@/i18n/navigation";
+import { WordReveal } from "@/shared/ui/motion/word-reveal";
 import { cn } from "@/lib/utils";
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
@@ -138,7 +139,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
         className="group/hero"
       >
         <CarouselContent className="-ms-0">
-          {slides.map((slide) => {
+          {slides.map((slide, index) => {
             const tone = TONE[slide.tone];
             return (
               <CarouselItem key={slide.key} className="ps-0">
@@ -157,9 +158,16 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                     >
                       {slide.eyebrow}
                     </p>
-                    <h2 className="font-display max-w-lg text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
-                      {slide.title}
-                    </h2>
+                    {index === current ? (
+                      <WordReveal
+                        text={slide.title}
+                        className="font-display max-w-lg text-4xl leading-[1.05] sm:text-5xl lg:text-6xl"
+                      />
+                    ) : (
+                      <h2 className="font-display max-w-lg text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
+                        {slide.title}
+                      </h2>
+                    )}
                     <p className="max-w-md text-base opacity-90 sm:text-lg">
                       {slide.body}
                     </p>

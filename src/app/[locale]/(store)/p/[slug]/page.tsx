@@ -5,8 +5,10 @@ import {
   getActivePromotions,
   getProductBySlug,
   getProductsByBrand,
+  getProductsByConcern,
   getShippingZones,
 } from "@/features/catalog/api/catalog";
+import { SKIN_CONCERNS, type SkinConcern } from "@/features/catalog/types";
 import { loadSettings } from "@/features/catalog/api/load-settings";
 import { ProductDetail } from "@/features/catalog/components/product-detail";
 import { ProductRail } from "@/features/catalog/components/home-sections";
@@ -50,14 +52,25 @@ export default async function ProductPage({
   if (!product) notFound();
 
   const t = await getTranslations("product");
-  const [promotions, zones, settings, brandProducts] = await Promise.all([
-    getActivePromotions().catch(() => []),
-    getShippingZones().catch(() => []),
-    loadSettings(),
-    getProductsByBrand(product.brandId, 9).catch(() => []),
-  ]);
+  const tConcerns = await getTranslations("concerns");
+  const concern = product.skinConcerns.find((c): c is SkinConcern =>
+    SKIN_CONCERNS.includes(c as SkinConcern),
+  );
+  const [promotions, zones, settings, brandProducts, concernProducts] =
+    await Promise.all([
+      getActivePromotions().catch(() => []),
+      getShippingZones().catch(() => []),
+      loadSettings(),
+      getProductsByBrand(product.brandId, 9).catch(() => []),
+      concern
+        ? getProductsByConcern(concern, 9).catch(() => [])
+        : Promise.resolve([]),
+    ]);
 
   const related = brandProducts.filter((p) => p.id !== product.id).slice(0, 8);
+  const sameConcern = concernProducts
+    .filter((p) => p.id !== product.id && !related.some((r) => r.id === p.id))
+    .slice(0, 8);
 
   return (
     <>
@@ -66,7 +79,16 @@ export default async function ProductPage({
         promotions={promotions}
         zones={zones}
         whatsappNumber={settings.whatsappNumber}
+        freeShippingThresholdEgp={settings.freeShippingThresholdEgp}
       />
+      {concern && sameConcern.length > 0 && (
+        <ProductRail
+          title={t("forConcern", { concern: tConcerns(concern) })}
+          href={`/concern/${concern}`}
+          products={sameConcern}
+          promotions={promotions}
+        />
+      )}
       {related.length > 0 && (
         <ProductRail
           title={t("sameBrand", { brand: product.brand.nameEn })}
