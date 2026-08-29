@@ -2,13 +2,14 @@
   "file": "/hero/intro-960.mp4",
   "webm": "/hero/intro-960.webm",
   "poster": "/hero/intro-poster.jpg",
-  "source": "owner-supplied clip (vid2.mp4, 480x752 60fps) — kept at assets/inbox/owner-vid2.mp4, not served",
-  "edit": "re-encoded at native 752px height, 30fps, muted; poster at 1s",
+  "source": "owner-supplied clip (public/vid2.mp4, kept locally at assets/inbox/owner-vid2.mp4)",
   "retrievedAt": "2026-08-29",
-  "previousCandidate": {
+  "edit": "re-encoded at native 752px height, 30fps, muted; poster at 1s",
+  "caveat": "Screen recording with baked-in UI chrome and the caption 'give me 10 days' — a results claim the store cannot substantiate (BRIEF §9). Owner informed; a licensed alternative is recorded below.",
+  "alternative": {
     "sourcePage": "https://www.pexels.com/video/8131891/",
     "creator": "Ron Lach",
     "license": "Pexels License",
-    "note": "licensed alternative if the owner wants higher resolution"
+    "notes": "Vertical 1440x2732 close-up, serum drop on dewy skin, pink backdrop; trim ~2s-14s. Re-download and run the same ffmpeg encode to switch."
   }
 }

@@ -45,14 +45,15 @@ export function WordReveal({
   return (
     <Component ref={ref} className={className}>
       {text.split(" ").map((word, i) => (
-        <span
-          key={`${word}-${i}`}
-          className="inline-block overflow-hidden pb-[0.08em] align-baseline"
-        >
-          <span data-word className="inline-block">
-            {word}
+        // A real space between inline-blocks — whitespace INSIDE an inline-block
+        // is trimmed, which glued the words together.
+        <span key={`${word}-${i}`}>
+          {i > 0 ? " " : null}
+          <span className="inline-block overflow-hidden pb-[0.08em] align-baseline">
+            <span data-word className="inline-block">
+              {word}
+            </span>
           </span>
-          {i < text.split(" ").length - 1 ? " " : ""}
         </span>
       ))}
     </Component>
