@@ -14,12 +14,15 @@ export function ProductImage({
   alt,
   sizes,
   priority = false,
+  zoom = false,
   className,
 }: {
   src: string | null;
   alt: string;
   sizes: string;
   priority?: boolean;
+  /** Subtle scale on the parent `.group` hover — transform only, never layout. */
+  zoom?: boolean;
   className?: string;
 }) {
   const [failed, setFailed] = useState(false);
@@ -38,7 +41,11 @@ export function ProductImage({
           fill
           sizes={sizes}
           priority={priority}
-          className="object-cover"
+          className={cn(
+            "object-cover",
+            zoom &&
+              "transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none",
+          )}
           onError={() => setFailed(true)}
         />
       ) : (

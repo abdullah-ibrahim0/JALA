@@ -99,3 +99,25 @@ changelog note (no `--force` — the persisted files were amended, not regenerat
 - Cormorant+Montserrat pairing — Montserrat has no Arabic sibling; Plex Sans/Plex Arabic are foundry siblings, which wins §4.2's optical-parity requirement.
 - Admin dark IoT palette + Fira Code — owner runs a beauty business; admin shares the store palette on light surfaces. Density-8 spacing kept.
 - Product-detail override's WebGL/Three.js recommendation — violates the §12 performance budget.
+
+## D-009 — Hero reveal built in-house; Aceternity `Compare` rejected after review
+
+**Chosen:** `SkinReveal` (src/features/catalog/components/skin-reveal.tsx): one illustrative photo rendered twice, top layer dulled via CSS filter and clipped to a draggable handle; pointer + touch + keyboard (real `role="slider"`), RTL-aware (before is always the START side), labeled "Illustrative", GSAP nudge skipped under reduced motion.
+
+**Rejected:**
+- **Aceternity UI `Compare`** — installed and read per BRIEF §4.5. It imports a `sparkles` particle component the registry did not ship (build break), adds a second animation library (`motion`) and a second icon family (`@tabler/icons-react`), hardcodes `alt="first image"`, has no keyboard path, and positions with physical `left:`/`clip-path inset` that breaks in RTL. Removed together with both dependencies.
+- **Canvas frame sequence (BRIEF §9's suggestion)** — deferred, not rejected: it needs 16–24 rendered frames of a consented subject or clearly generated imagery; until that asset exists, the two-state reveal delivers the same interaction honestly with one licensed photo. Revisit when real frames are produced.
+
+## D-010 — Brand logos and product photos ship locally, with provenance manifests
+
+**Chosen:** official assets downloaded by `scripts/normalize-logos.mjs` / `scripts/normalize-product-images.mjs` into `public/brands` and `public/products`, normalized (transparent 400×200 logo canvas; 4:5 white packshot canvas), with source URL + retrieval date recorded in `src/features/catalog/assets/*.json`. Resolution order in `features/catalog/api/images.ts`: admin upload in Storage → shipped local asset → wordmark/letter fallback. Seeded placeholder image rows are ignored once a shipped image exists for that product.
+
+**Rejected:**
+- Uploading to Supabase Storage from the build machine — storage writes require a staff session or the service-role key, which never leaves the server; the admin's upload flow remains the way images reach Storage.
+- Waiting for the admin UI before showing any imagery — the owner asked for local assets explicitly, and a store without product photos reads as broken.
+
+## D-011 — Home brand strip is a marquee with a pause control
+
+**Chosen:** Magic UI `Marquee` (read + patched: `paused` prop, reduced-motion auto-pause, repeats hidden from AT) at 55s per cycle, pause-on-hover, reversed in RTL, explicit pause/play button; the full grid lives at /brands.
+
+**Rejected:** a plain scroll strip on the home page (owner feedback: too static for the brand's premium positioning); an auto-rotating offers carousel (BRIEF §8.2 bans it — offers stay a snap rail).

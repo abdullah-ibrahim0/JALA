@@ -5,7 +5,6 @@ import {
   getBrandBySlug,
   getProductsByBrand,
 } from "@/features/catalog/api/catalog";
-import { publicImageUrlClient } from "@/features/catalog/api/images";
 import { BrandLogo } from "@/features/catalog/components/brand-logo";
 import { ProductGrid } from "@/features/catalog/components/product-grid";
 import type { Locale } from "@/i18n/routing";
@@ -32,13 +31,10 @@ export default async function BrandPage({
       <div className="mb-6 flex items-center gap-4">
         <div className="flex h-16 w-28 items-center justify-center rounded-xl border border-border bg-card p-2">
           <BrandLogo
+            slug={brand.slug}
             nameEn={brand.nameEn}
             nameAr={pickLocalized(locale as Locale, brand.nameEn, brand.nameAr)}
-            logoUrl={
-              brand.logoPath
-                ? publicImageUrlClient("brand-logos", brand.logoPath)
-                : null
-            }
+            logoPath={brand.logoPath}
           />
         </div>
         <h1 className="font-display text-3xl font-semibold sm:text-4xl">

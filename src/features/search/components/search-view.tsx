@@ -190,13 +190,10 @@ export function SearchView() {
                     className="flex h-14 w-28 items-center justify-center rounded-xl border border-border bg-card p-2 hover:shadow-md"
                   >
                     <BrandLogo
+                      slug={b.slug}
                       nameEn={b.name_en}
                       nameAr={pickLocalized(locale, b.name_en, b.name_ar)}
-                      logoUrl={
-                        b.logo_path
-                          ? publicImageUrlClient("brand-logos", b.logo_path)
-                          : null
-                      }
+                      logoPath={b.logo_path}
                     />
                   </Link>
                 ))}

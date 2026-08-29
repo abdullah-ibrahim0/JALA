@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { Reveal } from "@/shared/ui/motion/reveal";
 import { toCardData } from "../api/catalog";
 import type { Product, Promotion } from "../types";
 import { ProductCard } from "./product-card";
@@ -38,10 +39,15 @@ export async function ProductGrid({
     .filter((c) => c !== null);
 
   return (
-    <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-4 lg:grid-cols-4">
+    <Reveal
+      stagger
+      className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-4 lg:grid-cols-4"
+    >
       {cards.map((card) => (
-        <ProductCard key={card.product.id} data={card} />
+        <div key={card.product.id} data-reveal-item>
+          <ProductCard data={card} />
+        </div>
       ))}
-    </div>
+    </Reveal>
   );
 }

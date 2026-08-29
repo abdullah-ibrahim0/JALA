@@ -64,7 +64,13 @@
     "heroSubtitle": "Authentic Korean skincare, picked for Egyptian skin and Egyptian weather.",
     "consultationTitle": "Not sure where to start?",
     "consultationBody": "Tell us about your skin on WhatsApp and we'll build your routine together — free, no strings.",
-    "consultationCta": "Start the conversation"
+    "consultationCta": "Start the conversation",
+    "heroBefore": "Before",
+    "heroAfter": "After",
+    "heroSlider": "Compare skin before and after — drag or use arrow keys",
+    "heroImageAlt": "Close-up of healthy, hydrated skin",
+    "marqueePause": "Pause brand strip",
+    "marqueePlay": "Play brand strip"
   },
   "concerns": {
     "title": "Shop by concern",

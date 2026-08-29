@@ -63,6 +63,7 @@ export function ProductCard({ data }: { data: ProductCardData }) {
           <ProductImage
             src={image}
             alt={name}
+            zoom
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
           />
         </Link>
@@ -138,7 +139,7 @@ export function ProductCard({ data }: { data: ProductCardData }) {
           variant="secondary"
           size="sm"
           onClick={quickAdd}
-          className="relative z-10 mt-auto w-full gap-1.5"
+          className="relative z-10 mt-auto w-full gap-1.5 transition-transform active:scale-[0.98]"
         >
           <ShoppingBagOpen size={16} aria-hidden="true" />
           {t("product.addToCart")}

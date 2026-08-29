@@ -1,6 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getBrands } from "@/features/catalog/api/catalog";
-import { publicImageUrlClient } from "@/features/catalog/api/images";
 import { BrandLogo } from "@/features/catalog/components/brand-logo";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -29,17 +28,15 @@ export default async function BrandsPage({
             className="flex h-24 items-center justify-center rounded-xl border border-border bg-card p-4 transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring"
           >
             <BrandLogo
+              slug={brand.slug}
               nameEn={brand.nameEn}
               nameAr={pickLocalized(
                 locale as Locale,
                 brand.nameEn,
                 brand.nameAr,
               )}
-              logoUrl={
-                brand.logoPath
-                  ? publicImageUrlClient("brand-logos", brand.logoPath)
-                  : null
-              }
+              logoPath={brand.logoPath}
+              className="relative block h-12 w-full"
             />
           </Link>
         ))}

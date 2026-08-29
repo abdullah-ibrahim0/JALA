@@ -17,6 +17,7 @@ import {
 } from "@/features/catalog/components/home-sections";
 import { Hero } from "@/features/catalog/components/hero";
 import { whatsappLink } from "@/shared/lib/phone";
+import { Reveal } from "@/shared/ui/motion/reveal";
 import type { Product, Promotion } from "@/features/catalog/types";
 
 const DEFAULT_SECTION_ORDER = [
@@ -119,7 +120,9 @@ export default async function HomePage({
   return (
     <>
       <Hero />
-      {configured.map((key) => sections[key] ?? null)}
+      {configured.map((key) =>
+        sections[key] ? <Reveal key={key}>{sections[key]}</Reveal> : null,
+      )}
     </>
   );
 }

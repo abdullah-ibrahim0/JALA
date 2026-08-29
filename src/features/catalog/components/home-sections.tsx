@@ -2,11 +2,11 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { pickLocalized } from "@/shared/lib/localized";
-import { publicImageUrlClient } from "../api/images";
+import { Reveal } from "@/shared/ui/motion/reveal";
 import type { Brand, Category, Product, Promotion } from "../types";
 import { toCardData } from "../api/catalog";
 import { ProductCard } from "./product-card";
-import { BrandLogo } from "./brand-logo";
+import { BrandMarquee } from "./brand-marquee";
 
 /** Horizontal product rail with scroll-snap; grid on desktop. */
 export async function ProductRail({
@@ -39,16 +39,20 @@ export async function ProductRail({
           {t("seeAll")}
         </Link>
       </div>
-      <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+      <Reveal
+        stagger
+        className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-4"
+      >
         {cards.map((card) => (
           <div
             key={card.product.id}
+            data-reveal-item
             className="w-[44vw] max-w-52 shrink-0 snap-start sm:w-auto sm:max-w-none"
           >
             <ProductCard data={card} />
           </div>
         ))}
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -57,37 +61,32 @@ export async function ProductRail({
 export async function BrandStrip({ brands }: { brands: Brand[] }) {
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations("home");
+  const tc = await getTranslations("common");
   if (brands.length === 0) return null;
 
   return (
     <section className="bg-surface-blush py-8 sm:py-10">
       <div className="mx-auto max-w-6xl px-4">
-        <h2 className="mb-4 font-display text-2xl font-semibold sm:text-3xl">
-          {t("shopByBrand")}
-        </h2>
-        <div
-          className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:thin] sm:mx-0 sm:px-0"
-          role="list"
-        >
-          {brands.map((brand) => (
-            <Link
-              key={brand.id}
-              role="listitem"
-              href={`/b/${brand.slug}`}
-              className="flex h-20 w-32 shrink-0 items-center justify-center rounded-xl border border-border bg-card p-3 transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring"
-            >
-              <BrandLogo
-                nameEn={brand.nameEn}
-                nameAr={pickLocalized(locale, brand.nameEn, brand.nameAr)}
-                logoUrl={
-                  brand.logoPath
-                    ? publicImageUrlClient("brand-logos", brand.logoPath)
-                    : null
-                }
-              />
-            </Link>
-          ))}
+        <div className="mb-4 flex items-baseline justify-between gap-4">
+          <h2 className="font-display text-2xl font-semibold sm:text-3xl">
+            {t("shopByBrand")}
+          </h2>
+          <Link
+            href="/brands"
+            className="me-12 shrink-0 text-sm font-medium text-primary hover:text-primary-pressed"
+          >
+            {tc("seeAll")}
+          </Link>
         </div>
+        <BrandMarquee
+          brands={brands.map((brand) => ({
+            id: brand.id,
+            slug: brand.slug,
+            nameEn: brand.nameEn,
+            nameLocalized: pickLocalized(locale, brand.nameEn, brand.nameAr),
+            logoPath: brand.logoPath,
+          }))}
+        />
       </div>
     </section>
   );

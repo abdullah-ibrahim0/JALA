@@ -4,6 +4,7 @@ import {
   computeEffectivePrice,
   lowestEffectivePrice,
 } from "@/shared/lib/pricing";
+import { shippedProductImages } from "./images";
 import type {
   Brand,
   Category,
@@ -79,6 +80,42 @@ const PRODUCT_SELECT = `
 `;
 
 function mapProduct(row: ProductRow): Product {
+  const variants = row.variants
+    .filter((v) => v.active)
+    .sort((a, b) => a.sort_order - b.sort_order || (b.is_default ? 1 : -1))
+    .map((v) => ({
+      id: v.id,
+      labelEn: v.label_en,
+      labelAr: v.label_ar,
+      shadeHex: v.shade_hex,
+      priceEgp: v.price_egp,
+      compareAtPriceEgp: v.compare_at_price_egp,
+      stockQty: v.stock_qty,
+      isDefault: v.is_default,
+    }));
+
+  // Locally shipped official packshots (asset pipeline, DECISIONS D-010) come first.
+  // The seeded placeholder row is dropped once a shipped image exists; any other
+  // storage path is an admin upload and is always kept.
+  const shipped = shippedProductImages(row.slug).map((entry) => ({
+    path: entry.path,
+    variantId: entry.variantLabel
+      ? (variants.find((v) => v.labelEn === entry.variantLabel)?.id ?? null)
+      : null,
+    altEn: row.name_en,
+    altAr: row.name_ar,
+  }));
+  const seedPlaceholder = `products/${row.slug}/1.webp`;
+  const uploaded = row.images
+    .sort((a, b) => a.sort_order - b.sort_order)
+    .filter((i) => !(shipped.length > 0 && i.path === seedPlaceholder))
+    .map((i) => ({
+      path: i.path,
+      variantId: i.variant_id,
+      altEn: i.alt_en,
+      altAr: i.alt_ar,
+    }));
+
   return {
     id: row.id,
     slug: row.slug,
@@ -103,27 +140,8 @@ function mapProduct(row: ProductRow): Product {
       nameEn: row.brand.name_en,
       nameAr: row.brand.name_ar,
     },
-    variants: row.variants
-      .filter((v) => v.active)
-      .sort((a, b) => a.sort_order - b.sort_order || (b.is_default ? 1 : -1))
-      .map((v) => ({
-        id: v.id,
-        labelEn: v.label_en,
-        labelAr: v.label_ar,
-        shadeHex: v.shade_hex,
-        priceEgp: v.price_egp,
-        compareAtPriceEgp: v.compare_at_price_egp,
-        stockQty: v.stock_qty,
-        isDefault: v.is_default,
-      })),
-    images: row.images
-      .sort((a, b) => a.sort_order - b.sort_order)
-      .map((i) => ({
-        path: i.path,
-        variantId: i.variant_id,
-        altEn: i.alt_en,
-        altAr: i.alt_ar,
-      })),
+    variants,
+    images: [...shipped, ...uploaded],
   };
 }
 
