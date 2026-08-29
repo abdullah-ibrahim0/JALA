@@ -1,3 +1,4 @@
+import { isDynamicServerError } from "@/shared/lib/safe-query";
 import type { Settings } from "../types";
 import { getSettings } from "./catalog";
 
@@ -23,16 +24,8 @@ export async function loadSettings(): Promise<Settings> {
   try {
     return await getSettings();
   } catch (error) {
-    // Never swallow Next's dynamic-rendering signal — that is how a route is
-    // correctly marked dynamic during a prerender attempt.
-    if (
-      typeof error === "object" &&
-      error !== null &&
-      "digest" in error &&
-      (error as { digest?: string }).digest === "DYNAMIC_SERVER_USAGE"
-    ) {
-      throw error;
-    }
+    // Never swallow Next's dynamic-rendering signal (see shared/lib/safe-query).
+    if (isDynamicServerError(error)) throw error;
     console.error(
       "settings unavailable (has supabase/schema.sql been run?)",
       error,

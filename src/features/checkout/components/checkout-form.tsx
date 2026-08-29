@@ -282,7 +282,7 @@ export function CheckoutForm({
           }
           className="gap-2"
         >
-          <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-border p-4 transition-colors has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-surface-blush">
+          <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-border p-4 transition-colors has-[[data-state=checked]]:border-magenta has-[[data-state=checked]]:bg-surface-blush">
             <RadioGroupItem value="cod" id="pm-cod" className="mt-0.5" />
             <span>
               <span className="block font-medium">{t("checkout.cod")}</span>
@@ -299,7 +299,7 @@ export function CheckoutForm({
               </span>
             </span>
           </label>
-          <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-border p-4 transition-colors has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-surface-blush">
+          <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-border p-4 transition-colors has-[[data-state=checked]]:border-magenta has-[[data-state=checked]]:bg-surface-blush">
             <RadioGroupItem value="instapay" id="pm-ip" className="mt-0.5" />
             <span>
               <span className="block font-medium">

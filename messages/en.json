@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "JALA — Korean skincare, delivered across Egypt",
-    "description": "Shop authentic K-beauty: COSRX, Beauty of Joseon, Anua, medicube and more. Cash on delivery or InstaPay, shipping to all 27 governorates."
+    "title": "JALA — Skincare & beauty, delivered across Egypt",
+    "description": "Shop authentic skincare and beauty from COSRX, Beauty of Joseon, Anua, medicube and more. Cash on delivery or InstaPay, shipping to all 27 governorates."
   },
   "common": {
     "brand": "JALA",
@@ -59,18 +59,35 @@
     "bundles": "Bundles & sets",
     "productCount": "{count, plural, =0 {No products yet} one {# product} two {# products} few {# products} many {# products} other {# products}}",
     "heroCta": "Shop best sellers",
-    "heroDragHint": "Drag to see the change",
     "heroTitle": "Glow you can feel",
-    "heroSubtitle": "Authentic Korean skincare, picked for Egyptian skin and Egyptian weather.",
+    "heroSubtitle": "Authentic skincare and beauty, picked for Egyptian skin and Egyptian weather.",
     "consultationTitle": "Not sure where to start?",
     "consultationBody": "Tell us about your skin on WhatsApp and we'll build your routine together — free, no strings.",
     "consultationCta": "Start the conversation",
-    "heroBefore": "Before",
-    "heroAfter": "After",
-    "heroSlider": "Compare skin before and after — drag or use arrow keys",
-    "heroImageAlt": "Close-up of healthy, hydrated skin",
     "marqueePause": "Pause brand strip",
-    "marqueePlay": "Play brand strip"
+    "marqueePlay": "Play brand strip",
+    "heroEyebrow1": "This week",
+    "heroTitle1": "Toner Week — 15% off",
+    "heroBody1": "Anua, ROUND LAB, Isntree, SOME BY MI and more. Real prices, real savings, this week only.",
+    "heroCta1": "Shop the offers",
+    "heroEyebrow2": "Free shipping",
+    "heroTitle2": "Free delivery over {amount}",
+    "heroBody2": "Authentic skincare and beauty, delivered to all 27 governorates. Cash on delivery or InstaPay.",
+    "heroCta2": "Shop now",
+    "heroEyebrow3": "Free consultation",
+    "heroTitle3": "Not sure what your skin needs?",
+    "heroBody3": "Tell us on WhatsApp and we'll build your routine together. Free, no strings.",
+    "heroCta3": "Ask us",
+    "heroPrev": "Previous banner",
+    "heroNext": "Next banner",
+    "heroPause": "Pause banners",
+    "heroPlay": "Play banners",
+    "heroSlide": "Banner {current} of {total}",
+    "railPrev": "Scroll back",
+    "railNext": "Scroll forward",
+    "searchBar": "Search products, brands, concerns",
+    "newBadge": "New",
+    "heroEyebrowBrand": "Skincare & beauty"
   },
   "concerns": {
     "title": "Shop by concern",
@@ -219,7 +236,7 @@
     "disclaimer": "Our advice is product guidance from experience, not medical advice."
   },
   "footer": {
-    "tagline": "Authentic Korean skincare, delivered across Egypt.",
+    "tagline": "Authentic skincare and beauty, delivered across Egypt.",
     "shop": "Shop",
     "help": "Help",
     "contact": "Contact",
@@ -236,5 +253,12 @@
     "notFound": "This page doesn't exist",
     "notFoundHint": "The link may be old, or mistyped.",
     "goHome": "Go to home page"
+  },
+  "wishlist": {
+    "title": "Wishlist",
+    "empty": "Nothing saved yet",
+    "emptyHint": "Tap the heart on any product to keep it here for later.",
+    "emptyCta": "Browse products",
+    "count": "{count, plural, one {# saved item} two {# saved items} few {# saved items} many {# saved items} other {# saved items}}"
   }
 }

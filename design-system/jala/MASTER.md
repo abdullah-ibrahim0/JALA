@@ -51,6 +51,10 @@ gradients between brand colors — magenta is always flat.
 
 ### Typography
 
+> **v2 (2026-08-29, owner-directed — DECISIONS D-012):** Plus Jakarta Sans (Latin) +
+> Alexandria (Arabic), one family per script, weight carries hierarchy; pill buttons;
+> blush page ground with white cards; plum footer. The serif pairing below is superseded.
+
 - **Display (Latin):** Cormorant 500/600 — headings and brand moments only, never below 20px, never UI labels
 - **Display (Arabic):** Reem Kufi 500/600
 - **Body + UI (Latin):** IBM Plex Sans

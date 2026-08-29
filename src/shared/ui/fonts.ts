@@ -1,46 +1,23 @@
-import {
-  Cormorant,
-  IBM_Plex_Sans,
-  IBM_Plex_Sans_Arabic,
-  Reem_Kufi,
-} from "next/font/google";
+import { Alexandria, Plus_Jakarta_Sans } from "next/font/google";
 
 /**
- * Type system per design-system/jala/MASTER.md:
- * - Display: Cormorant (Latin) + Reem Kufi (Arabic) — per-glyph fallback via unicode-range.
- * - Body/UI: IBM Plex Sans + IBM Plex Sans Arabic — foundry siblings, optical parity.
- * next/font self-hosts with per-subset unicode-range, so each script downloads only
- * its own glyphs (BRIEF §4.2 font-splitting requirement).
+ * Type system v2 (owner-directed redesign, DECISIONS D-012):
+ * - Plus Jakarta Sans — Latin display + body, variable 200–800 (skill "Premium Sans" tier)
+ * - Alexandria — Arabic display + body, variable 100–900, geometric, designed to sit
+ *   beside a Latin geometric sans; also carries Latin glyphs so mixed strings harmonize
+ * One stack, weights carry hierarchy. Per-subset unicode-range means each locale only
+ * downloads its own glyphs (BRIEF §4.2).
  */
-export const cormorant = Cormorant({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-cormorant",
-});
-
-export const reemKufi = Reem_Kufi({
-  subsets: ["arabic"],
-  display: "swap",
-  variable: "--font-reem-kufi",
-});
-
-export const plexSans = IBM_Plex_Sans({
-  weight: ["400", "500", "600", "700"],
+export const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin", "latin-ext"],
   display: "swap",
-  variable: "--font-plex",
+  variable: "--font-latin",
 });
 
-export const plexSansArabic = IBM_Plex_Sans_Arabic({
-  weight: ["400", "500", "600", "700"],
+export const alexandria = Alexandria({
   subsets: ["arabic"],
   display: "swap",
-  variable: "--font-plex-arabic",
+  variable: "--font-arabic",
 });
 
-export const fontVariables = [
-  cormorant.variable,
-  reemKufi.variable,
-  plexSans.variable,
-  plexSansArabic.variable,
-].join(" ");
+export const fontVariables = [jakarta.variable, alexandria.variable].join(" ");

@@ -59,6 +59,7 @@ const productRow = z.object({
   skin_concerns: z.array(z.string()),
   best_seller: z.boolean(),
   featured: z.boolean(),
+  created_at: z.string(),
   brand: z.object({
     id: z.string(),
     slug: z.string(),
@@ -73,7 +74,7 @@ type ProductRow = z.infer<typeof productRow>;
 const PRODUCT_SELECT = `
   id, slug, brand_id, category_id, name_en, name_ar, short_desc_en, short_desc_ar,
   long_desc_en, long_desc_ar, how_to_use_en, how_to_use_ar, ingredients_en, ingredients_ar,
-  skin_concerns, best_seller, featured,
+  skin_concerns, best_seller, featured, created_at,
   brand:brands (id, slug, name_en, name_ar),
   variants:product_variants (id, label_en, label_ar, shade_hex, price_egp, compare_at_price_egp, stock_qty, is_default, active, sort_order),
   images:product_images (path, variant_id, alt_en, alt_ar, sort_order)
@@ -134,6 +135,7 @@ function mapProduct(row: ProductRow): Product {
     skinConcerns: row.skin_concerns,
     bestSeller: row.best_seller,
     featured: row.featured,
+    createdAt: row.created_at,
     brand: {
       id: row.brand.id,
       slug: row.brand.slug,
@@ -184,6 +186,8 @@ export async function getActivePromotions(): Promise<Promotion[]> {
     }));
 }
 
+const NEW_WINDOW_DAYS = 45;
+
 export function toCardData(
   product: Product,
   promotions: Promotion[],
@@ -202,7 +206,14 @@ export function toCardData(
       (v) => computeEffectivePrice(v, priceable, promotions).finalEgp,
     ),
   );
-  return { product, price, isFromPrice: prices.size > 1 };
+  return {
+    product,
+    price,
+    isFromPrice: prices.size > 1,
+    isNew:
+      Date.now() - new Date(product.createdAt).getTime() <
+      NEW_WINDOW_DAYS * 24 * 60 * 60 * 1000,
+  };
 }
 
 type ServerClient = Awaited<ReturnType<typeof createClient>>;

@@ -1,12 +1,14 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import {
   getActivePromotions,
+  getAllProducts,
   getBestSellers,
   getBrands,
   getCategories,
   getNewArrivals,
   toCardData,
 } from "@/features/catalog/api/catalog";
+import { publicImageUrlClient } from "@/features/catalog/api/images";
 import { loadSettings } from "@/features/catalog/api/load-settings";
 import {
   BrandStrip,
@@ -18,6 +20,7 @@ import {
 import { Hero } from "@/features/catalog/components/hero";
 import { whatsappLink } from "@/shared/lib/phone";
 import { Reveal } from "@/shared/ui/motion/reveal";
+import { safeQuery } from "@/shared/lib/safe-query";
 import type { Product, Promotion } from "@/features/catalog/types";
 
 const DEFAULT_SECTION_ORDER = [
@@ -30,15 +33,6 @@ const DEFAULT_SECTION_ORDER = [
   "consultation",
 ];
 
-async function safe<T>(promise: Promise<T>, fallback: T): Promise<T> {
-  try {
-    return await promise;
-  } catch (error) {
-    console.error("home section data failed", error);
-    return fallback;
-  }
-}
-
 export default async function HomePage({
   params,
 }: {
@@ -48,15 +42,34 @@ export default async function HomePage({
   setRequestLocale(locale);
   const t = await getTranslations("home");
 
-  const [settings, promotions, brands, categories, newArrivals, bestSellers] =
-    await Promise.all([
-      loadSettings(),
-      safe<Promotion[]>(getActivePromotions(), []),
-      safe(getBrands(), []),
-      safe(getCategories(), []),
-      safe<Product[]>(getNewArrivals(8), []),
-      safe<Product[]>(getBestSellers(8), []),
-    ]);
+  const [
+    settings,
+    promotions,
+    brands,
+    categories,
+    newArrivals,
+    bestSellers,
+    catalog,
+  ] = await Promise.all([
+    loadSettings(),
+    safeQuery<Promotion[]>(getActivePromotions(), [], "promotions"),
+    safeQuery(getBrands(), [], "brands"),
+    safeQuery(getCategories(), [], "categories"),
+    safeQuery<Product[]>(getNewArrivals(8), [], "new arrivals"),
+    safeQuery<Product[]>(getBestSellers(8), [], "best sellers"),
+    safeQuery<Product[]>(getAllProducts(96), [], "catalog"),
+  ]);
+
+  // Category tiles are built from the store's own packshots — up to three per tile.
+  const tileImages: Record<string, string[]> = {};
+  for (const product of catalog) {
+    const image = product.images[0];
+    if (!image) continue;
+    const list = (tileImages[product.categoryId] ??= []);
+    if (list.length < 3) {
+      list.push(publicImageUrlClient("product-images", image.path));
+    }
+  }
 
   // Offers = products whose effective price actually saves money right now.
   const discounted = [...newArrivals, ...bestSellers]
@@ -65,8 +78,7 @@ export default async function HomePage({
       const card = toCardData(p, promotions);
       return card?.price.discountPercent != null;
     })
-    // One full row on desktop; the offers page carries the rest.
-    .slice(0, 4);
+    .slice(0, 8);
 
   const whatsappHref = settings.whatsappNumber
     ? whatsappLink(settings.whatsappNumber)
@@ -92,7 +104,13 @@ export default async function HomePage({
       />
     ),
     brands: <BrandStrip key="brands" brands={brands} />,
-    categories: <CategoryTiles key="categories" categories={categories} />,
+    categories: (
+      <CategoryTiles
+        key="categories"
+        categories={categories}
+        tileImages={tileImages}
+      />
+    ),
     new_arrivals: (
       <ProductRail
         key="new_arrivals"
@@ -119,7 +137,7 @@ export default async function HomePage({
 
   return (
     <>
-      <Hero />
+      <Hero settings={settings} />
       {configured.map((key) =>
         sections[key] ? <Reveal key={key}>{sections[key]}</Reveal> : null,
       )}

@@ -1,6 +1,5 @@
 import { env } from "@/shared/lib/env";
 import brandLogosJson from "../assets/brand-logos.json";
-import heroImageJson from "../assets/hero-image.json";
 import productImagesJson from "../assets/product-images.json";
 
 /**
@@ -31,15 +30,6 @@ interface ProductImageEntry {
   status?: "ok" | "not_found";
 }
 
-export interface HeroImageEntry {
-  path: string;
-  mobilePath?: string;
-  photographer?: string;
-  sourcePage?: string;
-  license?: string;
-  retrievedAt?: string;
-}
-
 const brandLogos = brandLogosJson as unknown as Record<
   string,
   BrandLogoEntry | undefined
@@ -48,7 +38,6 @@ const productImages = productImagesJson as unknown as Record<
   string,
   ProductImageEntry[] | undefined
 >;
-const heroImage = heroImageJson as unknown as Partial<HeroImageEntry>;
 
 export type PublicBucket = "product-images" | "brand-logos" | "site-media";
 
@@ -82,9 +71,4 @@ export function shippedProductImages(
       typeof e.path === "string" &&
       e.path.length > 0,
   );
-}
-
-/** Hero photo manifest, or null when the pipeline hasn't delivered one. */
-export function shippedHeroImage(): HeroImageEntry | null {
-  return heroImage.path ? (heroImage as HeroImageEntry) : null;
 }

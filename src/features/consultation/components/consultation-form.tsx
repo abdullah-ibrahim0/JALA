@@ -122,11 +122,11 @@ export function ConsultationForm() {
           }
           className="flex gap-3"
         >
-          <label className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-border px-4 has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-surface-blush">
+          <label className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-border px-4 has-[[data-state=checked]]:border-magenta has-[[data-state=checked]]:bg-surface-blush">
             <RadioGroupItem value="whatsapp" />
             {t("whatsapp")}
           </label>
-          <label className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-border px-4 has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-surface-blush">
+          <label className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-border px-4 has-[[data-state=checked]]:border-magenta has-[[data-state=checked]]:bg-surface-blush">
             <RadioGroupItem value="call" />
             {t("phoneCall")}
           </label>

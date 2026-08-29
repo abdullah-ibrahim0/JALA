@@ -99,7 +99,7 @@ export function CartView({
                 </p>
                 <Link
                   href={`/p/${item.productSlug}`}
-                  className="line-clamp-2 text-sm font-medium hover:text-primary"
+                  className="line-clamp-2 text-sm font-medium hover:text-magenta"
                 >
                   {name}
                 </Link>

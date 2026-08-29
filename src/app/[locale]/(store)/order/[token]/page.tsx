@@ -180,7 +180,7 @@ export default async function OrderPage({
           href={contactHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-xl border border-border px-4 py-3 text-center font-medium text-primary transition-colors hover:bg-surface-blush"
+          className="rounded-xl border border-border px-4 py-3 text-center font-medium text-magenta transition-colors hover:bg-surface-blush"
         >
           {t("contactUs")}
         </a>

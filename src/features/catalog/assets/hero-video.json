@@ -1,0 +1,11 @@
+{
+  "file": "/hero/intro-960.mp4",
+  "webm": "/hero/intro-960.webm",
+  "poster": "/hero/intro-poster.jpg",
+  "sourcePage": "https://www.pexels.com/video/8131891/",
+  "creator": "Ron Lach",
+  "license": "Pexels License",
+  "retrievedAt": "2026-08-29",
+  "edit": "trimmed 2s–14s, scaled to 960px tall, 30fps, muted; poster at 3.2s",
+  "notes": "Replaces the owner's TikTok screen recording (kept locally at assets/inbox/owner-vid.mp4, not served)."
+}

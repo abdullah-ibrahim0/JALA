@@ -1,10 +1,16 @@
 "use client";
 
 import { Pause, Play } from "@phosphor-icons/react";
-import { useState } from "react";
+import AutoScroll from "embla-carousel-auto-scroll";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  type CarouselApi,
+} from "@/components/ui/carousel";
 import { useDirection } from "@/components/ui/direction";
-import { Marquee } from "@/components/ui/marquee";
 import { Link } from "@/i18n/navigation";
 import { BrandLogo } from "./brand-logo";
 
@@ -16,47 +22,87 @@ interface MarqueeBrand {
   logoPath: string | null;
 }
 
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+function subscribeReducedMotion(onChange: () => void) {
+  const mq = window.matchMedia(REDUCED_MOTION_QUERY);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+}
+function useReducedMotion(): boolean {
+  return useSyncExternalStore(
+    subscribeReducedMotion,
+    () => window.matchMedia(REDUCED_MOTION_QUERY).matches,
+    () => false,
+  );
+}
+
 /**
- * Home brand strip (BRIEF §8.2 #5) as a slow logo marquee: pauses on hover, has an
- * explicit pause/play control (WCAG 2.2.2), runs reversed in RTL so it flows with the
- * reading direction, and freezes under prefers-reduced-motion. The full searchable
- * grid lives at /brands.
+ * Home brand strip (BRIEF §8.2 #5): a continuously scrolling, draggable logo strip on
+ * Embla auto-scroll — direction-aware (the CSS marquee broke in RTL), pauses on hover
+ * and via an explicit control (WCAG 2.2.2), frozen under prefers-reduced-motion.
+ * The full grid lives at /brands.
  */
 export function BrandMarquee({ brands }: { brands: MarqueeBrand[] }) {
   const t = useTranslations("home");
   const direction = useDirection();
-  const [paused, setPaused] = useState(false);
+  const [api, setApi] = useState<CarouselApi>();
+  const [userPaused, setUserPaused] = useState(false);
+  const reducedMotion = useReducedMotion();
+  const paused = userPaused || reducedMotion;
+  const [autoScroll] = useState(() =>
+    AutoScroll({
+      speed: 0.8,
+      stopOnInteraction: false,
+      stopOnMouseEnter: true,
+      stopOnFocusIn: true,
+    }),
+  );
+
+  useEffect(() => {
+    if (!api) return;
+    if (paused) autoScroll.stop();
+    else autoScroll.play();
+  }, [api, paused, autoScroll]);
+
+  // Enough copies to loop seamlessly even on wide screens.
+  const items = brands.length < 12 ? [...brands, ...brands] : brands;
 
   return (
     <div className="relative">
-      <Marquee
-        pauseOnHover
-        paused={paused}
-        reverse={direction === "rtl"}
-        repeat={3}
-        className="[--duration:55s] [--gap:0.75rem] p-0"
+      <Carousel
+        setApi={setApi}
+        opts={{ loop: true, direction, dragFree: true, align: "start" }}
+        plugins={[autoScroll]}
       >
-        {brands.map((brand) => (
-          <Link
-            key={brand.id}
-            href={`/b/${brand.slug}`}
-            className="flex h-20 w-36 shrink-0 items-center justify-center rounded-xl border border-border bg-card p-4 transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring"
-          >
-            <BrandLogo
-              slug={brand.slug}
-              nameEn={brand.nameEn}
-              nameAr={brand.nameLocalized}
-              logoPath={brand.logoPath}
-            />
-          </Link>
-        ))}
-      </Marquee>
+        <CarouselContent className="-ms-3">
+          {items.map((brand, i) => (
+            <CarouselItem
+              key={`${brand.id}-${i}`}
+              className="basis-auto ps-3"
+              aria-hidden={i >= brands.length ? true : undefined}
+            >
+              <Link
+                href={`/b/${brand.slug}`}
+                tabIndex={i >= brands.length ? -1 : undefined}
+                className="flex h-20 w-36 items-center justify-center rounded-2xl border border-border bg-card p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:border-magenta hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring"
+              >
+                <BrandLogo
+                  slug={brand.slug}
+                  nameEn={brand.nameEn}
+                  nameAr={brand.nameLocalized}
+                  logoPath={brand.logoPath}
+                />
+              </Link>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+      </Carousel>
       <button
         type="button"
-        onClick={() => setPaused((p) => !p)}
+        onClick={() => !reducedMotion && setUserPaused((p) => !p)}
         aria-pressed={paused}
         aria-label={paused ? t("marqueePlay") : t("marqueePause")}
-        className="absolute -top-12 end-0 flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-ring"
+        className="absolute -top-12 end-0 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:text-magenta focus-visible:outline-2 focus-visible:outline-ring"
       >
         {paused ? (
           <Play size={14} weight="fill" aria-hidden="true" />

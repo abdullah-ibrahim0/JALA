@@ -60,6 +60,7 @@ export interface Product {
   skinConcerns: string[];
   bestSeller: boolean;
   featured: boolean;
+  createdAt: string;
   brand: Pick<Brand, "id" | "slug" | "nameEn" | "nameAr">;
   variants: ProductVariant[];
   images: ProductImage[];
@@ -71,6 +72,8 @@ export interface ProductCardData {
   price: EffectivePrice;
   /** true when variants have differing prices → "From LE 65" */
   isFromPrice: boolean;
+  /** created within the NEW window (computed at the data boundary, not in render) */
+  isNew: boolean;
 }
 
 export type Promotion = PricingPromotion & {

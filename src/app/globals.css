@@ -13,9 +13,9 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans:
-    var(--font-plex), var(--font-plex-arabic), ui-sans-serif, system-ui,
-    sans-serif;
-  --font-display: var(--font-cormorant), var(--font-reem-kufi), serif;
+    var(--font-latin), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    var(--font-latin), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -42,6 +42,8 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
   --color-primary-pressed: var(--primary-pressed);
+  --color-magenta: var(--magenta);
+  --color-magenta-foreground: var(--magenta-foreground);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -50,6 +52,7 @@
   --color-surface-blush: var(--surface-blush);
   --color-success: var(--success);
   --color-warning: var(--warning);
+  --color-plum: var(--plum);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -57,49 +60,57 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
-  --animate-marquee: marquee var(--duration) infinite linear;
-  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
+  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite
+    alternate;
+  --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
+  @keyframes shimmer-slide {
     to {
-      transform: translateX(calc(-100% - var(--gap)));
+      transform: translate(calc(100cqw - 100%), 0);
     }
   }
-  @keyframes marquee-vertical {
-    from {
-      transform: translateY(0);
+  @keyframes spin-around {
+    0% {
+      transform: translateZ(0) rotate(0);
     }
-    to {
-      transform: translateY(calc(-100% - var(--gap)));
+    15%,
+    35% {
+      transform: translateZ(0) rotate(90deg);
+    }
+    65%,
+    85% {
+      transform: translateZ(0) rotate(270deg);
+    }
+    100% {
+      transform: translateZ(0) rotate(360deg);
     }
   }
 }
 
 :root {
   /* MASTER.md palette — contrast audit in docs/DESIGN-PLAN.md §2 */
-  --background: #ffffff;
+  --background: #fbe4ee; /* dress-pink tinted page ground — cards are white on top */
   --foreground: #2a1520; /* ink: warm plum near-black */
   --card: #ffffff;
   --card-foreground: #2a1520;
   --popover: #ffffff;
   --popover-foreground: #2a1520;
-  --primary: #c81169; /* brand magenta — CTAs, links, active states */
-  --primary-foreground: #ffffff; /* 5.61:1 on primary */
-  --primary-pressed: #a50e56; /* 7.51:1 with white */
-  --secondary: #fdf2f7; /* quiet blush fill for secondary actions */
+  --primary: #f2abce; /* THE dress pink (owner's photo) — buttons, hero, bands */
+  --primary-foreground: #2a1520; /* ink on dress pink: 9.37:1 */
+  --primary-pressed: #ec93be; /* ink on it: 7.73:1 */
+  --magenta: #c81169; /* badge magenta — accents: sale badges, links, wordmark, ring */
+  --magenta-foreground: #ffffff; /* 5.61:1 */
+  --secondary: #f7cfe0; /* soft pink fill for secondary actions, ink text */
   --secondary-foreground: #2a1520;
-  --muted: #fdf2f7;
-  --muted-foreground: #6b5460; /* ink-2: 6.86:1 on white, 6.28:1 on surface-blush */
-  --accent: #fae4ef; /* hover fills, selected rows */
+  --muted: #f9dfe9;
+  --muted-foreground: #6b5460; /* ink-2: 6.86:1 on white, 5.69:1 on page ground */
+  --accent: #f7cfe0; /* hover fills, selected rows */
   --accent-foreground: #2a1520;
   --destructive: #b3261e; /* 6.54:1 on white */
-  --border: #ebdce4;
-  --input: #ebdce4;
+  --border: #efc6d9;
+  --input: #efc6d9;
   --ring: #c81169;
-  --blush: #f2abce; /* decorative surfaces ONLY — never text, never CTA */
-  --surface-blush: #fdf2f7; /* ambient section bands */
+  --blush: #f2abce; /* same as primary — kept for existing decorative uses */
+  --surface-blush: #fdf2f7; /* lightest tint for quiet bands */
   --success: #1e7a55; /* 5.29:1 on white */
   --warning: #8a5a00; /* 5.93:1 on white */
   --chart-1: #c81169;
@@ -107,7 +118,8 @@
   --chart-3: #8a5a00;
   --chart-4: #6b5460;
   --chart-5: #f2abce;
-  --radius: 0.75rem;
+  --radius: 1rem;
+  --plum: #2a1520; /* deep footer / contrast blocks */
   --sidebar: #fbf9fa;
   --sidebar-foreground: #2a1520;
   --sidebar-primary: #c81169;
@@ -188,10 +200,12 @@
     line-height: 1.75;
   }
 
-  /* Display face: Cormorant carries Latin glyphs, Reem Kufi carries Arabic — per-glyph
-     fallback via each font's unicode-range. Never below 20px (Cormorant is delicate). */
+  /* Display: same family as body, hierarchy carried by weight + tracking (Latin only —
+     Arabic tracking is zeroed above). */
   .font-display {
     font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
   }
 
   /* Prices and data columns: tabular Latin digits in BOTH locales (BRIEF §13.8). */

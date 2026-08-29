@@ -18,7 +18,7 @@ export function LanguageSwitcher() {
     <Link
       href={pathname}
       locale={other}
-      className="rounded-md px-2 py-1 text-sm font-semibold text-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-ring"
+      className="rounded-md px-2 py-1 text-sm font-semibold text-foreground transition-colors hover:text-magenta focus-visible:outline-2 focus-visible:outline-ring"
       // The label shows the OTHER language, in its own script — never letterspaced.
       lang={other}
     >

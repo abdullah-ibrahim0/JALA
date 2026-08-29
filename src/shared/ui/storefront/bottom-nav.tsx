@@ -50,7 +50,7 @@ export function BottomNav() {
               aria-current={active ? "page" : undefined}
               className={cn(
                 "relative flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors",
-                active ? "text-primary" : "text-muted-foreground",
+                active ? "text-magenta" : "text-muted-foreground",
               )}
             >
               <span className="relative">

@@ -5,7 +5,6 @@ import {
   List,
   MagnifyingGlass,
   ShoppingBagOpen,
-  User,
 } from "@phosphor-icons/react";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
@@ -18,33 +17,53 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { useCartCount } from "@/features/cart/store";
-import { Link } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { LanguageSwitcher } from "./language-switcher";
 
-interface HeaderNavItem {
+export interface HeaderNavItem {
   href: string;
   label: string;
 }
 
 /**
- * Storefront header (BRIEF §8.2 #2). Mobile: menu + logo + search + cart.
- * The cart count announces contextually for screen readers (live-badge guideline).
+ * Storefront header v2 (BRIEF §8.2 #2, look per DECISIONS D-012).
+ * Row 1: menu (mobile) · logo · prominent search bar (desktop) · actions.
+ * Row 2 (desktop): category navigation from the live catalog.
+ * Mobile: full-width search bar under row 1; categories live in the start-edge sheet.
  */
-export function Header({ navItems }: { navItems: HeaderNavItem[] }) {
+export function Header({
+  navItems,
+  categoryItems,
+}: {
+  navItems: HeaderNavItem[];
+  categoryItems: HeaderNavItem[];
+}) {
   const t = useTranslations();
   const cartCount = useCartCount();
   const [menuOpen, setMenuOpen] = useState(false);
+  // The search page has its own live input — never show two search bars.
+  const onSearchPage = usePathname() === "/search";
+
+  const searchBar = (
+    <Link
+      href="/search"
+      className="flex h-11 w-full items-center gap-2.5 rounded-full border border-border bg-card px-4 text-sm text-muted-foreground shadow-sm transition-colors hover:border-magenta focus-visible:outline-2 focus-visible:outline-ring"
+    >
+      <MagnifyingGlass size={18} aria-hidden="true" />
+      <span className="truncate">{t("home.searchBar")}</span>
+    </Link>
+  );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-14 max-w-6xl items-center gap-1 px-3 sm:h-16 sm:px-4">
+    <header className="sticky top-0 z-40 bg-card/95 shadow-sm backdrop-blur-sm">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-3 sm:px-4 lg:gap-6">
         {/* Mobile menu — slides from the START edge (logical, flips in RTL) */}
         <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
           <SheetTrigger asChild>
             <Button
               variant="ghost"
               size="icon"
-              className="md:hidden"
+              className="lg:hidden"
               aria-label={t("nav.openMenu")}
             >
               <List size={22} aria-hidden="true" />
@@ -52,16 +71,27 @@ export function Header({ navItems }: { navItems: HeaderNavItem[] }) {
           </SheetTrigger>
           <SheetContent side="start" className="w-80">
             <SheetHeader>
-              <SheetTitle className="font-display text-2xl text-primary">
+              <SheetTitle className="font-display text-2xl text-magenta">
                 {t("common.brand")}
               </SheetTitle>
             </SheetHeader>
-            <nav className="flex flex-col gap-1 px-2">
+            <nav className="flex flex-col gap-0.5 px-2">
+              {categoryItems.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="rounded-xl px-3 py-2.5 text-base font-semibold transition-colors hover:bg-accent"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <span className="my-2 border-t border-border" />
               {navItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="rounded-lg px-3 py-2.5 text-base font-medium transition-colors hover:bg-accent"
+                  className="rounded-xl px-3 py-2.5 text-base font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                   onClick={() => setMenuOpen(false)}
                 >
                   {item.label}
@@ -74,29 +104,23 @@ export function Header({ navItems }: { navItems: HeaderNavItem[] }) {
         {/* Logo */}
         <Link
           href="/"
-          className="me-auto flex items-baseline gap-1.5 px-1 focus-visible:outline-2 focus-visible:outline-ring md:me-6"
+          className="flex shrink-0 items-baseline px-1 focus-visible:outline-2 focus-visible:outline-ring"
         >
-          <span className="font-display text-2xl font-semibold tracking-tight text-primary">
+          <span className="font-display text-2xl tracking-tight text-magenta">
             {t("common.brand")}
           </span>
         </Link>
 
-        {/* Desktop nav */}
-        <nav className="me-auto hidden items-center gap-1 md:flex">
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="rounded-md px-3 py-2 text-sm font-medium text-foreground transition-colors hover:text-primary"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        {/* Desktop search bar */}
+        {!onSearchPage && (
+          <div className="mx-auto hidden w-full max-w-xl md:block">
+            {searchBar}
+          </div>
+        )}
 
-        <div className="flex items-center gap-0.5 sm:gap-1">
+        <div className="ms-auto flex items-center gap-0.5 sm:gap-1 md:ms-0">
           <LanguageSwitcher />
-          <Button variant="ghost" size="icon" asChild>
+          <Button variant="ghost" size="icon" asChild className="md:hidden">
             <Link href="/search" aria-label={t("nav.search")}>
               <MagnifyingGlass size={21} aria-hidden="true" />
             </Link>
@@ -107,18 +131,8 @@ export function Header({ navItems }: { navItems: HeaderNavItem[] }) {
             asChild
             className="hidden sm:inline-flex"
           >
-            <Link href="/account" aria-label={t("nav.wishlist")}>
+            <Link href="/wishlist" aria-label={t("nav.wishlist")}>
               <Heart size={21} aria-hidden="true" />
-            </Link>
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            asChild
-            className="hidden sm:inline-flex"
-          >
-            <Link href="/account" aria-label={t("nav.account")}>
-              <User size={21} aria-hidden="true" />
             </Link>
           </Button>
           <Button variant="ghost" size="icon" asChild className="relative">
@@ -139,6 +153,42 @@ export function Header({ navItems }: { navItems: HeaderNavItem[] }) {
           </Button>
         </div>
       </div>
+
+      {/* Mobile search bar */}
+      {!onSearchPage && (
+        <div className="mx-auto max-w-6xl px-3 pb-3 md:hidden">{searchBar}</div>
+      )}
+
+      {/* Desktop category navigation */}
+      <nav
+        aria-label={t("nav.menu")}
+        className="hidden border-t border-border lg:block"
+      >
+        <div className="mx-auto flex max-w-6xl items-center gap-1 px-4">
+          {categoryItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="rounded-md px-3 py-3 text-sm font-semibold text-foreground transition-colors hover:text-magenta"
+            >
+              {item.label}
+            </Link>
+          ))}
+          <span
+            className="mx-2 h-5 border-s border-border"
+            aria-hidden="true"
+          />
+          {navItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="rounded-md px-3 py-3 text-sm font-medium text-muted-foreground transition-colors hover:text-magenta"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
+      </nav>
     </header>
   );
 }

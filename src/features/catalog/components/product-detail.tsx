@@ -152,7 +152,7 @@ export function ProductDetail({
                 aria-current={shownIndex === i}
                 className={cn(
                   "w-16 shrink-0 overflow-hidden rounded-md border-2 transition-colors",
-                  shownIndex === i ? "border-primary" : "border-transparent",
+                  shownIndex === i ? "border-magenta" : "border-transparent",
                 )}
               >
                 <ProductImage
@@ -186,7 +186,7 @@ export function ProductDetail({
               className="text-2xl"
             />
             {price.discountPercent != null && (
-              <span className="rounded-md bg-primary px-2 py-0.5 text-sm font-bold text-primary-foreground">
+              <span className="rounded-full bg-magenta px-2.5 py-0.5 text-sm font-bold text-magenta-foreground">
                 <span className="price">
                   {t("product.discountBadge", {
                     percent: price.discountPercent,
@@ -231,8 +231,8 @@ export function ProductDetail({
                     className={cn(
                       "flex min-h-11 items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-ring",
                       isSelected
-                        ? "border-primary bg-primary text-primary-foreground"
-                        : "border-border bg-card hover:border-primary",
+                        ? "border-magenta bg-primary text-primary-foreground"
+                        : "border-border bg-card hover:border-magenta",
                       out && "cursor-not-allowed opacity-45",
                     )}
                   >
@@ -303,11 +303,11 @@ export function ProductDetail({
             href={consultHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 rounded-xl bg-surface-blush px-4 py-3 text-sm font-medium text-foreground transition-colors hover:text-primary"
+            className="flex items-center gap-2 rounded-xl bg-surface-blush px-4 py-3 text-sm font-medium text-foreground transition-colors hover:text-magenta"
           >
             <ChatCircleDots
               size={20}
-              className="text-primary"
+              className="text-magenta"
               aria-hidden="true"
             />
             {t("product.askAboutProduct")}

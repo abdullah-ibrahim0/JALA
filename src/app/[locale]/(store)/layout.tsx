@@ -1,6 +1,9 @@
 import { cookies } from "next/headers";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getCategories } from "@/features/catalog/api/catalog";
 import { loadSettings } from "@/features/catalog/api/load-settings";
+import type { Locale } from "@/i18n/routing";
+import { pickLocalized } from "@/shared/lib/localized";
 import { formatPhone, formatPrice } from "@/shared/lib/format";
 import { whatsappLink } from "@/shared/lib/phone";
 import {
@@ -21,7 +24,10 @@ export default async function StoreLayout({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations();
-  const settings = await loadSettings();
+  const [settings, categories] = await Promise.all([
+    loadSettings(),
+    getCategories().catch(() => []),
+  ]);
 
   const message =
     (locale === "ar" ? settings.announcementAr : settings.announcementEn) ??
@@ -37,16 +43,30 @@ export default async function StoreLayout({
     message && dismissed !== encodeURIComponent(message) ? message : null;
 
   const navItems = [
-    { href: "/shop", label: t("nav.shop") },
     { href: "/brands", label: t("nav.brands") },
     { href: "/offers", label: t("nav.offers") },
     { href: "/consultation", label: t("nav.consultation") },
+  ];
+  // Top-level categories drive the primary navigation (live from the catalog).
+  // A parent's count includes its children (products hang off sub-categories).
+  const totalCount = (parentId: string) =>
+    categories
+      .filter((c) => c.id === parentId || c.parentId === parentId)
+      .reduce((sum, c) => sum + c.productCount, 0);
+  const categoryItems = [
+    { href: "/shop", label: t("nav.shop") },
+    ...categories
+      .filter((c) => c.parentId === null && totalCount(c.id) > 0)
+      .map((c) => ({
+        href: `/c/${c.slug}`,
+        label: pickLocalized(locale as Locale, c.nameEn, c.nameAr),
+      })),
   ];
 
   return (
     <div className="flex min-h-dvh flex-col pb-[calc(64px+env(safe-area-inset-bottom))] md:pb-0">
       {announcement && <AnnouncementBar message={announcement} />}
-      <Header navItems={navItems} />
+      <Header navItems={navItems} categoryItems={categoryItems} />
       <main className="flex-1">{children}</main>
       <Footer
         whatsappHref={

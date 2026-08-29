@@ -56,10 +56,13 @@ for (const t of targets) {
   const errors = [];
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
+  // "load" + settle: production link prefetching keeps the network busy, so
+  // networkidle never resolves there.
   const res = await page.goto(BASE + t.path, {
-    waitUntil: "networkidle",
+    waitUntil: "load",
     timeout: 90_000,
   });
+  await page.waitForTimeout(1200);
   // Let GSAP reveals settle, then scroll the whole page so lazy content renders.
   await page.waitForTimeout(1500);
   const height = await page.evaluate(

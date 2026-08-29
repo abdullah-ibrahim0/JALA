@@ -78,6 +78,7 @@ export function SearchView() {
   }
 
   const empty =
+    !searching &&
     results !== null &&
     results.brands.length === 0 &&
     results.products.length === 0 &&
@@ -98,7 +99,7 @@ export function SearchView() {
           onChange={(e) => runSearch(e.target.value)}
           placeholder={t("placeholder")}
           aria-label={t("placeholder")}
-          className="h-12 w-full rounded-xl border border-input bg-card ps-10 pe-10 text-base outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-ring/30"
+          className="h-12 w-full rounded-full border border-input bg-card ps-10 pe-10 text-base outline-none transition-colors focus:border-magenta focus:ring-2 focus:ring-ring/30 [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none"
         />
         {query && (
           <button
@@ -121,7 +122,7 @@ export function SearchView() {
             </h2>
             <button
               type="button"
-              className="text-sm text-primary"
+              className="text-sm text-magenta"
               onClick={() => {
                 try {
                   window.localStorage.removeItem(RECENT_KEY);
@@ -140,7 +141,7 @@ export function SearchView() {
                 key={r}
                 type="button"
                 onClick={() => runSearch(r)}
-                className="min-h-9 rounded-full border border-border px-3 text-sm hover:border-primary hover:text-primary"
+                className="min-h-9 rounded-full border border-border px-3 text-sm hover:border-magenta hover:text-magenta"
               >
                 {r}
               </button>
@@ -166,7 +167,7 @@ export function SearchView() {
               <Link
                 key={slug}
                 href={`/b/${slug}`}
-                className="rounded-full border border-border px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary"
+                className="rounded-full border border-border px-4 py-2 text-sm font-medium hover:border-magenta hover:text-magenta"
               >
                 {slug.replaceAll("-", " ")}
               </Link>
@@ -210,7 +211,7 @@ export function SearchView() {
                   <li key={p.id}>
                     <Link
                       href={`/p/${p.slug}`}
-                      className="flex items-center gap-3 py-2.5 hover:text-primary"
+                      className="flex items-center gap-3 py-2.5 hover:text-magenta"
                     >
                       <div className="w-12 shrink-0">
                         <ProductImage
@@ -255,7 +256,7 @@ export function SearchView() {
                   <Link
                     key={c.id}
                     href={`/c/${c.slug}`}
-                    className="rounded-full border border-border px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary"
+                    className="rounded-full border border-border px-4 py-2 text-sm font-medium hover:border-magenta hover:text-magenta"
                   >
                     {pickLocalized(locale, c.name_en, c.name_ar)}
                   </Link>

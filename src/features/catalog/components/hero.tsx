@@ -1,62 +1,117 @@
-import { getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
-import { shippedHeroImage } from "../api/images";
-import { SkinReveal } from "./skin-reveal";
+import { getLocale, getTranslations } from "next-intl/server";
+import type { Locale } from "@/i18n/routing";
+import { formatPrice } from "@/shared/lib/format";
+import { pickLocalized } from "@/shared/lib/localized";
+import { getActivePromotions, getProductBySlug } from "../api/catalog";
+import { publicImageUrlClient } from "../api/images";
+import type { Settings } from "../types";
+import { safeQuery } from "@/shared/lib/safe-query";
+import { HeroCarousel, type HeroSlide } from "./hero-carousel";
+
+const BANNER_PRODUCTS = {
+  offers: "anua-heartleaf-77-soothing-toner",
+  shipping: "cosrx-advanced-snail-96-mucin-power-essence",
+  consultation: "torriden-dive-in-serum",
+} as const;
 
 /**
- * Hero (BRIEF §8.2 #3, §9): the signature drag-reveal beside the headline.
- * Falls back to the typographic composition only if the asset pipeline has no photo —
- * never to stock filler. Intro uses CSS keyframes (tw-animate) with staggered delays,
- * disabled globally under prefers-reduced-motion.
+ * Hero (BRIEF §8.2 #3, redesigned per DECISIONS D-012): a banner carousel built from
+ * REAL store facts — the live promotion, the actual free-shipping threshold, the real
+ * consultation offer — with the owner's brand video and official packshots.
+ * Nothing here is a claim the store can't keep.
  */
-export async function Hero() {
+export async function Hero({ settings }: { settings: Settings }) {
   const t = await getTranslations("home");
-  const tc = await getTranslations("common");
-  const photo = shippedHeroImage();
+  const locale = (await getLocale()) as Locale;
 
-  return (
-    <section className="relative overflow-hidden bg-surface-blush">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -end-24 h-72 w-72 rounded-full bg-blush/50"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 -start-16 h-80 w-80 rounded-full bg-blush/30"
-      />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
-        <div className="flex flex-col items-start gap-5">
-          <h1 className="font-display max-w-2xl text-5xl font-semibold leading-[1.05] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-3 motion-safe:duration-700 sm:text-6xl lg:text-7xl">
-            {t("heroTitle")}
-          </h1>
-          <p className="max-w-md text-lg text-muted-foreground motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:delay-150 motion-safe:duration-700 motion-safe:fill-mode-both">
-            {t("heroSubtitle")}
-          </p>
-          <Link
-            href="/shop"
-            className="mt-2 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground shadow-sm transition-all hover:-translate-y-0.5 hover:bg-primary-pressed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:translate-y-0 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:delay-300 motion-safe:duration-700 motion-safe:fill-mode-both"
-          >
-            {t("heroCta")}
-          </Link>
-        </div>
+  const [promotions, offersProduct, shippingProduct, consultProduct] =
+    await Promise.all([
+      safeQuery(getActivePromotions(), [], "promotions"),
+      safeQuery(getProductBySlug(BANNER_PRODUCTS.offers), null, "hero product"),
+      safeQuery(
+        getProductBySlug(BANNER_PRODUCTS.shipping),
+        null,
+        "hero product",
+      ),
+      safeQuery(
+        getProductBySlug(BANNER_PRODUCTS.consultation),
+        null,
+        "hero product",
+      ),
+    ]);
 
-        {photo && (
-          <div className="motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 motion-safe:delay-200 motion-safe:duration-700 motion-safe:fill-mode-both">
-            <SkinReveal
-              src={photo.path}
-              mobileSrc={photo.mobilePath}
-              alt={t("heroImageAlt")}
-              labels={{
-                before: t("heroBefore"),
-                after: t("heroAfter"),
-                illustrative: tc("illustrative"),
-                hint: t("heroDragHint"),
-                slider: t("heroSlider"),
-              }}
-            />
-          </div>
-        )}
-      </div>
-    </section>
-  );
+  const packshot = (p: typeof offersProduct) =>
+    p?.images[0]
+      ? publicImageUrlClient("product-images", p.images[0].path)
+      : null;
+  const alt = (p: typeof offersProduct) =>
+    p ? pickLocalized(locale, p.nameEn, p.nameAr) : "";
+
+  const slides: HeroSlide[] = [
+    // The owner's brand video (public/hero/intro.mp4) opens the carousel. Encoded down
+    // to 960p MP4 + WebM for mobile data; poster frame for LCP and reduced motion.
+    {
+      key: "video",
+      eyebrow: t("heroEyebrowBrand"),
+      title: t("heroTitle"),
+      body: t("heroSubtitle"),
+      cta: t("heroCta"),
+      href: "/shop",
+      tone: "blush",
+      productImage: null,
+      productAlt: "",
+      video: {
+        poster: "/hero/intro-poster.jpg",
+        sources: [
+          { src: "/hero/intro-960.webm", type: "video/webm" },
+          { src: "/hero/intro-960.mp4", type: "video/mp4" },
+        ],
+      },
+    },
+  ];
+
+  // Only show the offers banner when an offer is actually live (BRIEF §4.4: real copy).
+  if (promotions.length > 0) {
+    slides.push({
+      key: "offers",
+      eyebrow: t("heroEyebrow1"),
+      title: t("heroTitle1"),
+      body: t("heroBody1"),
+      cta: t("heroCta1"),
+      href: "/offers",
+      tone: "magenta",
+      productImage: packshot(offersProduct),
+      productAlt: alt(offersProduct),
+    });
+  }
+
+  if (settings.freeShippingThresholdEgp != null) {
+    slides.push({
+      key: "shipping",
+      eyebrow: t("heroEyebrow2"),
+      title: t("heroTitle2", {
+        amount: formatPrice(settings.freeShippingThresholdEgp),
+      }),
+      body: t("heroBody2"),
+      cta: t("heroCta2"),
+      href: "/shop",
+      tone: "blush",
+      productImage: packshot(shippingProduct),
+      productAlt: alt(shippingProduct),
+    });
+  }
+
+  slides.push({
+    key: "consultation",
+    eyebrow: t("heroEyebrow3"),
+    title: t("heroTitle3"),
+    body: t("heroBody3"),
+    cta: t("heroCta3"),
+    href: "/consultation",
+    tone: "plum",
+    productImage: packshot(consultProduct),
+    productAlt: alt(consultProduct),
+  });
+
+  return <HeroCarousel slides={slides} />;
 }
