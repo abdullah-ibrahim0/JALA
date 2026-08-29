@@ -12,7 +12,10 @@ const publicEnvSchema = z.object({
     .url("NEXT_PUBLIC_SUPABASE_URL must be a valid URL (check .env.local)"),
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: z
     .string()
-    .min(1, "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY is missing (check .env.local)"),
+    .min(
+      1,
+      "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY is missing (check .env.local)",
+    ),
 });
 
 export const env = publicEnvSchema.parse({

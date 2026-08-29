@@ -51,7 +51,11 @@ export function CartView({
       <h1 className="mb-1 font-display text-3xl font-semibold">
         {t("cart.title")}
       </h1>
-      <p role="status" aria-atomic="true" className="mb-6 text-sm text-muted-foreground">
+      <p
+        role="status"
+        aria-atomic="true"
+        className="mb-6 text-sm text-muted-foreground"
+      >
         {t("cart.count", { count })}
       </p>
 
@@ -90,7 +94,9 @@ export function CartView({
                 />
               </Link>
               <div className="flex min-w-0 flex-1 flex-col gap-1">
-                <p className="text-xs text-muted-foreground">{item.brandName}</p>
+                <p className="text-xs text-muted-foreground">
+                  {item.brandName}
+                </p>
                 <Link
                   href={`/p/${item.productSlug}`}
                   className="line-clamp-2 text-sm font-medium hover:text-primary"

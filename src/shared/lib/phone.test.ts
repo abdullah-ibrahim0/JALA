@@ -57,8 +57,6 @@ describe("whatsappLink", () => {
   it("URL-encodes the prefilled message, Arabic included", () => {
     const link = whatsappLink("01012398333", "طلب رقم JLA-1024");
     expect(link).toContain("https://wa.me/201012398333?text=");
-    expect(decodeURIComponent(link.split("text=")[1])).toBe(
-      "طلب رقم JLA-1024",
-    );
+    expect(decodeURIComponent(link.split("text=")[1])).toBe("طلب رقم JLA-1024");
   });
 });

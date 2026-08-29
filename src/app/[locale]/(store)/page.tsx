@@ -60,13 +60,13 @@ export default async function HomePage({
 
   // Offers = products whose effective price actually saves money right now.
   const discounted = [...newArrivals, ...bestSellers]
-    .filter(
-      (p, i, all) => all.findIndex((other) => other.id === p.id) === i,
-    )
+    .filter((p, i, all) => all.findIndex((other) => other.id === p.id) === i)
     .filter((p) => {
       const card = toCardData(p, promotions);
       return card?.price.discountPercent != null;
-    });
+    })
+    // One full row on desktop; the offers page carries the rest.
+    .slice(0, 4);
 
   const whatsappHref = settings.whatsappNumber
     ? whatsappLink(settings.whatsappNumber)

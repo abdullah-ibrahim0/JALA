@@ -25,7 +25,10 @@ const TSX_PATTERNS = [
     re: /(?<![\w-])-?(?:left|right)-(?:\d|px|auto|full|\[)/,
     hint: "use start-/end-",
   },
-  { re: /(?<![\w-])text-(?:left|right)(?![\w-])/, hint: "use text-start/text-end" },
+  {
+    re: /(?<![\w-])text-(?:left|right)(?![\w-])/,
+    hint: "use text-start/text-end",
+  },
   {
     re: /(?<![\w-])rounded-(?:l|r|tl|tr|bl|br)(?:-|(?=\s|"|'|`))/,
     hint: "use rounded-s/e/ss/se/es/ee",

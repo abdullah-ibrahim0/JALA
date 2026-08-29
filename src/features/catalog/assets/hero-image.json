@@ -1,1 +1,10 @@
-{}
+{
+  "path": "/hero/skin.webp",
+  "mobilePath": "/hero/skin-mobile.webp",
+  "photographer": "MART PRODUCTION",
+  "photographerUrl": "https://www.pexels.com/@mart-production/",
+  "sourcePage": "https://www.pexels.com/photo/side-view-of-woman-s-face-in-close-up-photography-7290081/",
+  "sourceUrl": "https://images.pexels.com/photos/7290081/pexels-photo-7290081.jpeg",
+  "license": "Pexels License",
+  "retrievedAt": "2026-08-29"
+}

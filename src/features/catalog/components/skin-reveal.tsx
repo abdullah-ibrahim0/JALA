@@ -177,7 +177,12 @@ export function SkinReveal({
       {/* AFTER — the untouched photograph */}
       <picture>
         <source media="(max-width: 640px)" srcSet={mobile.srcSet} />
-        <img {...desktop} alt={alt} className="object-cover" draggable={false} />
+        <img
+          {...desktop}
+          alt={alt}
+          className="object-cover"
+          draggable={false}
+        />
       </picture>
 
       {/* BEFORE — same photograph, dulled, clipped to the handle */}

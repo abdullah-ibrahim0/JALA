@@ -30,7 +30,11 @@ export function ProductCard({ data }: { data: ProductCardData }) {
 
   const { product, price, isFromPrice } = data;
   const name = pickLocalized(locale, product.nameEn, product.nameAr);
-  const brandName = pickLocalized(locale, product.brand.nameEn, product.brand.nameAr);
+  const brandName = pickLocalized(
+    locale,
+    product.brand.nameEn,
+    product.brand.nameAr,
+  );
   const image = product.images[0]
     ? publicImageUrlClient("product-images", product.images[0].path)
     : null;

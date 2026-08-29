@@ -1,5 +1,24 @@
+import {
+  Bandaids,
+  Cloud,
+  Drop,
+  Eye,
+  Feather,
+  Flask,
+  Hand,
+  Hourglass,
+  MaskHappy,
+  Palette,
+  Scissors,
+  Sparkle,
+  Sun,
+  Waves,
+  WhatsappLogo,
+} from "@phosphor-icons/react/dist/ssr";
+import type { Icon } from "@phosphor-icons/react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+
 import type { Locale } from "@/i18n/routing";
 import { pickLocalized } from "@/shared/lib/localized";
 import { Reveal } from "@/shared/ui/motion/reveal";
@@ -7,6 +26,30 @@ import type { Brand, Category, Product, Promotion } from "../types";
 import { toCardData } from "../api/catalog";
 import { ProductCard } from "./product-card";
 import { BrandMarquee } from "./brand-marquee";
+
+/** Decorative category marks — one Phosphor family, regular weight, aria-hidden. */
+const CATEGORY_ICONS: Record<string, Icon> = {
+  skincare: Sparkle,
+  cleanser: Drop,
+  toner: Waves,
+  serum: Flask,
+  moisturizer: Cloud,
+  "sun-care": Sun,
+  mask: MaskHappy,
+  "eye-lip": Eye,
+  makeup: Palette,
+  hair: Scissors,
+  body: Hand,
+};
+
+const CONCERN_ICONS: Record<string, Icon> = {
+  acne: Bandaids,
+  pigmentation: Sun,
+  dryness: Drop,
+  aging: Hourglass,
+  sensitivity: Feather,
+  oiliness: Waves,
+};
 
 /** Horizontal product rail with scroll-snap; grid on desktop. */
 export async function ProductRail({
@@ -93,7 +136,11 @@ export async function BrandStrip({ brands }: { brands: Brand[] }) {
 }
 
 /** Category tiles with live product counts (§8.2 #6 — counts build trust). */
-export async function CategoryTiles({ categories }: { categories: Category[] }) {
+export async function CategoryTiles({
+  categories,
+}: {
+  categories: Category[];
+}) {
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations("home");
   const visible = categories.filter((c) => c.productCount > 0);
@@ -105,20 +152,28 @@ export async function CategoryTiles({ categories }: { categories: Category[] }) 
         {t("shopByCategory")}
       </h2>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-        {visible.map((category) => (
-          <Link
-            key={category.id}
-            href={`/c/${category.slug}`}
-            className="group rounded-xl border border-border bg-card p-4 transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring"
-          >
-            <p className="font-medium group-hover:text-primary">
-              {pickLocalized(locale, category.nameEn, category.nameAr)}
-            </p>
-            <p className="price mt-1 text-sm text-muted-foreground">
-              {t("productCount", { count: category.productCount })}
-            </p>
-          </Link>
-        ))}
+        {visible.map((category) => {
+          const CategoryIcon = CATEGORY_ICONS[category.slug] ?? Sparkle;
+          return (
+            <Link
+              key={category.id}
+              href={`/c/${category.slug}`}
+              className="group flex items-start gap-3 rounded-xl border border-border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-blush hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface-blush text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                <CategoryIcon size={22} aria-hidden="true" />
+              </span>
+              <span className="min-w-0">
+                <span className="block font-medium group-hover:text-primary">
+                  {pickLocalized(locale, category.nameEn, category.nameAr)}
+                </span>
+                <span className="price mt-0.5 block text-sm text-muted-foreground">
+                  {t("productCount", { count: category.productCount })}
+                </span>
+              </span>
+            </Link>
+          );
+        })}
       </div>
     </section>
   );
@@ -143,15 +198,21 @@ export async function ConcernTiles() {
           {t("title")}
         </h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          {CONCERN_KEYS.map((key) => (
-            <Link
-              key={key}
-              href={`/concern/${key}`}
-              className="rounded-xl border border-blush bg-card px-4 py-5 text-center font-medium transition-all hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-ring"
-            >
-              {t(key)}
-            </Link>
-          ))}
+          {CONCERN_KEYS.map((key) => {
+            const ConcernIcon = CONCERN_ICONS[key] ?? Sparkle;
+            return (
+              <Link
+                key={key}
+                href={`/concern/${key}`}
+                className="group flex flex-col items-center gap-3 rounded-xl border border-blush bg-card px-4 py-6 text-center font-medium transition-all hover:-translate-y-0.5 hover:border-primary hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring"
+              >
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-surface-blush text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                  <ConcernIcon size={24} aria-hidden="true" />
+                </span>
+                <span className="group-hover:text-primary">{t(key)}</span>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -182,8 +243,9 @@ export async function ConsultationBand({
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-lg bg-background px-5 py-2.5 font-semibold text-primary transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-primary-foreground"
+              className="inline-flex items-center gap-2 rounded-lg bg-background px-5 py-2.5 font-semibold text-primary transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-primary-foreground"
             >
+              <WhatsappLogo size={20} weight="fill" aria-hidden="true" />
               {t("consultationCta")}
             </a>
           )}

@@ -153,9 +153,8 @@ try {
     ["انوا", "Anua"],
     ["poula choice", "Paula's Choice"],
   ]) {
-    const r = (
-      await client.query(`select public.search_catalog($1) as r`, [q])
-    ).rows[0].r;
+    const r = (await client.query(`select public.search_catalog($1) as r`, [q]))
+      .rows[0].r;
     const brands = (r.brands ?? []).map((b) => b.name_en);
     if (brands.includes(expectBrand)) ok(`search '${q}' finds ${expectBrand}`);
     else fail(`search '${q}' finds ${expectBrand}`, JSON.stringify(brands));
@@ -187,9 +186,10 @@ try {
     )
   ).rows[0];
   const stockBefore = (
-    await client.query(`select stock_qty from public.product_variants where id = $1`, [
-      toner.id,
-    ])
+    await client.query(
+      `select stock_qty from public.product_variants where id = $1`,
+      [toner.id],
+    )
   ).rows[0].stock_qty;
 
   const orderRes = (
@@ -222,9 +222,10 @@ try {
     );
 
   const stockAfter = (
-    await client.query(`select stock_qty from public.product_variants where id = $1`, [
-      toner.id,
-    ])
+    await client.query(
+      `select stock_qty from public.product_variants where id = $1`,
+      [toner.id],
+    )
   ).rows[0].stock_qty;
   if (stockAfter === stockBefore - 2) ok("stock decremented on order");
   else fail("stock decremented on order", `${stockBefore} → ${stockAfter}`);
@@ -244,34 +245,48 @@ try {
   ).rows[0].r;
   if (bigOrder.shipping_fee_egp === 0 && bigOrder.cod_fee_egp === 20)
     ok("free shipping over LE 1,500 + COD fee applied");
-  else fail("free shipping over LE 1,500 + COD fee applied", JSON.stringify(bigOrder));
+  else
+    fail(
+      "free shipping over LE 1,500 + COD fee applied",
+      JSON.stringify(bigOrder),
+    );
 
   // Tampered totals are impossible by construction; invalid input rejected:
-  await expectError(client, "create_order rejects bad phone", `select public.create_order($1::jsonb)`, [
-    JSON.stringify({
-      customer_name: "X Y",
-      phone: "12345",
-      governorate_id: zone.id,
-      address: "somewhere long enough",
-      payment_method: "cod",
-      items: [{ variant_id: toner.id, quantity: 1 }],
-    }),
-  ]);
+  await expectError(
+    client,
+    "create_order rejects bad phone",
+    `select public.create_order($1::jsonb)`,
+    [
+      JSON.stringify({
+        customer_name: "X Y",
+        phone: "12345",
+        governorate_id: zone.id,
+        address: "somewhere long enough",
+        payment_method: "cod",
+        items: [{ variant_id: toner.id, quantity: 1 }],
+      }),
+    ],
+  );
   const lowStock = (
     await client.query(
       `select id, stock_qty from public.product_variants where stock_qty between 1 and 19 order by stock_qty limit 1`,
     )
   ).rows[0];
-  await expectError(client, "create_order rejects oversell", `select public.create_order($1::jsonb)`, [
-    JSON.stringify({
-      customer_name: "X Y",
-      phone: "01012398333",
-      governorate_id: zone.id,
-      address: "somewhere long enough",
-      payment_method: "cod",
-      items: [{ variant_id: lowStock.id, quantity: lowStock.stock_qty + 1 }],
-    }),
-  ]);
+  await expectError(
+    client,
+    "create_order rejects oversell",
+    `select public.create_order($1::jsonb)`,
+    [
+      JSON.stringify({
+        customer_name: "X Y",
+        phone: "01012398333",
+        governorate_id: zone.id,
+        address: "somewhere long enough",
+        payment_method: "cod",
+        items: [{ variant_id: lowStock.id, quantity: lowStock.stock_qty + 1 }],
+      }),
+    ],
+  );
 
   // --- get_order_by_token + submit_payment_proof ----------------------------
   const fetched = (
@@ -279,9 +294,16 @@ try {
       orderRes.access_token,
     ])
   ).rows[0].r;
-  if (fetched?.order_number === orderRes.order_number && fetched.items.length === 1)
+  if (
+    fetched?.order_number === orderRes.order_number &&
+    fetched.items.length === 1
+  )
     ok("get_order_by_token returns the order with items");
-  else fail("get_order_by_token returns the order with items", JSON.stringify(fetched));
+  else
+    fail(
+      "get_order_by_token returns the order with items",
+      JSON.stringify(fetched),
+    );
 
   await client.query(`select public.submit_payment_proof($1::uuid, $2, $3)`, [
     orderRes.access_token,
@@ -289,11 +311,13 @@ try {
     "REF-123",
   ]);
   const pstat = (
-    await client.query(`select payment_status from public.orders where order_number = $1`, [
-      orderRes.order_number,
-    ])
+    await client.query(
+      `select payment_status from public.orders where order_number = $1`,
+      [orderRes.order_number],
+    )
   ).rows[0].payment_status;
-  if (pstat === "proof_submitted") ok("submit_payment_proof transitions payment status");
+  if (pstat === "proof_submitted")
+    ok("submit_payment_proof transitions payment status");
   else fail("submit_payment_proof transitions payment status", pstat);
 
   await expectError(
@@ -336,28 +360,46 @@ try {
 
   // Restock on cancel
   const cancelStockBefore = (
-    await client.query(`select stock_qty from public.product_variants where id = $1`, [toner.id])
+    await client.query(
+      `select stock_qty from public.product_variants where id = $1`,
+      [toner.id],
+    )
   ).rows[0].stock_qty;
   await client.query(
     `update public.orders set fulfillment_status = 'cancelled' where order_number = $1`,
     [bigOrder.order_number],
   );
   const cancelStockAfter = (
-    await client.query(`select stock_qty from public.product_variants where id = $1`, [toner.id])
+    await client.query(
+      `select stock_qty from public.product_variants where id = $1`,
+      [toner.id],
+    )
   ).rows[0].stock_qty;
-  if (cancelStockAfter === cancelStockBefore + 3) ok("cancellation restocks items");
-  else fail("cancellation restocks items", `${cancelStockBefore} → ${cancelStockAfter}`);
+  if (cancelStockAfter === cancelStockBefore + 3)
+    ok("cancellation restocks items");
+  else
+    fail(
+      "cancellation restocks items",
+      `${cancelStockBefore} → ${cancelStockAfter}`,
+    );
 
   // --- RLS: anon sees nothing in orders/proofs; catalog only active ---------
   await client.query(`set role anon`);
-  const anonOrders = (await client.query(`select count(*)::int as c from public.orders`)).rows[0].c;
+  const anonOrders = (
+    await client.query(`select count(*)::int as c from public.orders`)
+  ).rows[0].c;
   if (anonOrders === 0) ok("RLS: anon cannot read any orders");
   else fail("RLS: anon cannot read any orders", anonOrders);
-  const anonProofs = (await client.query(`select count(*)::int as c from public.payment_proofs`)).rows[0].c;
+  const anonProofs = (
+    await client.query(`select count(*)::int as c from public.payment_proofs`)
+  ).rows[0].c;
   if (anonProofs === 0) ok("RLS: anon cannot read payment proofs");
   else fail("RLS: anon cannot read payment proofs", anonProofs);
-  const anonProducts = (await client.query(`select count(*)::int as c from public.products`)).rows[0].c;
-  if (Number(anonProducts) === Number(counts.products)) ok("RLS: anon reads active catalog");
+  const anonProducts = (
+    await client.query(`select count(*)::int as c from public.products`)
+  ).rows[0].c;
+  if (Number(anonProducts) === Number(counts.products))
+    ok("RLS: anon reads active catalog");
   else fail("RLS: anon reads active catalog", anonProducts);
   // RLS on UPDATE filters rows silently — assert zero rows affected.
   const anonUpdate = await client.query(
@@ -368,7 +410,9 @@ try {
   await client.query(`reset role`);
 
   await client.end();
-  console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);
+  console.log(
+    failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`,
+  );
 } finally {
   try {
     await epg.stop();

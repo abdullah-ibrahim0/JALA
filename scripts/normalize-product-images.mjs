@@ -24,9 +24,11 @@
  * Options
  *   --raw <dir>    raw input directory                default: public/products/_raw
  *   --out <dir>    output root                        default: public/products
- *   --trim         trim the uniform border (colour of the top-left pixel) before fitting
- *   --margin <f>   whitespace kept around a trimmed product as a fraction of the
- *                  canvas size (default 0.08; only meaningful with --trim)
+ *   --trim         trim a white or transparent border before fitting (images on a
+ *                  grey/coloured backdrop are left untrimmed on purpose)
+ *   --margin <f>   inset kept around every image as a fraction of the canvas size
+ *                  (default 0.08; applied only when --trim is on, so trimmed
+ *                  products and untrimmed backdrop shots share the same inset)
  *   --clean        delete the raw directory after a run with zero failures
  *   --dry-run      print the plan, write nothing
  */
@@ -110,6 +112,21 @@ function parseArgs(argv) {
 }
 
 /**
+ * Trimming only makes sense when the border is white or transparent: a grey or
+ * coloured studio backdrop would survive the trim as a tight box around the
+ * product, which looks worse on the white canvas than the untrimmed image.
+ */
+async function hasWhiteOrTransparentBorder(png) {
+  const { data } = await sharp(png)
+    .ensureAlpha()
+    .extract({ left: 0, top: 0, width: 1, height: 1 })
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const [r, g, b, a] = data;
+  return a < 16 || (r >= 245 && g >= 245 && b >= 245);
+}
+
+/**
  * Decode + auto-orient (+ optionally trim) the source into lossless PNG bytes
  * so the fit maths below works on the exact pixels that will be placed.
  */
@@ -119,7 +136,7 @@ async function prepare(input, trim) {
     .png()
     .toBuffer({ resolveWithObject: true });
   const original = { width: base.info.width, height: base.info.height };
-  if (trim) {
+  if (trim && (await hasWhiteOrTransparentBorder(base.data))) {
     try {
       const t = await sharp(base.data)
         .trim({ threshold: TRIM_THRESHOLD })

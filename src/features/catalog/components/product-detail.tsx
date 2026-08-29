@@ -66,9 +66,7 @@ export function ProductDetail({
   };
   const price = useMemo(
     () =>
-      selected
-        ? computeEffectivePrice(selected, priceable, promotions)
-        : null,
+      selected ? computeEffectivePrice(selected, priceable, promotions) : null,
     // eslint-disable-next-line react-hooks/exhaustive-deps -- priceable is derived from stable product fields
     [selected?.id, promotions],
   );
@@ -136,7 +134,9 @@ export function ProductDetail({
       {/* Gallery */}
       <div className="flex flex-col gap-3">
         <ProductImage
-          src={shown ? publicImageUrlClient("product-images", shown.path) : null}
+          src={
+            shown ? publicImageUrlClient("product-images", shown.path) : null
+          }
           alt={pickLocalized(locale, shown?.altEn ?? name, shown?.altAr)}
           sizes="(max-width: 1024px) 100vw, 50vw"
           priority
@@ -203,7 +203,11 @@ export function ProductDetail({
           product.shortDescAr,
         ) && (
           <p className="text-muted-foreground">
-            {pickLocalized(locale, product.shortDescEn ?? "", product.shortDescAr)}
+            {pickLocalized(
+              locale,
+              product.shortDescEn ?? "",
+              product.shortDescAr,
+            )}
           </p>
         )}
 
@@ -301,7 +305,11 @@ export function ProductDetail({
             rel="noopener noreferrer"
             className="flex items-center gap-2 rounded-xl bg-surface-blush px-4 py-3 text-sm font-medium text-foreground transition-colors hover:text-primary"
           >
-            <ChatCircleDots size={20} className="text-primary" aria-hidden="true" />
+            <ChatCircleDots
+              size={20}
+              className="text-primary"
+              aria-hidden="true"
+            />
             {t("product.askAboutProduct")}
           </a>
         )}

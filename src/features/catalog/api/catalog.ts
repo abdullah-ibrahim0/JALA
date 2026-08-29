@@ -223,7 +223,10 @@ async function fetchProducts(
 }
 
 export async function getNewArrivals(limit = 8): Promise<Product[]> {
-  return fetchProducts((q) => q.order("created_at", { ascending: false }), limit);
+  return fetchProducts(
+    (q) => q.order("created_at", { ascending: false }),
+    limit,
+  );
 }
 
 export async function getBestSellers(limit = 8): Promise<Product[]> {
@@ -289,14 +292,17 @@ export async function getBrands(): Promise<Brand[]> {
     .eq("active", true)
     .order("sort_order");
   if (error) throw new Error(`brands: ${error.message}`);
-  return z.array(brandRow).parse(data).map((b) => ({
-    id: b.id,
-    slug: b.slug,
-    nameEn: b.name_en,
-    nameAr: b.name_ar,
-    logoPath: b.logo_path,
-    featured: b.featured,
-  }));
+  return z
+    .array(brandRow)
+    .parse(data)
+    .map((b) => ({
+      id: b.id,
+      slug: b.slug,
+      nameEn: b.name_en,
+      nameAr: b.name_ar,
+      logoPath: b.logo_path,
+      featured: b.featured,
+    }));
 }
 
 export async function getBrandBySlug(slug: string): Promise<Brand | null> {
@@ -318,19 +324,24 @@ export async function getCategories(): Promise<Category[]> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("categories")
-    .select("id, slug, name_en, name_ar, image_path, parent_id, products(count)")
+    .select(
+      "id, slug, name_en, name_ar, image_path, parent_id, products(count)",
+    )
     .eq("active", true)
     .order("sort_order");
   if (error) throw new Error(`categories: ${error.message}`);
-  return z.array(categoryRow).parse(data).map((c) => ({
-    id: c.id,
-    slug: c.slug,
-    nameEn: c.name_en,
-    nameAr: c.name_ar,
-    imagePath: c.image_path,
-    parentId: c.parent_id,
-    productCount: c.products[0]?.count ?? 0,
-  }));
+  return z
+    .array(categoryRow)
+    .parse(data)
+    .map((c) => ({
+      id: c.id,
+      slug: c.slug,
+      nameEn: c.name_en,
+      nameAr: c.name_ar,
+      imagePath: c.image_path,
+      parentId: c.parent_id,
+      productCount: c.products[0]?.count ?? 0,
+    }));
 }
 
 const settingsRow = z.object({
@@ -393,20 +404,25 @@ export async function getShippingZones(): Promise<ShippingZone[]> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("shipping_zones")
-    .select("id, slug, name_en, name_ar, fee_egp, cod_fee_egp, eta_days_min, eta_days_max")
+    .select(
+      "id, slug, name_en, name_ar, fee_egp, cod_fee_egp, eta_days_min, eta_days_max",
+    )
     .eq("active", true)
     .order("sort_order");
   if (error) throw new Error(`shipping_zones: ${error.message}`);
-  return z.array(zoneRow).parse(data).map((zone) => ({
-    id: zone.id,
-    slug: zone.slug,
-    nameEn: zone.name_en,
-    nameAr: zone.name_ar,
-    feeEgp: zone.fee_egp,
-    codFeeEgp: zone.cod_fee_egp,
-    etaDaysMin: zone.eta_days_min,
-    etaDaysMax: zone.eta_days_max,
-  }));
+  return z
+    .array(zoneRow)
+    .parse(data)
+    .map((zone) => ({
+      id: zone.id,
+      slug: zone.slug,
+      nameEn: zone.name_en,
+      nameAr: zone.name_ar,
+      feeEgp: zone.fee_egp,
+      codFeeEgp: zone.cod_fee_egp,
+      etaDaysMin: zone.eta_days_min,
+      etaDaysMax: zone.eta_days_max,
+    }));
 }
 
 /** Public URL for a storage path in a public bucket. */

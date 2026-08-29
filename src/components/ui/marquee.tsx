@@ -1,6 +1,6 @@
-import { type ComponentPropsWithoutRef } from "react"
+import { type ComponentPropsWithoutRef } from "react";
 
-import { cn } from "@/lib/utils"
+import { cn } from "@/lib/utils";
 
 /**
  * Magic UI marquee (read + patched, BRIEF §4.5): CSS-only. JALA additions —
@@ -10,13 +10,13 @@ import { cn } from "@/lib/utils"
  * pass `reverse` in RTL.
  */
 interface MarqueeProps extends ComponentPropsWithoutRef<"div"> {
-  className?: string
-  reverse?: boolean
-  pauseOnHover?: boolean
-  paused?: boolean
-  children: React.ReactNode
-  vertical?: boolean
-  repeat?: number
+  className?: string;
+  reverse?: boolean;
+  pauseOnHover?: boolean;
+  paused?: boolean;
+  children: React.ReactNode;
+  vertical?: boolean;
+  repeat?: number;
 }
 
 export function Marquee({
@@ -38,7 +38,7 @@ export function Marquee({
           "flex-row": !vertical,
           "flex-col": vertical,
         },
-        className
+        className,
       )}
     >
       {Array(repeat)
@@ -55,12 +55,12 @@ export function Marquee({
                 "group-hover:[animation-play-state:paused]": pauseOnHover,
                 "[animation-play-state:paused]": paused,
                 "[animation-direction:reverse]": reverse,
-              }
+              },
             )}
           >
             {children}
           </div>
         ))}
     </div>
-  )
+  );
 }

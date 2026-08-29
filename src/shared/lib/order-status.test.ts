@@ -41,9 +41,9 @@ describe("fulfillment state machine", () => {
     expect(canTransitionFulfillment("new", "confirmed", codUnverified)).toBe(
       true,
     );
-    expect(
-      canTransitionFulfillment("confirmed", "packed", codUnverified),
-    ).toBe(true);
+    expect(canTransitionFulfillment("confirmed", "packed", codUnverified)).toBe(
+      true,
+    );
     expect(canTransitionFulfillment("packed", "shipped", codUnverified)).toBe(
       true,
     );
@@ -56,9 +56,9 @@ describe("fulfillment state machine", () => {
     expect(
       canTransitionFulfillment("new", "confirmed", instapayUnverified),
     ).toBe(false);
-    expect(
-      canTransitionFulfillment("new", "confirmed", instapayVerified),
-    ).toBe(true);
+    expect(canTransitionFulfillment("new", "confirmed", instapayVerified)).toBe(
+      true,
+    );
   });
 
   it("allows COD to confirm without verification", () => {
@@ -80,18 +80,18 @@ describe("fulfillment state machine", () => {
     expect(
       canTransitionFulfillment("cancelled", "confirmed", codUnverified),
     ).toBe(false);
-    expect(
-      canTransitionFulfillment("returned", "shipped", codUnverified),
-    ).toBe(false);
+    expect(canTransitionFulfillment("returned", "shipped", codUnverified)).toBe(
+      false,
+    );
   });
 
   it("allows cancellation only before shipping", () => {
     expect(canTransitionFulfillment("new", "cancelled", codUnverified)).toBe(
       true,
     );
-    expect(
-      canTransitionFulfillment("packed", "cancelled", codUnverified),
-    ).toBe(true);
+    expect(canTransitionFulfillment("packed", "cancelled", codUnverified)).toBe(
+      true,
+    );
     expect(
       canTransitionFulfillment("shipped", "cancelled", codUnverified),
     ).toBe(false);

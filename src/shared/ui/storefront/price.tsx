@@ -21,7 +21,9 @@ export function Price({
   const main = formatPrice(finalEgp);
 
   return (
-    <span className={cn("inline-flex flex-wrap items-baseline gap-x-2", className)}>
+    <span
+      className={cn("inline-flex flex-wrap items-baseline gap-x-2", className)}
+    >
       <span className="price font-semibold">
         {isFromPrice ? t("from", { price: main }) : main}
       </span>

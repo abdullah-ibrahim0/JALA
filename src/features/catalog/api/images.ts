@@ -13,7 +13,7 @@ import productImagesJson from "../assets/product-images.json";
  */
 
 interface BrandLogoEntry {
-  path: string;
+  path: string | null;
   sourceUrl?: string;
   sourcePage?: string;
   retrievedAt?: string;
@@ -23,7 +23,7 @@ interface BrandLogoEntry {
 }
 
 interface ProductImageEntry {
-  path: string;
+  path: string | null;
   variantLabel: string | null;
   sourceUrl?: string;
   sourcePage?: string;
@@ -40,17 +40,23 @@ export interface HeroImageEntry {
   retrievedAt?: string;
 }
 
-const brandLogos = brandLogosJson as Record<string, BrandLogoEntry | undefined>;
-const productImages = productImagesJson as Record<
+const brandLogos = brandLogosJson as unknown as Record<
+  string,
+  BrandLogoEntry | undefined
+>;
+const productImages = productImagesJson as unknown as Record<
   string,
   ProductImageEntry[] | undefined
 >;
-const heroImage = heroImageJson as Partial<HeroImageEntry>;
+const heroImage = heroImageJson as unknown as Partial<HeroImageEntry>;
 
 export type PublicBucket = "product-images" | "brand-logos" | "site-media";
 
 /** Storage path → public URL; local "/..." paths pass through untouched. */
-export function publicImageUrlClient(bucket: PublicBucket, path: string): string {
+export function publicImageUrlClient(
+  bucket: PublicBucket,
+  path: string,
+): string {
   if (path.startsWith("/")) return path;
   return `${env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/${bucket}/${path}`;
 }
@@ -67,9 +73,14 @@ export function resolveBrandLogoUrl(
 }
 
 /** Locally shipped product images for a slug (empty when none were sourced). */
-export function shippedProductImages(slug: string): ProductImageEntry[] {
+export function shippedProductImages(
+  slug: string,
+): (ProductImageEntry & { path: string })[] {
   return (productImages[slug] ?? []).filter(
-    (e) => e.status !== "not_found" && e.path,
+    (e): e is ProductImageEntry & { path: string } =>
+      e.status !== "not_found" &&
+      typeof e.path === "string" &&
+      e.path.length > 0,
   );
 }
 

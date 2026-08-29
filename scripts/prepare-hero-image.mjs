@@ -45,8 +45,7 @@ function parseArgs(argv) {
     else if (arg === "--name") opts.name = value();
     else if (arg === "--focus") {
       const parts = value().split(",").map(Number);
-      const valid =
-        parts.length === 2 && parts.every((n) => n >= 0 && n <= 1);
+      const valid = parts.length === 2 && parts.every((n) => n >= 0 && n <= 1);
       if (!valid) throw new Error("--focus expects x,y with both in 0..1");
       opts.focus = parts;
     } else if (arg === "--help" || arg === "-h") {
@@ -94,14 +93,15 @@ export async function exportHero(input, { out, name, focus = null }) {
 
   const mobilePath = join(out, `${name}-mobile.webp`);
   const mobileSource = sharp(input).rotate();
-  const mobile = await (focus
-    ? mobileSource
-        .extract(portraitRegion(width, height, focus))
-        .resize(MOBILE.width, MOBILE.height, { fit: "fill" })
-    : mobileSource.resize(MOBILE.width, MOBILE.height, {
-        fit: "cover",
-        position: sharp.strategy.attention,
-      })
+  const mobile = await (
+    focus
+      ? mobileSource
+          .extract(portraitRegion(width, height, focus))
+          .resize(MOBILE.width, MOBILE.height, { fit: "fill" })
+      : mobileSource.resize(MOBILE.width, MOBILE.height, {
+          fit: "cover",
+          position: sharp.strategy.attention,
+        })
   )
     .webp({ quality: WEBP_QUALITY })
     .toFile(mobilePath);

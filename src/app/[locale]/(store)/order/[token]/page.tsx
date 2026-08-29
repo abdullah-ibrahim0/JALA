@@ -46,7 +46,10 @@ export default async function OrderPage({
   const loc = locale as Locale;
 
   const contactHref = settings.whatsappNumber
-    ? whatsappLink(settings.whatsappNumber, `${t("orderNumber", { number: order.order_number })}`)
+    ? whatsappLink(
+        settings.whatsappNumber,
+        `${t("orderNumber", { number: order.order_number })}`,
+      )
     : null;
 
   const showPaymentPanel =
@@ -89,7 +92,9 @@ export default async function OrderPage({
           instapayHandle={settings.instapayHandle}
           walletNumbers={settings.walletNumbers}
           whatsappNumber={settings.whatsappNumber}
-          alreadySubmitted={order.has_proof && order.payment_status !== "rejected"}
+          alreadySubmitted={
+            order.has_proof && order.payment_status !== "rejected"
+          }
         />
       )}
 
@@ -108,16 +113,28 @@ export default async function OrderPage({
                       ? publicImageUrlClient("product-images", item.image_path)
                       : null
                   }
-                  alt={pickLocalized(loc, item.product_name_en, item.product_name_ar)}
+                  alt={pickLocalized(
+                    loc,
+                    item.product_name_en,
+                    item.product_name_ar,
+                  )}
                   sizes="56px"
                 />
               </div>
               <div className="min-w-0 flex-1">
                 <p className="line-clamp-1 text-sm font-medium">
-                  {pickLocalized(loc, item.product_name_en, item.product_name_ar)}
+                  {pickLocalized(
+                    loc,
+                    item.product_name_en,
+                    item.product_name_ar,
+                  )}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  {pickLocalized(loc, item.variant_label_en, item.variant_label_ar)}
+                  {pickLocalized(
+                    loc,
+                    item.variant_label_en,
+                    item.variant_label_ar,
+                  )}
                   {" × "}
                   <span className="price">{item.quantity}</span>
                 </p>
@@ -132,7 +149,10 @@ export default async function OrderPage({
 
       {/* Totals */}
       <div className="flex flex-col gap-1.5 rounded-xl bg-surface-blush p-4 text-sm">
-        <Row label={tCart("subtotal")} value={formatPrice(order.subtotal_egp)} />
+        <Row
+          label={tCart("subtotal")}
+          value={formatPrice(order.subtotal_egp)}
+        />
         <Row
           label={tCheckout("shippingTo", {
             governorate: pickLocalized(
@@ -144,7 +164,10 @@ export default async function OrderPage({
           value={formatPrice(order.shipping_fee_egp)}
         />
         {order.cod_fee_egp > 0 && (
-          <Row label={tCheckout("cod")} value={formatPrice(order.cod_fee_egp)} />
+          <Row
+            label={tCheckout("cod")}
+            value={formatPrice(order.cod_fee_egp)}
+          />
         )}
         <div className="mt-1 flex justify-between border-t border-border pt-2 text-base font-semibold">
           <span>{tCart("total")}</span>

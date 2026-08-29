@@ -1,1 +1,254 @@
-{}
+{
+  "cosrx": {
+    "path": "/brands/cosrx.webp",
+    "sourceUrl": "https://www.cosrx.com/cdn/shop/files/COSRX.png?v=1658313147",
+    "sourcePage": "https://www.cosrx.com/",
+    "retrievedAt": "2026-08-29",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Header logo (h1.logo__link 'COSRX Official'). Only a 129x27 px PNG exists on cosrx.com; cosrx.co.kr serves the same mark at 130x27 (/design/cosrx/phps/common/logo.png). Upscaled 2x during normalization; no SVG published. Fallback to PNG."
+  },
+  "anua": {
+    "path": "/brands/anua.svg",
+    "sourceUrl": "https://anua.kr/anua/online/00_ecmall/logo/anua_logo_2025.svg",
+    "sourcePage": "https://anua.kr/",
+    "retrievedAt": "2026-08-29",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Header SVG on the Korean official mall (Adobe Illustrator export, 2025 wordmark). anua.com (global Shopify store) only serves a 247x60 PNG of the same mark."
+  },
+  "beauty-of-joseon": {
+    "path": "/brands/beauty-of-joseon.webp",
+    "sourceUrl": "https://beautyofjoseon.com/cdn/shop/files/boj-logo-text-default.png?v=1765267757",
+    "sourcePage": "https://beautyofjoseon.com/",
+    "retrievedAt": "2026-08-29",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Header wordmark PNG 2501x236 (Shopify original, width parameter removed). Fallback to PNG - no SVG published."
+  },
+  "medicube": {
+    "path": "/brands/medicube.svg",
+    "sourceUrl": "https://medicube.global/images/logo.svg",
+    "sourcePage": "https://medicube.global/",
+    "retrievedAt": "2026-08-29",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Header SVG (430x155 viewBox) - the current 'medicube | K-BEAUTY TECH' lockup, kept as published. Identical asset is served by medicube.us (25ME_global.svg). themedicube.com does not resolve."
+  },
+  "torriden": {
+    "path": "/brands/torriden.webp",
+    "sourceUrl": "https://torriden.us/cdn/shop/files/black.png?v=1750661343",
+    "sourcePage": "https://torriden.us/",
+    "retrievedAt": "2026-08-29",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Header wordmark PNG 1182x226 from the brand-run US store (contact torriden.usa@torriden.com). torriden.com (KR, NHN Commerce) only exposes a 155x29 header PNG and a white-only footer PNG. Fallback to PNG."
+  },
+  "round-lab": {
+    "path": "/brands/round-lab.webp",
+    "sourceUrl": "https://roundlab.com/cdn/shop/files/ROUND_LAB_LOGO.png?v=1772847590",
+    "sourcePage": "https://roundlab.com/",
+    "retrievedAt": "2026-08-29",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Header PNG 800x153 from the Round Lab U.S. Official Shop; roundlab.co.kr serves the same mark at only 150x40. Fallback to PNG."
+  },
+  "isntree": {
+    "path": "/brands/isntree.webp",
+    "sourceUrl": "https://isntree.com/web/upload/fixed_logo.png",
+    "sourcePage": "https://isntree.com/",
+    "retrievedAt": "2026-08-29",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Header PNG, only 154x47 px on the official Korean site (upscaled 2x during normalization). en.isntree.com is an unconfigured Cafe24 shell; the several English '*isntree*.com official' shops could not be verified as brand-owned and were not used. Fallback to PNG."
+  },
+  "some-by-mi": {
+    "path": "/brands/some-by-mi.webp",
+    "sourceUrl": "https://somebymi.com/web/upload/category/editor/2025/08/19/35279b3e93f1e77a767fe2d5850a75e0.png",
+    "sourcePage": "https://somebymi.com/",
+    "retrievedAt": "2026-08-29",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Header wordmark PNG (alt '썸바이미') on the SOMEBYMI Official Store; 14363x2709 source downscaled. Fallback to PNG - no SVG published."
+  },
+  "axis-y": {
+    "path": "/brands/axis-y.webp",
+    "sourceUrl": "https://www.axis-y.com/cdn/shop/files/AXIS-Y_LogoAv1_854c7e2a-6d70-42ea-ab76-112b44644fc6.png?v=1741832265",
+    "sourcePage": "https://www.axis-y.com/",
+    "retrievedAt": "2026-08-29",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Header wordmark PNG 800x107. The site also serves the 'ay' monogram (AXIS-Y_NewLogo-02) which was not used. Fallback to PNG."
+  },
+  "tirtir": {
+    "path": "/brands/tirtir.webp",
+    "sourceUrl": "https://tirtir.global/cdn/shop/files/black.png?v=1763012769",
+    "sourcePage": "https://tirtir.global/",
+    "retrievedAt": "2026-08-29",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Header PNG 2700x507 (alt 'TIRTIR Official') from the TIRTIR Official Mall. tirtir.com is a parked for-sale domain; tirtir.us redirects to tirtir.global. Fallback to PNG."
+  },
+  "im-from": {
+    "path": "/brands/im-from.svg",
+    "sourceUrl": "https://imfrom.co.kr/web/img/common/logo_v2.svg",
+    "sourcePage": "https://imfrom.co.kr/",
+    "retrievedAt": "2026-08-29",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Header SVG (173x30 viewBox, black variant; the markup references the white twin logo_v2_w.svg). imfrom.kr does not resolve, imfrom.com is a parked lander, theimfrom.com is an Amazon-affiliate site rather than the brand."
+  },
+  "mixsoon": {
+    "path": "/brands/mixsoon.webp",
+    "sourceUrl": "https://mixsoon.co.kr/web/upload/images/logo-b.png",
+    "sourcePage": "https://mixsoon.co.kr/",
+    "retrievedAt": "2026-08-29",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Header PNG 1006x239 (black variant) from the official Korean mall. mixsoon.com is a for-sale domain. Fallback to PNG."
+  },
+  "purito": {
+    "path": "/brands/purito.svg",
+    "sourceUrl": "https://purito.com/",
+    "sourcePage": "https://purito.com/",
+    "retrievedAt": "2026-08-29",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Inline <svg> copied verbatim from the header (h1#logo > i.logo-purito, 205.8x59.7 viewBox) - sourceUrl is the page because the asset is inline. The site pairs it with a separate 'SEOUL' SVG (i.logo-seoul) that was intentionally not merged in."
+  },
+  "skin1004": {
+    "path": "/brands/skin1004.webp",
+    "sourceUrl": "https://www.skin1004.com/cdn/shop/files/SKIN1004_LOGO_300PX_30c77c72-0035-4b50-ba2c-f2c7a36a0d9d.png?v=1738771518",
+    "sourcePage": "https://www.skin1004.com/",
+    "retrievedAt": "2026-08-29",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Header PNG 300x46 (mark itself 300x24, slightly upscaled to fit). The og:image variant is white-backed and was not used. Fallback to PNG."
+  },
+  "haruharu-wonder": {
+    "path": "/brands/haruharu-wonder.webp",
+    "sourceUrl": "https://haruharu.com/web/upload/moen/logo.png",
+    "sourcePage": "https://haruharu.com/",
+    "retrievedAt": "2026-08-29",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Header PNG from the brand-owned Korean mall (DFS Company, cs@thedfs.co.kr), only 102x38 px - upscaled 2x during normalization, so it is soft. haruharuwonder.com (global) renders the logo as plain text and publishes no logo image. Fallback to PNG."
+  },
+  "dr-althea": {
+    "path": "/brands/dr-althea.webp",
+    "sourceUrl": "https://doctoraltheaglobal.com/cdn/shop/files/Dr.althea_logo_nb_2.png?v=1786697882",
+    "sourcePage": "https://doctoraltheaglobal.com/",
+    "retrievedAt": "2026-08-29",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Header PNG 3545x1182 from the official global store. dralthea.com and dr-althea.com do not resolve. Fallback to PNG."
+  },
+  "tocobo": {
+    "path": "/brands/tocobo.webp",
+    "sourceUrl": "https://tocobo.us/cdn/shop/files/TOCOBO_LOGO_5363dda7-0182-4a3c-a920-dc2e018be6ec.png?v=1730877639",
+    "sourcePage": "https://tocobo.us/",
+    "retrievedAt": "2026-08-29",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Header PNG 3773x1000 (red wordmark) from TOCOBO US Official. tocobo.com is a parked lander. Fallback to PNG."
+  },
+  "mary-and-may": {
+    "path": "/brands/mary-and-may.webp",
+    "sourceUrl": "https://marynmay.com/cdn/shop/files/Mary_May-Logo.png?v=1752049113",
+    "sourcePage": "https://marynmay.com/",
+    "retrievedAt": "2026-08-29",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Header PNG 2500x408 from the official global store (operated by AID Korea Corp., @marynmay_official). maryandmay.com is a parked domain. Fallback to PNG."
+  },
+  "celimax": {
+    "path": "/brands/celimax.webp",
+    "sourceUrl": "https://ktoljclfibnxojcracum.supabase.co/storage/v1/object/public/assets/homepage/celimax_bi_1.png",
+    "sourcePage": "https://www.celimax.com/",
+    "retrievedAt": "2026-08-29",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Header BI PNG 800x169 served from the site's own Supabase storage (decoded from its /_next/image URL). Fallback to PNG."
+  },
+  "glow-recipe": {
+    "path": "/brands/glow-recipe.webp",
+    "sourceUrl": "https://www.glowrecipe.com/cdn/shop/files/GLOW_TYPOGRAPHIC_7152e569-f2c6-4c54-933b-679050cbfc81.png?v=1633360446",
+    "sourcePage": "https://www.glowrecipe.com/",
+    "retrievedAt": "2026-08-29",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Header typographic logo PNG 1177x111 (Shopify original of the _600x header variant). Fallback to PNG."
+  },
+  "numbuzin": {
+    "path": "/brands/numbuzin.webp",
+    "sourceUrl": "https://us.numbuzin.com/cdn/shop/files/250304_______US__04.png?v=1748827912",
+    "sourcePage": "https://us.numbuzin.com/",
+    "retrievedAt": "2026-08-29",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Header PNG 5000x1250 from numbuzin's US official store (subdomain of numbuzin.com). numbuzin.com (KR) injects its logo through a Cafe24 banner script, so no static asset is exposed there. Fallback to PNG."
+  },
+  "paulas-choice": {
+    "path": "/brands/paulas-choice.svg",
+    "sourceUrl": "https://www.paulaschoice.com/on/demandware.static/-/Library-Sites-paulachoice/default/dw8b4ff1a6/images/header/logo.svg",
+    "sourcePage": "https://www.paulaschoice.com/",
+    "retrievedAt": "2026-08-29",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Header SVG (276x20 viewBox) copied verbatim."
+  },
+  "eqqualberry": {
+    "path": "/brands/eqqualberry.webp",
+    "sourceUrl": "https://eqqualberryglobal.com/cdn/shop/files/logo_65ff423d-b054-433a-a070-2434ec46ec46.png?v=1766995622",
+    "sourcePage": "https://eqqualberryglobal.com/",
+    "retrievedAt": "2026-08-29",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Header PNG 1560x160 (red wordmark; the mobile-header asset, same art as the 390x40 desktop one) from the official global store. eqqualberry.com (KR) only exposes white inline SVGs designed for its dark header. Fallback to PNG."
+  },
+  "arencia": {
+    "path": "/brands/arencia.webp",
+    "sourceUrl": "https://arencia.co.kr/web/upload/share-image-1-2e47fafa442d3cd04f7346bd7db97885.png",
+    "sourcePage": "https://arencia.co.kr/",
+    "retrievedAt": "2026-08-29",
+    "format": "webp",
+    "status": "ok",
+    "notes": "og:image of the official Korean site, used because the header logo is injected by a Cafe24 banner script: a clean transparent 'Arencia' wordmark (1200x1200 canvas, mark 972x221). arencia.us (@arencia_global) serves Arencia_Logo_Black_Tight.png at 5106x1144, but its brand ownership could not be confirmed from arencia.com, so it was not used. Fallback to PNG."
+  },
+  "farmstay": {
+    "path": "/brands/farmstay.webp",
+    "sourceUrl": "https://en.fscos.com/skin_img/logo.png",
+    "sourcePage": "https://en.fscos.com/",
+    "retrievedAt": "2026-08-29",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Header PNG 574x116 from Myungin Cosmetics' official FARMSTAY mall (Cafe24 mall id myungin75). farmstay.co.kr is NongHyup's farm-stay tourism programme, not the cosmetics brand; farmstaykorea.com does not resolve. Fallback to PNG."
+  },
+  "epii": {
+    "path": "/brands/epii.webp",
+    "sourceUrl": "https://epii.shop/cdn/shop/files/8feb57f8adebf0d27b6677fe4fc1ea43.png?v=1767164605",
+    "sourcePage": "https://epii.shop/",
+    "retrievedAt": "2026-08-29",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Header PNG 842x595 (mark 401x224). epii.shop is the brand's own D2C store ('EPII IN YOUR SKIN EPISODE', @epii_global on Instagram/TikTok, first-person brand About page); identity cross-checked against retailer brand pages. Brand launched in 2026 - re-verify against a press kit if one appears. Fallback to PNG."
+  },
+  "seoul-1988": {
+    "path": null,
+    "sourceUrl": null,
+    "sourcePage": null,
+    "retrievedAt": "2026-08-29",
+    "format": null,
+    "status": "not_found",
+    "notes": "SEOUL 1988 is a product line of K-SECRET (ksecretcosmetics.com), which publishes only the K-SECRET logo; /collections/seoul-1988 returns 404. seoul1988.org ('SEOUL 1988 - Official Website') is an affiliate-style catalogue page with a text-only logo and 'Check Price' links, so it could not be treated as brand-owned. No official logo asset located."
+  },
+  "tresia": {
+    "path": null,
+    "sourceUrl": null,
+    "sourcePage": null,
+    "retrievedAt": "2026-08-29",
+    "format": null,
+    "status": "not_found",
+    "notes": "No brand named 'Tresia' could be identified. Closest matches are TERESIA (Korean marine-collagen brand, teresia24.cafe24.com, stocked by Source Beauty Egypt) and Trisia Cosmetics; the spelling mismatch is too large to assume, so nothing was downloaded."
+  }
+}

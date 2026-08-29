@@ -25,7 +25,12 @@ export function BottomNav() {
     { href: "/", icon: House, label: t("home") },
     { href: "/search", icon: MagnifyingGlass, label: t("search") },
     { href: "/consultation", icon: ChatCircleDots, label: t("consultation") },
-    { href: "/cart", icon: ShoppingBagOpen, label: t("cart"), badge: cartCount },
+    {
+      href: "/cart",
+      icon: ShoppingBagOpen,
+      label: t("cart"),
+      badge: cartCount,
+    },
   ] as const;
 
   return (

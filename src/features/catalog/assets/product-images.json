@@ -1,1 +1,370 @@
-{}
+{
+  "cosrx-advanced-snail-96-mucin-power-essence": [
+    {
+      "path": "/products/cosrx-advanced-snail-96-mucin-power-essence/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0513/3775/6828/files/james_800x1067_1_1_4e9750cc-2cd6-4817-ace5-be2305a85806.jpg?v=1763111577",
+      "sourcePage": "https://www.cosrx.com/products/advanced-snail-96-mucin-power-essence",
+      "retrievedAt": "2026-08-29",
+      "status": "ok",
+      "notes": "100 mL variant packshot on a light-grey studio backdrop; 800x1067 is the largest size the official store serves."
+    }
+  ],
+  "cosrx-low-ph-good-morning-gel-cleanser": [
+    {
+      "path": "/products/cosrx-low-ph-good-morning-gel-cleanser/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0513/3775/6828/files/low-ph-good-morning-gel-cleanser-cosrx-official-1.jpg?v=1768785801",
+      "sourcePage": "https://www.cosrx.com/products/low-ph-good-morning-gel-cleanser",
+      "retrievedAt": "2026-08-29",
+      "status": "ok",
+      "notes": "Light-grey studio backdrop; 800x1067 is the largest size the official store serves."
+    }
+  ],
+  "anua-heartleaf-77-soothing-toner": [
+    {
+      "path": "/products/anua-heartleaf-77-soothing-toner/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0753/1429/9158/files/anua-us-toner-heartleaf-77-soothing-toner-1239193744.jpg?v=1779181932",
+      "sourcePage": "https://anua.us/products/heartleaf-77-soothing-toner",
+      "retrievedAt": "2026-08-29",
+      "status": "ok",
+      "notes": ""
+    }
+  ],
+  "anua-heartleaf-pore-control-cleansing-oil": [
+    {
+      "path": "/products/anua-heartleaf-pore-control-cleansing-oil/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0753/1429/9158/files/anua-us-cleanser-heartleaf-pore-control-cleansing-oil-1239193742.jpg?v=1779181871",
+      "sourcePage": "https://anua.us/products/heartleaf-pore-control-cleansing-oil-200ml",
+      "retrievedAt": "2026-08-29",
+      "status": "ok",
+      "notes": ""
+    }
+  ],
+  "beauty-of-joseon-relief-sun-rice-probiotics": [
+    {
+      "path": "/products/beauty-of-joseon-relief-sun-rice-probiotics/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/03_0805__-_ROW.jpg?v=1787196277",
+      "sourcePage": "https://beautyofjoseon.com/products/relief-sun-rice-probiotics",
+      "retrievedAt": "2026-08-29",
+      "status": "ok",
+      "notes": "The official page (same handle) now sells the renewed formula labelled Relief Sun : Rice + Niacinamide in the same tube; no Rice + Probiotics packshot remains on beautyofjoseon.com. Cream-coloured backdrop."
+    }
+  ],
+  "beauty-of-joseon-glow-deep-serum": [
+    {
+      "path": "/products/beauty-of-joseon-glow-deep-serum/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/glow-deep-serum-rice-alpha-arbutin-1-front.webp?v=1770617920",
+      "sourcePage": "https://beautyofjoseon.com/products/glow-deep-serum-rice-alpha-arbutin",
+      "retrievedAt": "2026-08-29",
+      "status": "ok",
+      "notes": "Beige studio backdrop (brand packshot style)."
+    }
+  ],
+  "medicube-zero-pore-pads-2": [
+    {
+      "path": "/products/medicube-zero-pore-pads-2/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0156/3905/2336/files/ZeroPorePads_3_604112a1-5eea-46cd-a60a-c9a0d99c36d8.jpg?v=1734678669",
+      "sourcePage": "https://medicube.us/products/zero-pore-pad-1",
+      "retrievedAt": "2026-08-29",
+      "status": "ok",
+      "notes": "Only packshot on the official store; award badges (Vogue, 6M sold, Amazon #1) are baked into the image."
+    }
+  ],
+  "medicube-collagen-niacinamide-jelly-cream": [
+    {
+      "path": "/products/medicube-collagen-niacinamide-jelly-cream/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0156/3905/2336/files/jelly50ml_th2_1.jpg?v=1766563329",
+      "sourcePage": "https://medicube.us/products/collagen-niacinamide-jelly-cream",
+      "retrievedAt": "2026-08-29",
+      "status": "ok",
+      "notes": "50 ml variant packshot (identical jar design)."
+    }
+  ],
+  "torriden-dive-in-serum": [
+    {
+      "path": "/products/torriden-dive-in-serum/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0920/1644/3758/files/DIVEINSerum1_631ac0e3-a77b-422a-a806-bf34477cac19.jpg?v=1753346213",
+      "sourcePage": "https://torriden.us/products/dive-in-serum",
+      "retrievedAt": "2026-08-29",
+      "status": "ok",
+      "notes": "Angled packshot with soft shadow; the only white-background product image on the official store."
+    }
+  ],
+  "torriden-dive-in-soothing-cream": [
+    {
+      "path": "/products/torriden-dive-in-soothing-cream/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0920/1644/3758/files/DIVEINSoothingCream-jar-1_64bb3003-ef23-44bd-bb46-0f50fae2eee7.jpg?v=1753346446",
+      "sourcePage": "https://torriden.us/products/dive-in-soothing-cream",
+      "retrievedAt": "2026-08-29",
+      "status": "ok",
+      "notes": "Jar type; angled packshot with soft shadow."
+    }
+  ],
+  "round-lab-1025-dokdo-toner": [
+    {
+      "path": "/products/round-lab-1025-dokdo-toner/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://roundlab.co.kr/web/product/big/202511/1c345b7287e97f2733f49315da42eea1.jpg",
+      "sourcePage": "https://roundlab.co.kr/product/detail.html?product_no=22",
+      "retrievedAt": "2026-08-29",
+      "status": "ok",
+      "notes": "From the brand-owned Korean mall (roundlab.co.kr): every packshot on roundlab.com carries award badges. 800x800 is the largest size served."
+    }
+  ],
+  "round-lab-birch-juice-moisturizing-sunscreen": [
+    {
+      "path": "/products/round-lab-birch-juice-moisturizing-sunscreen/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://roundlab.co.kr/web/product/big/202511/adeb0024e3e3a5c01fe9d3d40e5dddb1.jpg",
+      "sourcePage": "https://roundlab.co.kr/product/detail.html?product_no=138",
+      "retrievedAt": "2026-08-29",
+      "status": "ok",
+      "notes": "SPF50+ PA++++ version from the brand-owned Korean mall; roundlab.com only lists the US SPF45 bundle and the Sun Serum. 800x800 is the largest size served."
+    }
+  ],
+  "isntree-hyaluronic-acid-toner-plus": [
+    {
+      "path": "/products/isntree-hyaluronic-acid-toner-plus/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0685/1762/5926/files/Thum_Hyaluronic_Acid_Toner_Plus.png?v=1776407007",
+      "sourcePage": "https://isntree-global.com/products/isntree-hyaluronic-acid-toner-plus-200ml",
+      "retrievedAt": "2026-08-29",
+      "status": "ok",
+      "notes": "Transparent PNG."
+    }
+  ],
+  "some-by-mi-aha-bha-pha-30-days-miracle-toner": [
+    {
+      "path": "/products/some-by-mi-aha-bha-pha-30-days-miracle-toner/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://somebymi.com/web/product/big/202412/595ada9757e13df90f36fac8e02e81ed.jpg",
+      "sourcePage": "https://somebymi.com/product/detail.html?product_no=73",
+      "retrievedAt": "2026-08-29",
+      "status": "ok",
+      "notes": "Brand-owned Korean site (no official global storefront exists); light-grey studio backdrop."
+    }
+  ],
+  "axis-y-dark-spot-correcting-glow-serum": [
+    {
+      "path": "/products/axis-y-dark-spot-correcting-glow-serum/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0578/0157/2530/files/9ff5d79afa157b3862577adfcdc9caa4.png?v=1781504891",
+      "sourcePage": "https://axis-y.com/products/dark-spot-correcting-glow-serum",
+      "retrievedAt": "2026-08-29",
+      "status": "ok",
+      "notes": "Transparent PNG."
+    }
+  ],
+  "tirtir-mask-fit-red-cushion": [
+    {
+      "path": "/products/tirtir-mask-fit-red-cushion/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0663/2757/6795/files/Artboard_13_2x_c6960fce-bae8-4eb7-8bb1-00656eabbee7.jpg?v=1770792573",
+      "sourcePage": "https://tirtir.us/products/mask-fit-red-cushion",
+      "retrievedAt": "2026-08-29",
+      "status": "ok",
+      "notes": "Only badge- and text-free packshot in the official gallery; beige backdrop."
+    },
+    {
+      "path": null,
+      "variantLabel": "17C Porcelain",
+      "sourceUrl": null,
+      "sourcePage": "https://tirtir.us/products/mask-fit-red-cushion",
+      "retrievedAt": "2026-08-29",
+      "status": "not_found",
+      "notes": "The official store offers no per-shade image for the full-size cushion: the shade is a variant option without its own image (shade photos exist only on the Mini and the bundle-set listings)."
+    },
+    {
+      "path": null,
+      "variantLabel": "21N Ivory",
+      "sourceUrl": null,
+      "sourcePage": "https://tirtir.us/products/mask-fit-red-cushion",
+      "retrievedAt": "2026-08-29",
+      "status": "not_found",
+      "notes": "The official store offers no per-shade image for the full-size cushion: the shade is a variant option without its own image (shade photos exist only on the Mini and the bundle-set listings)."
+    },
+    {
+      "path": null,
+      "variantLabel": "23N Sand",
+      "sourceUrl": null,
+      "sourcePage": "https://tirtir.us/products/mask-fit-red-cushion",
+      "retrievedAt": "2026-08-29",
+      "status": "not_found",
+      "notes": "The official store offers no per-shade image for the full-size cushion: the shade is a variant option without its own image (shade photos exist only on the Mini and the bundle-set listings)."
+    }
+  ],
+  "im-from-rice-toner": [
+    {
+      "path": "/products/im-from-rice-toner/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://imfrom.co.kr/web/product/big/202502/738e6dedb87c7c233a117873d5b66112.jpg",
+      "sourcePage": "https://imfrom.co.kr/product/detail.html?product_no=229",
+      "retrievedAt": "2026-08-29",
+      "status": "ok",
+      "notes": "Brand-owned Korean official mall (imfrom.co.kr); 930x1056 is the largest size served."
+    }
+  ],
+  "mixsoon-bean-essence": [
+    {
+      "path": "/products/mixsoon-bean-essence/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/bean_essenceee.png?v=1773039021",
+      "sourcePage": "https://mixsoon.us/products/mixsoon-hydrate-protect-duo-bean-essence-50ml-bean-sunscreen-50ml",
+      "retrievedAt": "2026-08-29",
+      "status": "ok",
+      "notes": "Transparent single-bottle packshot published on the official duo listing; the 50 ml product page (https://mixsoon.us/products/mixsoon-bean-essence-50ml) only has a badge-stamped version of the same shot."
+    }
+  ],
+  "purito-daily-soft-touch-sunscreen": [
+    {
+      "path": "/products/purito-daily-soft-touch-sunscreen/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://purito.com/wp-content/uploads/2025/08/DTST_thumb-1.png",
+      "sourcePage": "https://purito.com/product/daily-soft-touch-sunscreen-spf50-pa/",
+      "retrievedAt": "2026-08-29",
+      "status": "ok",
+      "notes": "Transparent catalogue thumbnail served on https://purito.com/product-categories/sun-care/; the product page gallery only has styled shots."
+    }
+  ],
+  "skin1004-madagascar-centella-ampoule": [
+    {
+      "path": "/products/skin1004-madagascar-centella-ampoule/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0590/4538/0253/files/skin1004-ampoule-serum-centella-ampoule-40725717221622.png?v=1717577035",
+      "sourcePage": "https://skin1004.com/products/skin1004-madagascar-centella-ampoule",
+      "retrievedAt": "2026-08-29",
+      "status": "ok",
+      "notes": "55 ml variant packshot (transparent PNG); the 100 ml image carries a retailer badge."
+    }
+  ],
+  "haruharu-wonder-black-rice-hyaluronic-toner": [
+    {
+      "path": "/products/haruharu-wonder-black-rice-hyaluronic-toner/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0707/0190/8217/files/150ml_11e70ee9-f850-4fe7-8e7e-a960590e938d.jpg?v=1751443548",
+      "sourcePage": "https://haruharuwonder.com/products/haruharuwonder-black-rice-hyaluronic-toner",
+      "retrievedAt": "2026-08-29",
+      "status": "ok",
+      "notes": "150 ml variant packshot."
+    }
+  ],
+  "dr-althea-345-relief-cream": [
+    {
+      "path": "/products/dr-althea-345-relief-cream/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0082/1346/3093/files/345_ac454af4-b078-4619-a63a-1201465548e9.jpg?v=1786083592",
+      "sourcePage": "https://doctoraltheaglobal.com/products/345-relief-cream",
+      "retrievedAt": "2026-08-29",
+      "status": "ok",
+      "notes": "700x700 is the largest size on the official global store; doctoraltheaofficial.com was skipped (US-registered reseller shop, not brand-owned)."
+    }
+  ],
+  "tocobo-bio-watery-sun-cream": [
+    {
+      "path": "/products/tocobo-bio-watery-sun-cream/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://tocobo.co.kr/web/product/big/202306/346d1e021b7c93021ceb5e1f650229e3.png",
+      "sourcePage": "https://tocobo.co.kr/product/detail.html?product_no=31",
+      "retrievedAt": "2026-08-29",
+      "status": "ok",
+      "notes": "Transparent PNG (955x955) from the brand-owned Korean mall; tocobo.com is a parked domain and the tocobo.us images carry badges or swatches."
+    }
+  ],
+  "mary-and-may-lemon-niacinamide-wash-off-pack": [
+    {
+      "path": "/products/mary-and-may-lemon-niacinamide-wash-off-pack/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0858/2558/5445/files/28_1d6d0c78-bb5a-4650-99ee-a68935a2587b.jpg?v=1714446814",
+      "sourcePage": "https://marynmay.com/products/mary-may-lemon-niacinamide-glow-wash-off-pack-125g",
+      "retrievedAt": "2026-08-29",
+      "status": "ok",
+      "notes": ""
+    }
+  ],
+  "celimax-the-real-noni-energy-ampoule": [
+    {
+      "path": "/products/celimax-the-real-noni-energy-ampoule/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0400/6930/0374/files/celimax-serum-ampoule-the-real-noni-energy-ampoule-1234217387.jpg?v=1777022769",
+      "sourcePage": "https://celimax.us/products/celimax-the-real-noni-energy-ampoule",
+      "retrievedAt": "2026-08-29",
+      "status": "ok",
+      "notes": "Light-grey studio backdrop."
+    }
+  ],
+  "glow-recipe-watermelon-glow-niacinamide-dew-drops": [
+    {
+      "path": "/products/glow-recipe-watermelon-glow-niacinamide-dew-drops/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0543/8301/files/5_14_24_PDP_CLAIM_REFRESH_WM_DEWDROPS-08.jpg?v=1718220781",
+      "sourcePage": "https://glowrecipe.com/products/watermelon-glow-niacinamide-dew-drops",
+      "retrievedAt": "2026-08-29",
+      "status": "ok",
+      "notes": "The brand shoots every packshot on its pink backdrop; this is the only text- and badge-free bottle shot on the official page."
+    }
+  ],
+  "numbuzin-no3-skin-softening-serum": [
+    {
+      "path": "/products/numbuzin-no3-skin-softening-serum/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0573/3793/8117/files/250527_________09.jpg?v=1748507624",
+      "sourcePage": "https://us.numbuzin.com/products/no-3-skin-softening-serum-1",
+      "retrievedAt": "2026-08-29",
+      "status": "ok",
+      "notes": "Light-grey studio backdrop."
+    }
+  ],
+  "paulas-choice-2-bha-liquid-exfoliant": [
+    {
+      "path": "/products/paulas-choice-2-bha-liquid-exfoliant/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.paulaschoice.com/dw/image/v2/BBNX_PRD/on/demandware.static/-/Sites-pc-catalog/default/dw006e394e/images/products/2-percent-bha-liquid-exfoliant-2010-portrait.png?sw=2000&sfrm=png",
+      "sourcePage": "https://www.paulaschoice.com/skin-perfecting-2pct-bha-liquid-exfoliant/201.html",
+      "retrievedAt": "2026-08-29",
+      "status": "ok",
+      "notes": "Transparent PNG; the only packshot on the page carries an Allure 2025 award badge."
+    }
+  ],
+  "eqqualberry-swimming-pool-toner": [
+    {
+      "path": "/products/eqqualberry-swimming-pool-toner/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0578/7107/3374/files/SPT300.jpg?v=1786702258",
+      "sourcePage": "https://eqqualberryglobal.com/products/swimming-pool-toner-300ml",
+      "retrievedAt": "2026-08-29",
+      "status": "ok",
+      "notes": "300 ml size."
+    }
+  ],
+  "arencia-fresh-green-grinding-cleanser": [
+    {
+      "path": "/products/arencia-fresh-green-grinding-cleanser/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0592/7400/2585/files/01_Fresh_Green_Rice_Mochi_Cleanser.png?v=1761722323",
+      "sourcePage": "https://arencia.us/products/arencia-fresh-green-mochi-cleanser",
+      "retrievedAt": "2026-08-29",
+      "status": "ok",
+      "notes": "The brand now markets the product as Fresh Green Rice Mochi Cleanser (120 g); transparent PNG."
+    }
+  ],
+  "farmstay-ceramide-firming-eye-cream": [
+    {
+      "path": "/products/farmstay-ceramide-firming-eye-cream/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://cafe24img.poxo.com/myungin75/web/product/big/202109/8a1243b54a5555c7767875972897cfdc.jpg",
+      "sourcePage": "https://en.fscos.com/product/farmstay-ceramide-firming-facial-eye-cream/217/",
+      "retrievedAt": "2026-08-29",
+      "status": "ok",
+      "notes": "700x700 is the largest size on the official Farmstay (Myungin Cosmetics) site."
+    }
+  ]
+}

@@ -52,11 +52,9 @@ export function CheckoutForm({
 
   const schema = z.object({
     customerName: z.string().trim().min(2, t("checkout.nameRequired")),
-    phone: z
-      .string()
-      .refine((v) => normalizeEgyptianMobile(v) !== null, {
-        message: t("checkout.phoneInvalid"),
-      }),
+    phone: z.string().refine((v) => normalizeEgyptianMobile(v) !== null, {
+      message: t("checkout.phoneInvalid"),
+    }),
     isWhatsapp: z.boolean(),
     governorateId: z.string().min(1, t("checkout.governorateRequired")),
     area: z.string().trim(),
@@ -220,10 +218,14 @@ export function CheckoutForm({
             })}
             {" — "}
             <span className="price">
-              {shipping === 0 ? t("cart.freeShippingReached") : formatPrice(zone.feeEgp)}
+              {shipping === 0
+                ? t("cart.freeShippingReached")
+                : formatPrice(zone.feeEgp)}
             </span>
             {" · "}
-            {t("checkout.eta", { days: `${zone.etaDaysMin}–${zone.etaDaysMax}` })}
+            {t("checkout.eta", {
+              days: `${zone.etaDaysMin}–${zone.etaDaysMax}`,
+            })}
           </p>
         )}
       </div>
@@ -231,7 +233,11 @@ export function CheckoutForm({
       {/* 4 — Area */}
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="co-area">{t("checkout.area")}</Label>
-        <Input id="co-area" autoComplete="address-level2" {...form.register("area")} />
+        <Input
+          id="co-area"
+          autoComplete="address-level2"
+          {...form.register("area")}
+        />
       </div>
 
       {/* 5 — Address: ONE freeform textarea (§7.2 — Egyptian addresses don't fit fields) */}
@@ -242,7 +248,9 @@ export function CheckoutForm({
           rows={3}
           autoComplete="street-address"
           aria-invalid={!!errors.address}
-          aria-describedby={errors.address ? "co-address-err" : "co-address-hint"}
+          aria-describedby={
+            errors.address ? "co-address-err" : "co-address-hint"
+          }
           {...form.register("address")}
         />
         {errors.address ? (
@@ -294,7 +302,9 @@ export function CheckoutForm({
           <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-border p-4 transition-colors has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-surface-blush">
             <RadioGroupItem value="instapay" id="pm-ip" className="mt-0.5" />
             <span>
-              <span className="block font-medium">{t("checkout.instapay")}</span>
+              <span className="block font-medium">
+                {t("checkout.instapay")}
+              </span>
               <span className="block text-sm text-muted-foreground">
                 {t("checkout.instapayHint")}
               </span>

@@ -101,12 +101,22 @@ export function Header({ navItems }: { navItems: HeaderNavItem[] }) {
               <MagnifyingGlass size={21} aria-hidden="true" />
             </Link>
           </Button>
-          <Button variant="ghost" size="icon" asChild className="hidden sm:inline-flex">
+          <Button
+            variant="ghost"
+            size="icon"
+            asChild
+            className="hidden sm:inline-flex"
+          >
             <Link href="/account" aria-label={t("nav.wishlist")}>
               <Heart size={21} aria-hidden="true" />
             </Link>
           </Button>
-          <Button variant="ghost" size="icon" asChild className="hidden sm:inline-flex">
+          <Button
+            variant="ghost"
+            size="icon"
+            asChild
+            className="hidden sm:inline-flex"
+          >
             <Link href="/account" aria-label={t("nav.account")}>
               <User size={21} aria-hidden="true" />
             </Link>
