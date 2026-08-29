@@ -2,6 +2,7 @@
 
 import { CaretLeft, CaretRight, Pause, Play } from "@phosphor-icons/react";
 import Autoplay from "embla-carousel-autoplay";
+import Fade from "embla-carousel-fade";
 import Image from "next/image";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
@@ -53,20 +54,21 @@ const TONE: Record<
   HeroTone,
   { block: string; eyebrow: string; frame: string }
 > = {
-  magenta: {
-    block: "bg-primary text-primary-foreground",
-    eyebrow: "text-primary-foreground/80",
-    frame: "bg-background",
+  // Dress pink is the lead block; plum and magenta give the carousel contrast.
+  blush: {
+    block: "bg-pink text-pink-foreground",
+    eyebrow: "text-magenta",
+    frame: "bg-card",
   },
   plum: {
-    block: "bg-plum text-background",
-    eyebrow: "text-blush",
-    frame: "bg-background",
+    block: "bg-plum text-card",
+    eyebrow: "text-pink",
+    frame: "bg-card",
   },
-  blush: {
-    block: "bg-blush text-foreground",
-    eyebrow: "text-magenta",
-    frame: "bg-background",
+  magenta: {
+    block: "bg-magenta text-magenta-foreground",
+    eyebrow: "text-magenta-foreground/80",
+    frame: "bg-card",
   },
 };
 
@@ -91,6 +93,8 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
       stopOnFocusIn: true,
     }),
   );
+  // Crossfade instead of sliding cards: no seam or gap between slides.
+  const [fade] = useState(() => Fade());
   const reducedMotion = useReducedMotion();
   const paused = userPaused || reducedMotion;
 
@@ -130,7 +134,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
       <Carousel
         setApi={setApi}
         opts={{ loop: true, direction, align: "start" }}
-        plugins={[autoplay]}
+        plugins={[autoplay, fade]}
         className="group/hero"
       >
         <CarouselContent className="-ms-0">
@@ -162,9 +166,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                     <ShimmerButton
                       onClick={() => router.push(slide.href)}
                       background={
-                        slide.tone === "magenta"
-                          ? "var(--plum)"
-                          : "var(--magenta)"
+                        slide.tone === "plum" ? "var(--magenta)" : "var(--plum)"
                       }
                       shimmerColor="#F2ABCE"
                       className="mt-2 h-12 px-8 text-base font-semibold shadow-lg motion-reduce:[&_*]:animate-none"
@@ -235,8 +237,8 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
               className={cn(
                 "h-2.5 rounded-full transition-all",
                 i === current
-                  ? "w-7 bg-magenta"
-                  : "w-2.5 bg-magenta/30 hover:bg-magenta/60",
+                  ? "w-7 bg-plum"
+                  : "w-2.5 bg-plum/25 hover:bg-plum/50",
               )}
             />
           ))}

@@ -18,13 +18,13 @@ export function AnnouncementBar({ message }: { message: string }) {
   if (!visible) return null;
 
   return (
-    <div className="bg-primary text-primary-foreground">
+    <div className="bg-pink text-pink-foreground">
       <div className="mx-auto flex max-w-6xl items-center justify-center gap-2 px-4 py-2 text-sm font-medium">
         <p className="text-center">{message}</p>
         <button
           type="button"
           aria-label={t("dismiss")}
-          className="rounded-full p-1 transition-colors hover:bg-primary-pressed focus-visible:outline-2 focus-visible:outline-primary-foreground"
+          className="rounded-full p-1 transition-colors hover:bg-card/40 focus-visible:outline-2 focus-visible:outline-plum"
           onClick={() => {
             setVisible(false);
             // Dismissal keyed to the message: a NEW announcement reappears.

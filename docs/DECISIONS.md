@@ -170,3 +170,24 @@ packshots on brand gradients, and the hero opens with the owner's brand video (a
 higher-quality licensed clip is being sourced to replace the TikTok screen recording,
 whose UI chrome and caption are baked into the pixels).
 
+
+## D-013 — Palette v4: white page, dress-pink blocks, plum buttons, magenta accents (2026-08-29)
+
+The owner judged v3 (pink page ground + pink hero + pink tiles) "a weird mix". Reading the
+references again (Source Beauty: white page, one saturated hero block, dark pill buttons;
+Faces: white page, single accent), the fix is hierarchy, not less pink:
+
+- **Page:** white; quiet `#FDF2F7` bands only where a section needs separation.
+- **Dress pink `#F2ABCE`:** the brand color, spent in big blocks — hero, announcement bar,
+  consultation band, category-tile fallback — always with ink text (9.4:1).
+- **Plum `#2A1520`:** primary buttons and the footer (white text 17:1) — the premium anchor.
+- **Magenta `#C81169`:** accents only — sale badges, links, wordmark, focus ring.
+
+**Also decided:** hero slides crossfade (Embla `fade` plugin) instead of sliding — the owner
+read the slide seam as a "gap between cards"; category tiles return to editorial
+photography (owner preferred photos over the product-collage experiment), with one
+cohesive treatment (plum gradient + faint pink multiply) so different shoots read as one
+campaign; the hero video is the owner's own clip, re-encoded at native height.
+
+**Rejected:** dark/black buttons (the skill's "vibrant/block" direction) — plum keeps the warm
+brand family; pink buttons (v3) — read as decorative rather than actionable.

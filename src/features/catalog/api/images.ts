@@ -1,5 +1,6 @@
 import { env } from "@/shared/lib/env";
 import brandLogosJson from "../assets/brand-logos.json";
+import lifestyleJson from "../assets/lifestyle-images.json";
 import productImagesJson from "../assets/product-images.json";
 
 /**
@@ -28,6 +29,29 @@ interface ProductImageEntry {
   sourcePage?: string;
   retrievedAt?: string;
   status?: "ok" | "not_found";
+}
+
+export interface LifestyleEntry {
+  path: string;
+  squarePath?: string | null;
+  photographer?: string;
+  sourcePage?: string;
+  sourceUrl?: string;
+  license?: string;
+  alt_en?: string;
+  status?: "ok" | "not_found";
+}
+
+const lifestyle = lifestyleJson as unknown as Record<
+  string,
+  LifestyleEntry | undefined
+>;
+
+/** Licensed editorial photo by manifest key (e.g. "cat-serum"). */
+export function lifestyleImage(name: string): LifestyleEntry | null {
+  const entry = lifestyle[name];
+  if (!entry || entry.status === "not_found" || !entry.path) return null;
+  return entry;
 }
 
 const brandLogos = brandLogosJson as unknown as Record<

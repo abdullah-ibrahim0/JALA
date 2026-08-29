@@ -1,14 +1,12 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import {
   getActivePromotions,
-  getAllProducts,
   getBestSellers,
   getBrands,
   getCategories,
   getNewArrivals,
   toCardData,
 } from "@/features/catalog/api/catalog";
-import { publicImageUrlClient } from "@/features/catalog/api/images";
 import { loadSettings } from "@/features/catalog/api/load-settings";
 import {
   BrandStrip,
@@ -42,34 +40,15 @@ export default async function HomePage({
   setRequestLocale(locale);
   const t = await getTranslations("home");
 
-  const [
-    settings,
-    promotions,
-    brands,
-    categories,
-    newArrivals,
-    bestSellers,
-    catalog,
-  ] = await Promise.all([
-    loadSettings(),
-    safeQuery<Promotion[]>(getActivePromotions(), [], "promotions"),
-    safeQuery(getBrands(), [], "brands"),
-    safeQuery(getCategories(), [], "categories"),
-    safeQuery<Product[]>(getNewArrivals(8), [], "new arrivals"),
-    safeQuery<Product[]>(getBestSellers(8), [], "best sellers"),
-    safeQuery<Product[]>(getAllProducts(96), [], "catalog"),
-  ]);
-
-  // Category tiles are built from the store's own packshots — up to three per tile.
-  const tileImages: Record<string, string[]> = {};
-  for (const product of catalog) {
-    const image = product.images[0];
-    if (!image) continue;
-    const list = (tileImages[product.categoryId] ??= []);
-    if (list.length < 3) {
-      list.push(publicImageUrlClient("product-images", image.path));
-    }
-  }
+  const [settings, promotions, brands, categories, newArrivals, bestSellers] =
+    await Promise.all([
+      loadSettings(),
+      safeQuery<Promotion[]>(getActivePromotions(), [], "promotions"),
+      safeQuery(getBrands(), [], "brands"),
+      safeQuery(getCategories(), [], "categories"),
+      safeQuery<Product[]>(getNewArrivals(8), [], "new arrivals"),
+      safeQuery<Product[]>(getBestSellers(8), [], "best sellers"),
+    ]);
 
   // Offers = products whose effective price actually saves money right now.
   const discounted = [...newArrivals, ...bestSellers]
@@ -104,13 +83,7 @@ export default async function HomePage({
       />
     ),
     brands: <BrandStrip key="brands" brands={brands} />,
-    categories: (
-      <CategoryTiles
-        key="categories"
-        categories={categories}
-        tileImages={tileImages}
-      />
-    ),
+    categories: <CategoryTiles key="categories" categories={categories} />,
     new_arrivals: (
       <ProductRail
         key="new_arrivals"

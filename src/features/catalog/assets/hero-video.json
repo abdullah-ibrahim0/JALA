@@ -2,10 +2,13 @@
   "file": "/hero/intro-960.mp4",
   "webm": "/hero/intro-960.webm",
   "poster": "/hero/intro-poster.jpg",
-  "sourcePage": "https://www.pexels.com/video/8131891/",
-  "creator": "Ron Lach",
-  "license": "Pexels License",
+  "source": "owner-supplied clip (vid2.mp4, 480x752 60fps) — kept at assets/inbox/owner-vid2.mp4, not served",
+  "edit": "re-encoded at native 752px height, 30fps, muted; poster at 1s",
   "retrievedAt": "2026-08-29",
-  "edit": "trimmed 2s–14s, scaled to 960px tall, 30fps, muted; poster at 3.2s",
-  "notes": "Replaces the owner's TikTok screen recording (kept locally at assets/inbox/owner-vid.mp4, not served)."
+  "previousCandidate": {
+    "sourcePage": "https://www.pexels.com/video/8131891/",
+    "creator": "Ron Lach",
+    "license": "Pexels License",
+    "note": "licensed alternative if the owner wants higher resolution"
+  }
 }

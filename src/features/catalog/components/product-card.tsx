@@ -159,7 +159,7 @@ export function ProductCard({ data }: { data: ProductCardData }) {
           variant="secondary"
           size="sm"
           onClick={quickAdd}
-          className="relative z-10 mt-2 w-full gap-1.5 transition-all group-hover:bg-primary group-hover:text-primary-foreground active:scale-[0.98]"
+          className="relative z-10 mt-2 w-full gap-1.5 transition-all group-hover:bg-plum group-hover:text-card active:scale-[0.98]"
         >
           <ShoppingBagOpen size={16} aria-hidden="true" />
           {t("product.addToCart")}

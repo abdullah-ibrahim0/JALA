@@ -26,6 +26,7 @@ import { toCardData } from "../api/catalog";
 import { ProductCard } from "./product-card";
 import { BrandMarquee } from "./brand-marquee";
 import { RailCarousel } from "./rail-carousel";
+import { lifestyleImage } from "../api/images";
 import Image from "next/image";
 
 /** Decorative category marks — one Phosphor family, regular weight, aria-hidden. */
@@ -115,27 +116,19 @@ export async function BrandStrip({ brands }: { brands: Brand[] }) {
 }
 
 /**
- * Category tiles (§8.2 #6): the store's own packshots composed on a pink gradient —
- * no stock models (owner decision, D-012). White packshot canvases blend into the tile
- * via multiply so products appear cut out; label + live count anchor the bottom.
+ * Category tiles (§8.2 #6): editorial photography with ONE cohesive treatment — a
+ * plum-to-transparent gradient for legibility and a faint pink tint so mixed shoots read
+ * as a single campaign. Falls back to a pink gradient + icon when a photo is missing.
  */
 export async function CategoryTiles({
   categories,
-  tileImages,
 }: {
   categories: Category[];
-  tileImages: Record<string, string[]>;
 }) {
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations("home");
   const visible = categories.filter((c) => c.productCount > 0);
   if (visible.length === 0) return null;
-
-  const OFFSETS = [
-    "z-20 w-[52%]",
-    "z-10 w-[36%] -translate-x-[70%] translate-y-[6%] rotate-[-8deg] rtl:translate-x-[70%] rtl:rotate-[8deg]",
-    "z-10 w-[36%] translate-x-[70%] translate-y-[2%] rotate-[8deg] rtl:-translate-x-[70%] rtl:rotate-[-8deg]",
-  ];
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-8 sm:py-10">
@@ -146,40 +139,41 @@ export async function CategoryTiles({
         {visible.map((category) => {
           const CategoryIcon = CATEGORY_ICONS[category.slug] ?? Sparkle;
           const label = pickLocalized(locale, category.nameEn, category.nameAr);
-          const images = tileImages[category.id] ?? [];
+          const photo = lifestyleImage(`cat-${category.slug}`);
           return (
             <Link
               key={category.id}
               href={`/c/${category.slug}`}
-              className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-gradient-to-b from-primary via-secondary to-surface-blush shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-ring"
+              className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-pink shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-ring"
             >
-              {images.length > 0 ? (
-                <span className="absolute inset-x-[8%] top-[7%] bottom-[36%] flex items-center justify-center">
-                  {images.map((src, i) => (
-                    <span
-                      key={src}
-                      className={`absolute aspect-[4/5] overflow-hidden rounded-xl transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none ${OFFSETS[i] ?? ""}`}
-                    >
-                      <Image
-                        src={src}
-                        alt=""
-                        fill
-                        sizes="(max-width: 640px) 30vw, 15vw"
-                        className="object-cover mix-blend-multiply"
-                      />
-                    </span>
-                  ))}
-                </span>
+              {photo ? (
+                <>
+                  <Image
+                    src={photo.path}
+                    alt=""
+                    fill
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-pink/15 mix-blend-multiply"
+                  />
+                </>
               ) : (
-                <span className="absolute inset-0 flex items-center justify-center text-magenta">
+                <span className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-pink to-surface-blush text-magenta">
                   <CategoryIcon size={56} weight="duotone" aria-hidden="true" />
                 </span>
               )}
-              <span className="absolute inset-x-0 bottom-0 z-30 flex flex-col gap-0.5 bg-gradient-to-t from-surface-blush via-surface-blush/95 to-transparent px-4 pt-8 pb-4 text-foreground">
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-plum/90 via-plum/40 to-transparent"
+              />
+              <span className="absolute inset-x-0 bottom-0 flex flex-col gap-0.5 p-4 text-card">
                 <span className="text-base font-bold leading-tight sm:text-lg">
                   {label}
                 </span>
-                <span className="price text-sm text-foreground/70">
+                <span className="price text-sm text-card/80">
                   {t("productCount", { count: category.productCount })}
                 </span>
               </span>
@@ -242,7 +236,7 @@ export async function ConsultationBand({
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-8 sm:py-12">
-      <div className="rounded-3xl bg-primary px-6 py-10 text-primary-foreground sm:px-12">
+      <div className="rounded-3xl bg-pink px-6 py-10 text-pink-foreground sm:px-12">
         <h2 className="font-display text-3xl font-semibold sm:text-4xl">
           {t("consultationTitle")}
         </h2>
@@ -255,7 +249,7 @@ export async function ConsultationBand({
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-magenta px-6 py-3 font-semibold text-magenta-foreground shadow-sm transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-plum"
+              className="inline-flex items-center gap-2 rounded-full bg-plum px-6 py-3 font-semibold text-card shadow-sm transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-plum"
             >
               <WhatsappLogo size={20} weight="fill" aria-hidden="true" />
               {t("consultationCta")}

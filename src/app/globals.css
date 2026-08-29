@@ -44,6 +44,8 @@
   --color-primary-pressed: var(--primary-pressed);
   --color-magenta: var(--magenta);
   --color-magenta-foreground: var(--magenta-foreground);
+  --color-pink: var(--pink);
+  --color-pink-foreground: var(--pink-foreground);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -88,26 +90,28 @@
 
 :root {
   /* MASTER.md palette — contrast audit in docs/DESIGN-PLAN.md §2 */
-  --background: #fbe4ee; /* dress-pink tinted page ground — cards are white on top */
+  --background: #ffffff; /* white page; pink lives in blocks and bands, not everywhere */
   --foreground: #2a1520; /* ink: warm plum near-black */
   --card: #ffffff;
   --card-foreground: #2a1520;
   --popover: #ffffff;
   --popover-foreground: #2a1520;
-  --primary: #f2abce; /* THE dress pink (owner's photo) — buttons, hero, bands */
-  --primary-foreground: #2a1520; /* ink on dress pink: 9.37:1 */
-  --primary-pressed: #ec93be; /* ink on it: 7.73:1 */
+  --primary: #2a1520; /* plum — primary buttons (white text 17:1), premium contrast */
+  --primary-foreground: #ffffff;
+  --primary-pressed: #43213a;
+  --pink: #f2abce; /* THE dress pink (owner's photo) — hero block, announcement, tiles */
+  --pink-foreground: #2a1520; /* ink on dress pink: 9.37:1 */
   --magenta: #c81169; /* badge magenta — accents: sale badges, links, wordmark, ring */
   --magenta-foreground: #ffffff; /* 5.61:1 */
-  --secondary: #f7cfe0; /* soft pink fill for secondary actions, ink text */
+  --secondary: #fbe4ee; /* soft pink fill for secondary actions, ink text */
   --secondary-foreground: #2a1520;
-  --muted: #f9dfe9;
-  --muted-foreground: #6b5460; /* ink-2: 6.86:1 on white, 5.69:1 on page ground */
-  --accent: #f7cfe0; /* hover fills, selected rows */
+  --muted: #fdf2f7;
+  --muted-foreground: #6b5460; /* ink-2: 6.86:1 on white */
+  --accent: #fbe4ee; /* hover fills, selected rows */
   --accent-foreground: #2a1520;
   --destructive: #b3261e; /* 6.54:1 on white */
-  --border: #efc6d9;
-  --input: #efc6d9;
+  --border: #ecdae3;
+  --input: #ecdae3;
   --ring: #c81169;
   --blush: #f2abce; /* same as primary — kept for existing decorative uses */
   --surface-blush: #fdf2f7; /* lightest tint for quiet bands */
