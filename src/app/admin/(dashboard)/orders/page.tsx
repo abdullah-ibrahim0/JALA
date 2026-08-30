@@ -60,6 +60,9 @@ export default async function AdminOrdersPage({
     return `/admin/orders?${p.toString()}`;
   };
 
+  const allPayment = `${t("filterPayment")}: ${t("all")}`;
+  const allFulfillment = `${t("filterFulfillment")}: ${t("all")}`;
+
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -113,9 +116,7 @@ export default async function AdminOrdersPage({
               aria-label={t("filterPayment")}
               className="h-10 rounded-full border border-input bg-background px-3 text-sm"
             >
-              <option value="all">
-                {t("filterPayment")}: {t("all")}
-              </option>
+              <option value="all">{allPayment}</option>
               {PAYMENT_STATUSES.map((s: PaymentStatus) => (
                 <option key={s} value={s}>
                   {tOrder(PAYMENT_LABEL[s])}
@@ -128,9 +129,7 @@ export default async function AdminOrdersPage({
               aria-label={t("filterFulfillment")}
               className="h-10 rounded-full border border-input bg-background px-3 text-sm"
             >
-              <option value="all">
-                {t("filterFulfillment")}: {t("all")}
-              </option>
+              <option value="all">{allFulfillment}</option>
               {FULFILLMENT_STATUSES.map((s: FulfillmentStatus) => (
                 <option key={s} value={s}>
                   {tOrder(fulfillmentLabelKey(s))}

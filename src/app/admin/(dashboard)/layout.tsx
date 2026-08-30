@@ -3,7 +3,7 @@ import { getStaffSession } from "@/features/admin/auth/api/session";
 import { AdminShell } from "@/features/admin/shell/components/admin-shell";
 
 /** Routes that exist in this build — the nav only shows these (extended per slice). */
-const ENABLED = ["dashboard", "orders"];
+const ENABLED = ["dashboard", "orders", "products", "brands", "categories"];
 
 /**
  * Server-side role guard for every admin page (UX). A customer account that signs in

@@ -8,6 +8,8 @@ import { pickLocalized } from "@/shared/lib/localized";
 import { PrintButton } from "@/features/admin/orders/components/print-button";
 
 /** Printable pack slip (BRIEF §11.2) — no admin chrome, A5-friendly, prints on load button. */
+const STORE_NAME = "JALA";
+
 export default async function PackSlipPage({
   params,
 }: {
@@ -19,7 +21,6 @@ export default async function PackSlipPage({
   const order = await getOrderDetail(id);
   if (!order) notFound();
   const t = await getTranslations("admin.orders");
-  const tBrand = await getTranslations("common");
   const locale = (await getLocale()) as Locale;
 
   return (
@@ -32,7 +33,7 @@ export default async function PackSlipPage({
         <header className="flex items-start justify-between border-b border-border pb-4">
           <div>
             <p className="text-2xl font-extrabold tracking-tight text-magenta">
-              JALA
+              {STORE_NAME}
             </p>
             <p className="price mt-1 text-lg font-bold">{order.orderNumber}</p>
             <p className="text-sm text-muted-foreground">
