@@ -47,10 +47,35 @@ export async function Hero({ settings }: { settings: Settings }) {
   const alt = (p: typeof offersProduct) =>
     p ? pickLocalized(locale, p.nameEn, p.nameAr) : "";
 
-  const slides: HeroSlide[] = [
-    // The owner's brand video (public/hero/intro.mp4) opens the carousel. Encoded down
-    // to 960p MP4 + WebM for mobile data; poster frame for LCP and reduced motion.
-    {
+  // Video slide: the shipped brand clip by default, the owner's upload when set in
+  // admin → Homepage, or nothing at all (BRIEF §8.2: homepage is owner-controlled).
+  const hero = settings.heroMedia;
+  const video =
+    hero.mode === "none"
+      ? null
+      : hero.mode === "custom" && hero.videoPath
+        ? {
+            poster: hero.posterPath
+              ? publicImageUrlClient("site-media", hero.posterPath)
+              : "/hero/intro-poster.jpg",
+            sources: [
+              {
+                src: publicImageUrlClient("site-media", hero.videoPath),
+                type: "video/mp4",
+              },
+            ],
+          }
+        : {
+            poster: "/hero/intro-poster.jpg",
+            sources: [
+              { src: "/hero/intro-960.webm", type: "video/webm" },
+              { src: "/hero/intro-960.mp4", type: "video/mp4" },
+            ],
+          };
+
+  const slides: HeroSlide[] = [];
+  if (video) {
+    slides.push({
       key: "video",
       eyebrow: t("heroEyebrowBrand"),
       title: t("heroTitle"),
@@ -60,15 +85,9 @@ export async function Hero({ settings }: { settings: Settings }) {
       tone: "blush",
       productImage: null,
       productAlt: "",
-      video: {
-        poster: "/hero/intro-poster.jpg",
-        sources: [
-          { src: "/hero/intro-960.webm", type: "video/webm" },
-          { src: "/hero/intro-960.mp4", type: "video/mp4" },
-        ],
-      },
-    },
-  ];
+      video,
+    });
+  }
 
   // Only show the offers banner when an offer is actually live (BRIEF §4.4: real copy).
   if (promotions.length > 0) {

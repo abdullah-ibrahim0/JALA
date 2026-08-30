@@ -42,3 +42,22 @@ export async function uploadPublicImage(
   onProgress?.(100);
   return path;
 }
+
+/** Raw upload (video / large file): no compression; size-capped so a phone clip cannot stall the admin. */
+export async function uploadPublicFile(
+  bucket: "site-media",
+  folder: string,
+  file: File,
+  maxBytes = 40 * 1024 * 1024,
+): Promise<string> {
+  if (file.size > maxBytes) throw new Error("file_too_large");
+  const ext = file.name.split(".").pop()?.toLowerCase() || "bin";
+  const path = `${folder}/${Date.now()}.${ext}`;
+  const supabase = createClient();
+  const { error } = await supabase.storage.from(bucket).upload(path, file, {
+    contentType: file.type || undefined,
+    upsert: false,
+  });
+  if (error) throw new Error(error.message);
+  return path;
+}

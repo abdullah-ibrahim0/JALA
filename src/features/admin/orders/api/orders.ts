@@ -56,9 +56,7 @@ const listRow = z.object({
   items: z.array(z.object({ count: z.number() })),
 });
 
-export async function listOrders(
-  filters: OrderFilters,
-): Promise<{
+export async function listOrders(filters: OrderFilters): Promise<{
   orders: OrderListItem[];
   total: number;
   page: number;

@@ -373,6 +373,13 @@ const settingsRow = z.object({
       sort_order: z.number(),
     }),
   ),
+  hero_media: z
+    .object({
+      mode: z.enum(["default", "custom", "none"]).default("default"),
+      videoPath: z.string().nullable().default(null),
+      posterPath: z.string().nullable().default(null),
+    })
+    .catch({ mode: "default", videoPath: null, posterPath: null }),
 });
 
 export async function getSettings(): Promise<Settings> {
@@ -380,7 +387,7 @@ export async function getSettings(): Promise<Settings> {
   const { data, error } = await supabase
     .from("settings")
     .select(
-      "store_name_en, store_name_ar, whatsapp_number, consultation_phone, instapay_handle, wallet_numbers, free_shipping_threshold_egp, cod_fee_egp, announcement_en, announcement_ar, homepage_sections",
+      "store_name_en, store_name_ar, whatsapp_number, consultation_phone, instapay_handle, wallet_numbers, free_shipping_threshold_egp, cod_fee_egp, announcement_en, announcement_ar, homepage_sections, hero_media",
     )
     .single();
   if (error) throw new Error(`settings: ${error.message}`);
@@ -397,6 +404,7 @@ export async function getSettings(): Promise<Settings> {
     announcementEn: s.announcement_en,
     announcementAr: s.announcement_ar,
     homepageSections: s.homepage_sections,
+    heroMedia: s.hero_media,
   };
 }
 

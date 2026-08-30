@@ -219,3 +219,11 @@ Owner feedback on the v4 pass, and what changed:
 **Rejected:** a sticky bottom "add to cart" bar on mobile (it would fight the bottom nav —
 BRIEF §10 forbids covering add-to-cart); a `Best seller` badge everywhere (the seed marks a
 third of the catalog, so it carried no information).
+
+## D-015 — Admin catalog & site control (2026-08-30)
+
+- Products/brands/categories/offers/homepage/shipping/settings/consultations are all editable at `/admin/*`; every write goes through a server action that re-checks the staff session, validates with zod and calls `revalidatePath("/[locale]", "layout")` so the storefront reflects the change on the next request.
+- Uploads go browser → public bucket with the staff session (storage RLS), compressed to WebP client-side (`browser-image-compression`); videos raw, capped at 40 MB. Paths, not URLs, are stored.
+- Product images are replaced as a set on save (small lists; array order = `sort_order`); variants are diffed (update/insert/delete) so `order_items.variant_id` history survives.
+- Offers preview runs the draft through `shared/lib/pricing.computeEffectivePrice` — the same function the storefront uses — via a client-safe wrapper (`features/admin/site/pricing-preview.ts`) because `api/site-admin.ts` pulls in `next/headers`.
+- Hero video is owner-controlled through `settings.hero_media` (`{mode: default|custom|none, videoPath, posterPath}`); `Hero` falls back to the shipped clip when unset or malformed.

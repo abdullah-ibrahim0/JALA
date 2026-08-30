@@ -14,6 +14,7 @@ const FALLBACK_SETTINGS: Settings = {
   announcementEn: null,
   announcementAr: null,
   homepageSections: [],
+  heroMedia: { mode: "default", videoPath: null, posterPath: null },
 };
 
 /**

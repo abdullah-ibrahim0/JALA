@@ -93,6 +93,12 @@ export interface Settings {
   announcementEn: string | null;
   announcementAr: string | null;
   homepageSections: { key: string; enabled: boolean; sort_order: number }[];
+  /** Owner-controlled hero video (admin → Homepage). */
+  heroMedia: {
+    mode: "default" | "custom" | "none";
+    videoPath: string | null;
+    posterPath: string | null;
+  };
 }
 
 export interface ShippingZone {
