@@ -252,6 +252,26 @@ export async function getAdminProduct(
   };
 }
 
+/** Product counts per brand/category without PostgREST aggregates (disabled on hosted projects). */
+async function countProductsBy(
+  column: "brand_id" | "category_id",
+): Promise<Map<string, number>> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("products")
+    .select(column)
+    .limit(5000);
+  if (error) throw new Error(`product counts: ${error.message}`);
+  const counts = new Map<string, number>();
+  for (const row of z
+    .array(z.record(z.string(), z.string().nullable()))
+    .parse(data)) {
+    const key = row[column];
+    if (key) counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+  return counts;
+}
+
 /* ---------------- Brands ---------------- */
 
 export const adminBrandSchema = z.object({
@@ -287,7 +307,6 @@ const brandRow = z.object({
   active: z.boolean(),
   sort_order: z.number(),
   search_aliases: z.array(z.string()),
-  products: z.array(z.object({ count: z.number() })),
 });
 
 export type AdminBrandRow = AdminBrandInput & {
@@ -300,11 +319,12 @@ export async function listAdminBrands(): Promise<AdminBrandRow[]> {
   const { data, error } = await supabase
     .from("brands")
     .select(
-      "id, slug, name_en, name_ar, logo_path, logo_source_url, country, featured, verified, active, sort_order, search_aliases, products (count)",
+      "id, slug, name_en, name_ar, logo_path, logo_source_url, country, featured, verified, active, sort_order, search_aliases",
     )
     .order("sort_order")
     .order("name_en");
   if (error) throw new Error(`admin brands: ${error.message}`);
+  const counts = await countProductsBy("brand_id");
   return z
     .array(brandRow)
     .parse(data)
@@ -321,7 +341,7 @@ export async function listAdminBrands(): Promise<AdminBrandRow[]> {
       active: b.active,
       sortOrder: b.sort_order,
       searchAliases: b.search_aliases,
-      productCount: b.products[0]?.count ?? 0,
+      productCount: counts.get(b.id) ?? 0,
     }));
 }
 
@@ -356,7 +376,6 @@ const categoryRow = z.object({
   image_path: z.string().nullable(),
   active: z.boolean(),
   sort_order: z.number(),
-  products: z.array(z.object({ count: z.number() })),
 });
 
 export async function listAdminCategories(): Promise<AdminCategoryRow[]> {
@@ -364,11 +383,12 @@ export async function listAdminCategories(): Promise<AdminCategoryRow[]> {
   const { data, error } = await supabase
     .from("categories")
     .select(
-      "id, slug, parent_id, name_en, name_ar, image_path, active, sort_order, products (count)",
+      "id, slug, parent_id, name_en, name_ar, image_path, active, sort_order",
     )
     .order("sort_order")
     .order("name_en");
   if (error) throw new Error(`admin categories: ${error.message}`);
+  const counts = await countProductsBy("category_id");
   return z
     .array(categoryRow)
     .parse(data)
@@ -381,7 +401,7 @@ export async function listAdminCategories(): Promise<AdminCategoryRow[]> {
       imagePath: c.image_path,
       active: c.active,
       sortOrder: c.sort_order,
-      productCount: c.products[0]?.count ?? 0,
+      productCount: counts.get(c.id) ?? 0,
     }));
 }
 
@@ -422,7 +442,6 @@ export async function listVariantsForBulk(
     .select(
       "id, label_en, price_egp, compare_at_price_egp, stock_qty, active, product:products!inner (id, name_en, brand:brands (name_en))",
     )
-    .order("name_en", { referencedTable: "products" })
     .limit(600);
   if (error) throw new Error(`bulk variants: ${error.message}`);
   const rows = z
@@ -439,6 +458,7 @@ export async function listVariantsForBulk(
       stockQty: v.stock_qty,
       active: v.active,
     }));
+  rows.sort((a, b) => a.productNameEn.localeCompare(b.productNameEn));
   const term = q?.trim().toLowerCase();
   return term
     ? rows.filter(

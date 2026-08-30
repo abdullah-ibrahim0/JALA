@@ -334,7 +334,8 @@
       "next": "Next",
       "previous": "Previous",
       "error": "Something went wrong. Nothing was changed — try again.",
-      "confirmDelete": "Delete this? This can't be undone."
+      "confirmDelete": "Delete this? This can't be undone.",
+      "retry": "Try again"
     },
     "dashboard": {
       "title": "Good morning",
