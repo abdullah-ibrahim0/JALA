@@ -276,5 +276,79 @@
     "emptyHint": "Tap the heart on any product to keep it here for later.",
     "emptyCta": "Browse products",
     "count": "{count, plural, one {# saved item} two {# saved items} few {# saved items} many {# saved items} other {# saved items}}"
+  },
+  "admin": {
+    "title": "JALA Admin",
+    "badge": "Admin",
+    "switchLocale": "العربية",
+    "signOut": "Sign out",
+    "login": {
+      "title": "Sign in to the dashboard",
+      "subtitle": "Staff only. Use the email and password you were given.",
+      "email": "Email",
+      "password": "Password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "signIn": "Sign in",
+      "signingIn": "Signing in…",
+      "failed": "That email and password don't match. Check them and try again.",
+      "emailInvalid": "Enter a valid email",
+      "passwordInvalid": "Enter your password",
+      "roleDenied": "This account isn't a staff account."
+    },
+    "nav": {
+      "label": "Admin navigation",
+      "dashboard": "Dashboard",
+      "orders": "Orders",
+      "products": "Products",
+      "brands": "Brands",
+      "categories": "Categories",
+      "offers": "Offers",
+      "homepage": "Homepage",
+      "shipping": "Shipping",
+      "consultations": "Consultations",
+      "settings": "Settings",
+      "viewStore": "View store"
+    },
+    "common": {
+      "viewAll": "View all",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Saved",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "confirm": "Confirm",
+      "search": "Search",
+      "filters": "Filters",
+      "clear": "Clear",
+      "actions": "Actions",
+      "edit": "Edit",
+      "add": "Add",
+      "back": "Back",
+      "none": "—",
+      "missingArabic": "Missing Arabic",
+      "required": "Required",
+      "yes": "Yes",
+      "no": "No",
+      "page": "Page {page} of {total}",
+      "next": "Next",
+      "previous": "Previous",
+      "error": "Something went wrong. Nothing was changed — try again.",
+      "confirmDelete": "Delete this? This can't be undone."
+    },
+    "dashboard": {
+      "title": "Good morning",
+      "ordersToday": "Orders today",
+      "revenueToday": "Revenue today",
+      "awaitingVerification": "Awaiting payment check",
+      "lowStock": "Low-stock items",
+      "recentOrders": "Recent orders",
+      "noOrders": "No orders yet — when the first one lands, it shows here.",
+      "lowStockTitle": "Running low",
+      "noLowStock": "Nothing is running low."
+    },
+    "orders": {
+      "cod": "Cash on delivery"
+    }
   }
 }
