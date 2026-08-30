@@ -161,10 +161,10 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                     {index === current ? (
                       <WordReveal
                         text={slide.title}
-                        className="font-display max-w-lg text-4xl leading-[1.05] sm:text-5xl lg:text-6xl"
+                        className="font-display max-w-lg text-4xl leading-[1.2] sm:text-5xl lg:text-6xl"
                       />
                     ) : (
-                      <h2 className="font-display max-w-lg text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
+                      <h2 className="font-display max-w-lg text-4xl leading-[1.2] sm:text-5xl lg:text-6xl">
                         {slide.title}
                       </h2>
                     )}

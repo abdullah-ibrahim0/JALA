@@ -49,7 +49,9 @@ export function WordReveal({
         // is trimmed, which glued the words together.
         <span key={`${word}-${i}`}>
           {i > 0 ? " " : null}
-          <span className="inline-block overflow-hidden pb-[0.08em] align-baseline">
+          {/* No overflow clip: Arabic descenders (Alexandria) sit well below the
+              baseline and were being cut off. The words simply rise into place. */}
+          <span className="inline-block align-baseline">
             <span data-word className="inline-block">
               {word}
             </span>
