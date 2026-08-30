@@ -20,6 +20,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { SKIN_CONCERNS } from "@/shared/lib/concerns";
 import { saveProductAction } from "../actions";
+import { emptyVariant } from "../defaults";
 import type { AdminProductInput } from "../api/catalog-admin";
 import { ImageUploader, type SortableImage } from "./image-uploader";
 
@@ -29,41 +30,6 @@ export interface Option {
 }
 
 type Variant = AdminProductInput["variants"][number];
-
-const emptyVariant = (sortOrder: number, isDefault: boolean): Variant => ({
-  labelEn: isDefault ? "Standard" : "",
-  labelAr: null,
-  shadeHex: null,
-  priceEgp: 0,
-  compareAtPriceEgp: null,
-  stockQty: 0,
-  isDefault,
-  active: true,
-  sortOrder,
-});
-
-export const emptyProduct = (): AdminProductInput => ({
-  slug: "",
-  brandId: "",
-  categoryId: "",
-  nameEn: "",
-  nameAr: null,
-  shortDescEn: null,
-  shortDescAr: null,
-  longDescEn: null,
-  longDescAr: null,
-  howToUseEn: null,
-  howToUseAr: null,
-  ingredientsEn: null,
-  ingredientsAr: null,
-  skinConcerns: [],
-  searchAliases: [],
-  featured: false,
-  bestSeller: false,
-  active: false,
-  variants: [emptyVariant(0, true)],
-  images: [],
-});
 
 const slugify = (s: string) =>
   s

@@ -3,10 +3,8 @@ import {
   listAdminBrands,
   listAdminCategories,
 } from "@/features/admin/catalog/api/catalog-admin";
-import {
-  ProductForm,
-  emptyProduct,
-} from "@/features/admin/catalog/components/product-form";
+import { ProductForm } from "@/features/admin/catalog/components/product-form";
+import { emptyProduct } from "@/features/admin/catalog/defaults";
 
 export default async function NewProductPage() {
   const t = await getTranslations("admin.products");
