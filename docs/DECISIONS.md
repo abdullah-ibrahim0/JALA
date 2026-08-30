@@ -191,3 +191,31 @@ campaign; the hero video is the owner's own clip, re-encoded at native height.
 
 **Rejected:** dark/black buttons (the skill's "vibrant/block" direction) — plum keeps the warm
 brand family; pink buttons (v3) — read as decorative rather than actionable.
+
+## D-014 — Fast checkout, quieter cards, animated wordmark, warmer ground (2026-08-30)
+
+Owner feedback on the v4 pass, and what changed:
+- **"No fast checkout":** a cart drawer (end-edge sheet) now opens after every add with a
+  one-tap **Checkout**; the product page gained **Buy now** (add + go straight to the
+  one-page checkout). Adding still never navigates (BRIEF §7.1) — Buy now is the explicit
+  fast path. The toast is gone; the drawer is the confirmation.
+- **Card "still shitty":** card v3 — white packshot, ONE badge (sold out > discount > new),
+  brand / name / bold price, wishlist heart, round plum add button on the image. The
+  "Best seller" pill and full-width button were noise. Packshot backdrops are normalized to
+  white by `scripts/whiten-packshots.mjs` (11 of 31 had grey/beige boxes); files locked by
+  a running server are written as `<n>w.webp` siblings and the manifest re-pointed.
+- **Delivery estimate on the PDP:** removed at the owner's request (the fee still shows the
+  moment a governorate is chosen at checkout, which is where it matters).
+- **Hero "video is taller, then empty":** every slide's media frame shares one fixed height
+  per breakpoint; the video uses object-cover in that frame.
+- **Logo:** `Wordmark` — heavy geometric letters in magenta with a dress-pink petal dotting
+  the last A; letters rise in and the petal blooms once per session (sessionStorage), never
+  under reduced motion; used in header, nav sheet, footer (light tone).
+- **"Too many plain whites":** page ground tinted pink (#FCEDF4), bands a step deeper,
+  brand strip on the dress pink; cards stay white so they pop. The v3 "weird mix" came from
+  pink hero + pink ground + pink tiles at the same intensity; v4.1 keeps one intensity per
+  layer (tint → band → block).
+
+**Rejected:** a sticky bottom "add to cart" bar on mobile (it would fight the bottom nav —
+BRIEF §10 forbids covering add-to-cart); a `Best seller` badge everywhere (the seed marks a
+third of the catalog, so it carried no information).

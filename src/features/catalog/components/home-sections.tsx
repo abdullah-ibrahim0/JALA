@@ -88,7 +88,7 @@ export async function BrandStrip({ brands }: { brands: Brand[] }) {
   if (brands.length === 0) return null;
 
   return (
-    <section className="bg-surface-blush py-8 sm:py-10">
+    <section className="bg-pink py-8 text-pink-foreground sm:py-10">
       <div className="mx-auto max-w-6xl px-4">
         <div className="mb-4 flex items-baseline justify-between gap-4">
           <h2 className="font-display text-2xl font-semibold sm:text-3xl">

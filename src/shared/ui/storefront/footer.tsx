@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { Wordmark } from "./wordmark";
 
 /** Storefront footer (BRIEF §8.2 #12). Server component. */
 export async function Footer({
@@ -16,9 +17,7 @@ export async function Footer({
     <footer className="mt-16 bg-plum text-background">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 md:grid-cols-4">
         <div className="sm:col-span-2 md:col-span-1">
-          <p className="font-display text-2xl font-semibold text-blush">
-            {t("common.brand")}
-          </p>
+          <Wordmark tone="light" animate={false} />
           <p className="mt-2 max-w-xs text-sm text-background/75">
             {t("footer.tagline")}
           </p>

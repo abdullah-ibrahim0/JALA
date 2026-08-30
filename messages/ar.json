@@ -142,7 +142,9 @@
     "quantity": "الكمية",
     "gallery": "صورة المنتج {current} من {total}",
     "inStock": "متوفر",
-    "lowStock": "باقي {count} فقط"
+    "lowStock": "باقي {count} فقط",
+    "buyNow": "اشتري الآن",
+    "addShort": "أضيفي {name} إلى السلة"
   },
   "cart": {
     "title": "السلة",
@@ -159,7 +161,11 @@
     "remove": "حذف {name}",
     "quantity": "الكمية",
     "freeShippingProgress": "باقي {amount} وتوصلي للشحن المجاني",
-    "freeShippingReached": "مبروك — الشحن مجاني على طلبك"
+    "freeShippingReached": "مبروك — الشحن مجاني على طلبك",
+    "drawerTitle": "سلتك",
+    "continueShopping": "متابعة التسوق",
+    "viewCart": "عرض السلة",
+    "checkoutNow": "إتمام الطلب"
   },
   "checkout": {
     "title": "إتمام الطلب",

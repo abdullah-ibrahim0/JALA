@@ -90,7 +90,7 @@
 
 :root {
   /* MASTER.md palette — contrast audit in docs/DESIGN-PLAN.md §2 */
-  --background: #ffffff; /* white page; pink lives in blocks and bands, not everywhere */
+  --background: #fcedf4; /* pink-tinted ground — cards stay white so they pop */
   --foreground: #2a1520; /* ink: warm plum near-black */
   --card: #ffffff;
   --card-foreground: #2a1520;
@@ -105,7 +105,7 @@
   --magenta-foreground: #ffffff; /* 5.61:1 */
   --secondary: #fbe4ee; /* soft pink fill for secondary actions, ink text */
   --secondary-foreground: #2a1520;
-  --muted: #fdf2f7;
+  --muted: #f9e3ec;
   --muted-foreground: #6b5460; /* ink-2: 6.86:1 on white */
   --accent: #fbe4ee; /* hover fills, selected rows */
   --accent-foreground: #2a1520;
@@ -114,7 +114,7 @@
   --input: #ecdae3;
   --ring: #c81169;
   --blush: #f2abce; /* same as primary — kept for existing decorative uses */
-  --surface-blush: #fdf2f7; /* lightest tint for quiet bands */
+  --surface-blush: #f7d9e6; /* quiet bands, a step deeper than the ground */
   --success: #1e7a55; /* 5.29:1 on white */
   --warning: #8a5a00; /* 5.93:1 on white */
   --chart-1: #c81169;

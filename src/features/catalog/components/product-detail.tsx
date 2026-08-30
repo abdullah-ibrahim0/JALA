@@ -11,7 +11,6 @@ import {
 } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { toast } from "sonner";
 import {
   Accordion,
   AccordionContent,
@@ -19,16 +18,10 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { publicImageUrlClient } from "@/features/catalog/api/images";
 import { useCartStore } from "@/features/cart/store";
-import { Link } from "@/i18n/navigation";
+import { useCartUiStore } from "@/features/cart/ui-store";
+import { Link, useRouter } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { formatPrice } from "@/shared/lib/format";
 import { pickLocalized } from "@/shared/lib/localized";
@@ -37,7 +30,7 @@ import { computeEffectivePrice } from "@/shared/lib/pricing";
 import { Price } from "@/shared/ui/storefront/price";
 import { ProductImage } from "@/shared/ui/storefront/product-image";
 import { cn } from "@/lib/utils";
-import type { Product, Promotion, ShippingZone } from "../types";
+import type { Product, Promotion } from "../types";
 
 const LOW_STOCK_AT = 5;
 const MAX_QTY = 20;
@@ -52,26 +45,25 @@ const MAX_QTY = 20;
 export function ProductDetail({
   product,
   promotions,
-  zones,
   whatsappNumber,
   freeShippingThresholdEgp,
 }: {
   product: Product;
   promotions: Promotion[];
-  zones: ShippingZone[];
   whatsappNumber: string | null;
   freeShippingThresholdEgp: number | null;
 }) {
   const t = useTranslations();
   const locale = useLocale() as Locale;
   const addItem = useCartStore((s) => s.addItem);
+  const openDrawer = useCartUiStore((s) => s.openDrawer);
+  const router = useRouter();
 
   const inStockDefault =
     product.variants.find((v) => v.isDefault && v.stockQty > 0) ??
     product.variants.find((v) => v.stockQty > 0) ??
     product.variants[0];
   const [selectedId, setSelectedId] = useState(inStockDefault?.id);
-  const [zoneId, setZoneId] = useState<string | null>(null);
   const [activeImage, setActiveImage] = useState(0);
   const [quantity, setQuantity] = useState(1);
 
@@ -110,7 +102,6 @@ export function ProductDetail({
   const shownIndex = variantImageIndex >= 0 ? variantImageIndex : activeImage;
   const shown = images[shownIndex] ?? null;
 
-  const zone = zones.find((z) => z.id === zoneId);
   const hasOptions = product.variants.length > 1;
   const stock = selected?.stockQty ?? 0;
 
@@ -136,8 +127,8 @@ export function ProductDetail({
     },
   ].filter((d) => d.body.trim().length > 0);
 
-  function addToCart() {
-    if (!selected || stock === 0 || !price) return;
+  function addToCart(): boolean {
+    if (!selected || stock === 0 || !price) return false;
     addItem(
       {
         variantId: selected.id,
@@ -152,7 +143,16 @@ export function ProductDetail({
       },
       quantity,
     );
-    toast(t("product.addedToCart"), { description: name });
+    return true;
+  }
+
+  function handleAddToCart() {
+    if (addToCart()) openDrawer();
+  }
+
+  // Fast checkout (owner request): add, then go straight to the one-page checkout.
+  function buyNow() {
+    if (addToCart()) router.push("/checkout");
   }
 
   const consultHref = whatsappNumber
@@ -367,8 +367,9 @@ export function ProductDetail({
           </div>
           <Button
             type="button"
+            variant="secondary"
             size="lg"
-            onClick={addToCart}
+            onClick={handleAddToCart}
             disabled={!selected || stock === 0}
             className="h-12 flex-1 gap-2 text-base active:scale-[0.99]"
           >
@@ -376,6 +377,15 @@ export function ProductDetail({
             {stock === 0 ? t("common.backSoon") : t("product.addToCart")}
           </Button>
         </div>
+        <Button
+          type="button"
+          size="lg"
+          onClick={buyNow}
+          disabled={!selected || stock === 0}
+          className="h-12 w-full text-base active:scale-[0.99]"
+        >
+          {t("product.buyNow")}
+        </Button>
 
         {consultHref && (
           <Button
@@ -408,37 +418,6 @@ export function ProductDetail({
             </li>
           ))}
         </ul>
-
-        {/* Shipping estimate by governorate (§8.4) */}
-        <div className="rounded-2xl border border-border p-4">
-          <label
-            className="mb-2 block text-sm font-semibold"
-            htmlFor="pdp-zone"
-          >
-            {t("product.selectGovernorate")}
-          </label>
-          <Select value={zoneId ?? undefined} onValueChange={setZoneId}>
-            <SelectTrigger id="pdp-zone" className="h-11 w-full rounded-full">
-              <SelectValue placeholder={t("checkout.governoratePlaceholder")} />
-            </SelectTrigger>
-            <SelectContent>
-              {zones.map((z) => (
-                <SelectItem key={z.id} value={z.id}>
-                  {pickLocalized(locale, z.nameEn, z.nameAr)}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          {zone && (
-            <p className="mt-2 text-sm text-muted-foreground">
-              {t("product.shippingEstimate", {
-                governorate: pickLocalized(locale, zone.nameEn, zone.nameAr),
-                days: `${zone.etaDaysMin}–${zone.etaDaysMax}`,
-                fee: formatPrice(zone.feeEgp),
-              })}
-            </p>
-          )}
-        </div>
 
         {disclosures.length > 0 && (
           <Accordion type="single" collapsible className="w-full">

@@ -10,6 +10,7 @@ import {
   ANNOUNCEMENT_COOKIE,
   AnnouncementBar,
 } from "@/shared/ui/storefront/announcement-bar";
+import { CartDrawer } from "@/features/cart/components/cart-drawer";
 import { BottomNav } from "@/shared/ui/storefront/bottom-nav";
 import { Footer } from "@/shared/ui/storefront/footer";
 import { Header } from "@/shared/ui/storefront/header";
@@ -77,6 +78,7 @@ export default async function StoreLayout({
         }
       />
       <BottomNav />
+      <CartDrawer />
     </div>
   );
 }

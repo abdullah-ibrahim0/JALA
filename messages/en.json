@@ -142,7 +142,9 @@
     "quantity": "Quantity",
     "gallery": "Product photo {current} of {total}",
     "inStock": "In stock",
-    "lowStock": "Only {count} left"
+    "lowStock": "Only {count} left",
+    "buyNow": "Buy now",
+    "addShort": "Add {name} to cart"
   },
   "cart": {
     "title": "Cart",
@@ -159,7 +161,11 @@
     "remove": "Remove {name}",
     "quantity": "Quantity",
     "freeShippingProgress": "{amount} away from free shipping",
-    "freeShippingReached": "You've got free shipping"
+    "freeShippingReached": "You've got free shipping",
+    "drawerTitle": "Your cart",
+    "continueShopping": "Continue shopping",
+    "viewCart": "View cart",
+    "checkoutNow": "Checkout"
   },
   "checkout": {
     "title": "Checkout",

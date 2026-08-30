@@ -19,6 +19,7 @@ import {
 import { useCartCount } from "@/features/cart/store";
 import { Link, usePathname } from "@/i18n/navigation";
 import { LanguageSwitcher } from "./language-switcher";
+import { Wordmark } from "./wordmark";
 
 export interface HeaderNavItem {
   href: string;
@@ -71,8 +72,8 @@ export function Header({
           </SheetTrigger>
           <SheetContent side="start" className="w-80">
             <SheetHeader>
-              <SheetTitle className="font-display text-2xl text-magenta">
-                {t("common.brand")}
+              <SheetTitle>
+                <Wordmark animate={false} />
               </SheetTitle>
             </SheetHeader>
             <nav className="flex flex-col gap-0.5 px-2">
@@ -106,9 +107,7 @@ export function Header({
           href="/"
           className="flex shrink-0 items-baseline px-1 focus-visible:outline-2 focus-visible:outline-ring"
         >
-          <span className="font-display text-2xl tracking-tight text-magenta">
-            {t("common.brand")}
-          </span>
+          <Wordmark />
         </Link>
 
         {/* Desktop search bar */}

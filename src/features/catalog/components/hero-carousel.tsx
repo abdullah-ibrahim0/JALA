@@ -145,7 +145,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
               <CarouselItem key={slide.key} className="ps-0">
                 <article
                   className={cn(
-                    "relative grid min-h-[420px] overflow-hidden rounded-3xl sm:min-h-[460px] md:grid-cols-[1.1fr_0.9fr]",
+                    "relative grid overflow-hidden rounded-3xl md:grid-cols-[1.1fr_0.9fr] md:h-[480px]",
                     tone.block,
                   )}
                 >
@@ -183,10 +183,10 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                     </ShimmerButton>
                   </div>
 
-                  <div className="relative flex items-center justify-center p-6 sm:p-10">
+                  <div className="relative flex h-80 items-center justify-center p-6 sm:h-96 sm:p-10 md:h-full">
                     {slide.video && (
                       <video
-                        className="relative aspect-[9/16] w-52 rounded-2xl object-cover shadow-2xl sm:w-64 lg:w-72"
+                        className="relative h-64 w-auto max-w-full rounded-2xl object-cover shadow-2xl sm:h-80 lg:h-[380px] aspect-[3/4]"
                         poster={slide.video.poster}
                         autoPlay={!reducedMotion}
                         muted
@@ -207,7 +207,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                     {slide.productImage && !slide.video && (
                       <div
                         className={cn(
-                          "relative aspect-[4/5] w-44 overflow-hidden rounded-2xl shadow-2xl sm:w-56 lg:w-64 motion-safe:transition-transform motion-safe:duration-700 group-hover/hero:-rotate-1",
+                          "relative h-64 aspect-[4/5] overflow-hidden rounded-2xl shadow-2xl sm:h-80 lg:h-[380px] motion-safe:transition-transform motion-safe:duration-700 group-hover/hero:-rotate-1",
                           tone.frame,
                         )}
                       >

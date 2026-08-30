@@ -6,7 +6,6 @@ import {
   getProductBySlug,
   getProductsByBrand,
   getProductsByConcern,
-  getShippingZones,
 } from "@/features/catalog/api/catalog";
 import { SKIN_CONCERNS, type SkinConcern } from "@/features/catalog/types";
 import { loadSettings } from "@/features/catalog/api/load-settings";
@@ -56,10 +55,9 @@ export default async function ProductPage({
   const concern = product.skinConcerns.find((c): c is SkinConcern =>
     SKIN_CONCERNS.includes(c as SkinConcern),
   );
-  const [promotions, zones, settings, brandProducts, concernProducts] =
+  const [promotions, settings, brandProducts, concernProducts] =
     await Promise.all([
       getActivePromotions().catch(() => []),
-      getShippingZones().catch(() => []),
       loadSettings(),
       getProductsByBrand(product.brandId, 9).catch(() => []),
       concern
@@ -77,7 +75,6 @@ export default async function ProductPage({
       <ProductDetail
         product={product}
         promotions={promotions}
-        zones={zones}
         whatsappNumber={settings.whatsappNumber}
         freeShippingThresholdEgp={settings.freeShippingThresholdEgp}
       />
