@@ -1,0 +1,1668 @@
+{
+ "productsMissingPhotos": 2980,
+ "byBrand": [
+  {
+   "slug": "charlotte-tilbury",
+   "name": "Charlotte Tilbury",
+   "missing": 107,
+   "best": 11
+  },
+  {
+   "slug": "lore-al-paris",
+   "name": "L'Oréal Paris",
+   "missing": 84,
+   "best": 6
+  },
+  {
+   "slug": "others",
+   "name": "Others",
+   "missing": 79,
+   "best": 2
+  },
+  {
+   "slug": "sephora",
+   "name": "Sephora",
+   "missing": 78,
+   "best": 10
+  },
+  {
+   "slug": "soul-and-more",
+   "name": "Soul And More",
+   "missing": 66,
+   "best": 6
+  },
+  {
+   "slug": "medicube",
+   "name": "medicube",
+   "missing": 64,
+   "best": 7
+  },
+  {
+   "slug": "victorias-secret",
+   "name": "Victoria's Secret",
+   "missing": 64,
+   "best": 3
+  },
+  {
+   "slug": "huda-beauty",
+   "name": "Huda Beauty",
+   "missing": 59,
+   "best": 3
+  },
+  {
+   "slug": "benefit-cosmetics",
+   "name": "Benefit Cosmetics",
+   "missing": 54,
+   "best": 11
+  },
+  {
+   "slug": "fenty-beauty",
+   "name": "Fenty Beauty",
+   "missing": 53,
+   "best": 8
+  },
+  {
+   "slug": "sheglam",
+   "name": "SHEGLAM",
+   "missing": 52,
+   "best": 1
+  },
+  {
+   "slug": "sol-de-janeiro",
+   "name": "Sol de Janeiro",
+   "missing": 49,
+   "best": 1
+  },
+  {
+   "slug": "kayali",
+   "name": "KAYALI",
+   "missing": 48,
+   "best": 4
+  },
+  {
+   "slug": "essence",
+   "name": "essence",
+   "missing": 47,
+   "best": 3
+  },
+  {
+   "slug": "ibraq",
+   "name": "IBRAQ",
+   "missing": 46,
+   "best": 4
+  },
+  {
+   "slug": "nyx-professional-makeup",
+   "name": "NYX Professional Makeup",
+   "missing": 45,
+   "best": 5
+  },
+  {
+   "slug": "bath-body-works",
+   "name": "Bath & Body Works",
+   "missing": 44,
+   "best": 2
+  },
+  {
+   "slug": "revlon",
+   "name": "Revlon",
+   "missing": 44,
+   "best": 0
+  },
+  {
+   "slug": "clarins",
+   "name": "Clarins",
+   "missing": 44,
+   "best": 10
+  },
+  {
+   "slug": "yves-saint-laurent",
+   "name": "Yves Saint Laurent",
+   "missing": 40,
+   "best": 3
+  },
+  {
+   "slug": "e-l-f",
+   "name": "e.l.f.",
+   "missing": 38,
+   "best": 2
+  },
+  {
+   "slug": "vaseline",
+   "name": "Vaseline",
+   "missing": 37,
+   "best": 0
+  },
+  {
+   "slug": "vt-cosmetics",
+   "name": "VT Cosmetics",
+   "missing": 36,
+   "best": 6
+  },
+  {
+   "slug": "skin1004",
+   "name": "skin1004",
+   "missing": 34,
+   "best": 4
+  },
+  {
+   "slug": "dior",
+   "name": "Dior",
+   "missing": 30,
+   "best": 6
+  },
+  {
+   "slug": "some-by-mi",
+   "name": "some-by-mi",
+   "missing": 30,
+   "best": 6
+  },
+  {
+   "slug": "assaf",
+   "name": "Assaf",
+   "missing": 28,
+   "best": 7
+  },
+  {
+   "slug": "farmstay",
+   "name": "farmstay",
+   "missing": 27,
+   "best": 3
+  },
+  {
+   "slug": "la-roche-posay",
+   "name": "La Roche-Posay",
+   "missing": 27,
+   "best": 14
+  },
+  {
+   "slug": "beauty-of-joseon",
+   "name": "beauty-of-joseon",
+   "missing": 26,
+   "best": 1
+  },
+  {
+   "slug": "laverne",
+   "name": "LAVERNE",
+   "missing": 25,
+   "best": 9
+  },
+  {
+   "slug": "maybelline-new-york",
+   "name": "Maybelline New York",
+   "missing": 25,
+   "best": 11
+  },
+  {
+   "slug": "cosrx",
+   "name": "cosrx",
+   "missing": 25,
+   "best": 1
+  },
+  {
+   "slug": "lattafa",
+   "name": "Lattafa",
+   "missing": 23,
+   "best": 2
+  },
+  {
+   "slug": "too-faced",
+   "name": "Too Faced",
+   "missing": 23,
+   "best": 3
+  },
+  {
+   "slug": "anua",
+   "name": "anua",
+   "missing": 22,
+   "best": 1
+  },
+  {
+   "slug": "ke-rastase",
+   "name": "Kérastase",
+   "missing": 22,
+   "best": 1
+  },
+  {
+   "slug": "glow-recipe",
+   "name": "glow-recipe",
+   "missing": 22,
+   "best": 3
+  },
+  {
+   "slug": "versace",
+   "name": "Versace",
+   "missing": 21,
+   "best": 8
+  },
+  {
+   "slug": "garnier",
+   "name": "Garnier",
+   "missing": 21,
+   "best": 2
+  },
+  {
+   "slug": "gisou",
+   "name": "Gisou",
+   "missing": 21,
+   "best": 1
+  },
+  {
+   "slug": "favelin",
+   "name": "Favelin",
+   "missing": 21,
+   "best": 0
+  },
+  {
+   "slug": "mac-cosmetics",
+   "name": "MAC Cosmetics",
+   "missing": 21,
+   "best": 1
+  },
+  {
+   "slug": "lanco-me",
+   "name": "Lancôme",
+   "missing": 20,
+   "best": 2
+  },
+  {
+   "slug": "makeup-by-mario",
+   "name": "MAKEUP BY MARIO",
+   "missing": 20,
+   "best": 2
+  },
+  {
+   "slug": "rare-beauty",
+   "name": "Rare Beauty",
+   "missing": 19,
+   "best": 2
+  },
+  {
+   "slug": "vichy",
+   "name": "Vichy",
+   "missing": 19,
+   "best": 9
+  },
+  {
+   "slug": "carolina-herrera",
+   "name": "Carolina Herrera",
+   "missing": 19,
+   "best": 3
+  },
+  {
+   "slug": "topface",
+   "name": "TopFace",
+   "missing": 19,
+   "best": 0
+  },
+  {
+   "slug": "the-ordinary",
+   "name": "The Ordinary",
+   "missing": 18,
+   "best": 0
+  },
+  {
+   "slug": "refy",
+   "name": "REFY",
+   "missing": 18,
+   "best": 1
+  },
+  {
+   "slug": "mary-and-may",
+   "name": "mary-and-may",
+   "missing": 18,
+   "best": 4
+  },
+  {
+   "slug": "dr-althea",
+   "name": "dr-althea",
+   "missing": 18,
+   "best": 1
+  },
+  {
+   "slug": "nars",
+   "name": "NARS",
+   "missing": 17,
+   "best": 4
+  },
+  {
+   "slug": "numbuzin",
+   "name": "numbuzin",
+   "missing": 17,
+   "best": 0
+  },
+  {
+   "slug": "catrice",
+   "name": "Catrice",
+   "missing": 17,
+   "best": 0
+  },
+  {
+   "slug": "burberry",
+   "name": "Burberry",
+   "missing": 17,
+   "best": 0
+  },
+  {
+   "slug": "saie",
+   "name": "Saie",
+   "missing": 16,
+   "best": 0
+  },
+  {
+   "slug": "hourglass",
+   "name": "Hourglass",
+   "missing": 15,
+   "best": 0
+  },
+  {
+   "slug": "momento",
+   "name": "Momento",
+   "missing": 15,
+   "best": 0
+  },
+  {
+   "slug": "make-up-for-ever",
+   "name": "MAKE UP FOR EVER",
+   "missing": 15,
+   "best": 0
+  },
+  {
+   "slug": "flormar",
+   "name": "Flormar",
+   "missing": 15,
+   "best": 0
+  },
+  {
+   "slug": "valentino",
+   "name": "Valentino",
+   "missing": 15,
+   "best": 0
+  },
+  {
+   "slug": "tarte",
+   "name": "tarte",
+   "missing": 15,
+   "best": 2
+  },
+  {
+   "slug": "patrick-ta",
+   "name": "Patrick Ta",
+   "missing": 15,
+   "best": 0
+  },
+  {
+   "slug": "eqqualberry",
+   "name": "eqqualberry",
+   "missing": 15,
+   "best": 0
+  },
+  {
+   "slug": "gissah",
+   "name": "Gissah",
+   "missing": 14,
+   "best": 1
+  },
+  {
+   "slug": "kosas",
+   "name": "Kosas",
+   "missing": 14,
+   "best": 3
+  },
+  {
+   "slug": "isntree",
+   "name": "isntree",
+   "missing": 14,
+   "best": 2
+  },
+  {
+   "slug": "dr-melaxin",
+   "name": "Dr.Melaxin",
+   "missing": 13,
+   "best": 6
+  },
+  {
+   "slug": "blumin-kaktus",
+   "name": "BLUMIN' KAKTUS",
+   "missing": 13,
+   "best": 0
+  },
+  {
+   "slug": "narciso-rodriguez",
+   "name": "Narciso Rodriguez",
+   "missing": 13,
+   "best": 1
+  },
+  {
+   "slug": "jumiso",
+   "name": "Jumiso",
+   "missing": 12,
+   "best": 2
+  },
+  {
+   "slug": "rhode",
+   "name": "rhode",
+   "missing": 11,
+   "best": 0
+  },
+  {
+   "slug": "purito",
+   "name": "purito",
+   "missing": 11,
+   "best": 1
+  },
+  {
+   "slug": "celimax",
+   "name": "celimax",
+   "missing": 11,
+   "best": 0
+  },
+  {
+   "slug": "arencia",
+   "name": "arencia",
+   "missing": 11,
+   "best": 0
+  },
+  {
+   "slug": "hugo-boss",
+   "name": "Hugo Boss",
+   "missing": 11,
+   "best": 0
+  },
+  {
+   "slug": "guess",
+   "name": "GUESS",
+   "missing": 11,
+   "best": 0
+  },
+  {
+   "slug": "karseell",
+   "name": "Karseell",
+   "missing": 11,
+   "best": 2
+  },
+  {
+   "slug": "reef",
+   "name": "Reef",
+   "missing": 10,
+   "best": 6
+  },
+  {
+   "slug": "jean-paul-gaultier",
+   "name": "Jean Paul Gaultier",
+   "missing": 10,
+   "best": 1
+  },
+  {
+   "slug": "carrot-sun",
+   "name": "Carrot sun",
+   "missing": 10,
+   "best": 0
+  },
+  {
+   "slug": "cerave",
+   "name": "CeraVe",
+   "missing": 10,
+   "best": 7
+  },
+  {
+   "slug": "capixy",
+   "name": "Capixy",
+   "missing": 10,
+   "best": 0
+  },
+  {
+   "slug": "axis-y",
+   "name": "axis-y",
+   "missing": 10,
+   "best": 0
+  },
+  {
+   "slug": "emporio-armani",
+   "name": "Emporio Armani",
+   "missing": 10,
+   "best": 0
+  },
+  {
+   "slug": "color-wow",
+   "name": "Color Wow",
+   "missing": 10,
+   "best": 1
+  },
+  {
+   "slug": "dyson",
+   "name": "Dyson",
+   "missing": 10,
+   "best": 1
+  },
+  {
+   "slug": "fino",
+   "name": "Fino",
+   "missing": 10,
+   "best": 0
+  },
+  {
+   "slug": "kiko",
+   "name": "Kiko",
+   "missing": 9,
+   "best": 2
+  },
+  {
+   "slug": "phlur",
+   "name": "PHLUR",
+   "missing": 9,
+   "best": 0
+  },
+  {
+   "slug": "technic",
+   "name": "Technic",
+   "missing": 9,
+   "best": 0
+  },
+  {
+   "slug": "kenzo",
+   "name": "Kenzo",
+   "missing": 9,
+   "best": 6
+  },
+  {
+   "slug": "purederm",
+   "name": "Purederm",
+   "missing": 8,
+   "best": 0
+  },
+  {
+   "slug": "carroten",
+   "name": "Carroten",
+   "missing": 8,
+   "best": 0
+  },
+  {
+   "slug": "urban-decay",
+   "name": "Urban Decay",
+   "missing": 8,
+   "best": 1
+  },
+  {
+   "slug": "givenchy",
+   "name": "Givenchy",
+   "missing": 8,
+   "best": 2
+  },
+  {
+   "slug": "milk",
+   "name": "Milk",
+   "missing": 8,
+   "best": 1
+  },
+  {
+   "slug": "mancera-paris",
+   "name": "Mancera Paris",
+   "missing": 8,
+   "best": 0
+  },
+  {
+   "slug": "haruharu-wonder",
+   "name": "haruharu-wonder",
+   "missing": 8,
+   "best": 1
+  },
+  {
+   "slug": "clinique",
+   "name": "Clinique",
+   "missing": 7,
+   "best": 0
+  },
+  {
+   "slug": "tocobo",
+   "name": "tocobo",
+   "missing": 7,
+   "best": 2
+  },
+  {
+   "slug": "banana-boat",
+   "name": "Banana Boat",
+   "missing": 7,
+   "best": 0
+  },
+  {
+   "slug": "one-size",
+   "name": "ONE/SIZE",
+   "missing": 7,
+   "best": 1
+  },
+  {
+   "slug": "dsquared2",
+   "name": "Dsquared2",
+   "missing": 7,
+   "best": 0
+  },
+  {
+   "slug": "elie-saab",
+   "name": "Elie Saab",
+   "missing": 7,
+   "best": 0
+  },
+  {
+   "slug": "montale",
+   "name": "Montale",
+   "missing": 7,
+   "best": 0
+  },
+  {
+   "slug": "summer-fridays",
+   "name": "Summer fridays",
+   "missing": 7,
+   "best": 1
+  },
+  {
+   "slug": "wishful",
+   "name": "Wishful",
+   "missing": 7,
+   "best": 0
+  },
+  {
+   "slug": "drunk-elephant",
+   "name": "Drunk Elephant",
+   "missing": 7,
+   "best": 0
+  },
+  {
+   "slug": "moschino",
+   "name": "Moschino",
+   "missing": 6,
+   "best": 0
+  },
+  {
+   "slug": "erborian",
+   "name": "Erborian",
+   "missing": 6,
+   "best": 1
+  },
+  {
+   "slug": "tirtir",
+   "name": "tirtir",
+   "missing": 6,
+   "best": 0
+  },
+  {
+   "slug": "prada",
+   "name": "Prada",
+   "missing": 6,
+   "best": 3
+  },
+  {
+   "slug": "braes",
+   "name": "Braes",
+   "missing": 6,
+   "best": 1
+  },
+  {
+   "slug": "cabana",
+   "name": "Cabana",
+   "missing": 6,
+   "best": 0
+  },
+  {
+   "slug": "anastasia-beverly-hills",
+   "name": "Anastasia Beverly Hills",
+   "missing": 6,
+   "best": 0
+  },
+  {
+   "slug": "tower28",
+   "name": "Tower28",
+   "missing": 6,
+   "best": 0
+  },
+  {
+   "slug": "dukhoon-alemaratia",
+   "name": "Dukhoon AlEmaratia",
+   "missing": 6,
+   "best": 0
+  },
+  {
+   "slug": "herme-s",
+   "name": "Hermès",
+   "missing": 6,
+   "best": 2
+  },
+  {
+   "slug": "giorgio-armani",
+   "name": "Giorgio Armani",
+   "missing": 6,
+   "best": 0
+  },
+  {
+   "slug": "k-secret",
+   "name": "K - Secret",
+   "missing": 6,
+   "best": 0
+  },
+  {
+   "slug": "revolution",
+   "name": "Revolution",
+   "missing": 6,
+   "best": 0
+  },
+  {
+   "slug": "camli",
+   "name": "Camli",
+   "missing": 5,
+   "best": 0
+  },
+  {
+   "slug": "k18",
+   "name": "K18",
+   "missing": 5,
+   "best": 0
+  },
+  {
+   "slug": "paco-rabanne",
+   "name": "Paco Rabanne",
+   "missing": 5,
+   "best": 2
+  },
+  {
+   "slug": "mixsoon",
+   "name": "mixsoon",
+   "missing": 5,
+   "best": 0
+  },
+  {
+   "slug": "honey",
+   "name": "&Honey",
+   "missing": 5,
+   "best": 1
+  },
+  {
+   "slug": "paulas-choice",
+   "name": "paulas-choice",
+   "missing": 5,
+   "best": 0
+  },
+  {
+   "slug": "marvis",
+   "name": "Marvis",
+   "missing": 5,
+   "best": 0
+  },
+  {
+   "slug": "dove",
+   "name": "Dove",
+   "missing": 4,
+   "best": 0
+  },
+  {
+   "slug": "godly-pride",
+   "name": "Godly Pride",
+   "missing": 4,
+   "best": 0
+  },
+  {
+   "slug": "sabrina-carpenter",
+   "name": "Sabrina Carpenter",
+   "missing": 4,
+   "best": 3
+  },
+  {
+   "slug": "rimmel-london",
+   "name": "Rimmel London",
+   "missing": 4,
+   "best": 1
+  },
+  {
+   "slug": "paul-vess",
+   "name": "PAUL VESS",
+   "missing": 4,
+   "best": 0
+  },
+  {
+   "slug": "kiehls",
+   "name": "Kiehl's",
+   "missing": 4,
+   "best": 0
+  },
+  {
+   "slug": "it-cosmetics",
+   "name": "IT cosmetics",
+   "missing": 4,
+   "best": 0
+  },
+  {
+   "slug": "calvin-klein",
+   "name": "Calvin Klein",
+   "missing": 4,
+   "best": 0
+  },
+  {
+   "slug": "atkinsons",
+   "name": "Atkinsons",
+   "missing": 4,
+   "best": 0
+  },
+  {
+   "slug": "secret-key",
+   "name": "Secret Key",
+   "missing": 4,
+   "best": 0
+  },
+  {
+   "slug": "fable-mane",
+   "name": "Fable & Mane",
+   "missing": 4,
+   "best": 0
+  },
+  {
+   "slug": "grande-cosmetics",
+   "name": "Grande cosmetics",
+   "missing": 4,
+   "best": 1
+  },
+  {
+   "slug": "apieu",
+   "name": "A'pieu",
+   "missing": 4,
+   "best": 0
+  },
+  {
+   "slug": "panoxyl",
+   "name": "Panoxyl",
+   "missing": 4,
+   "best": 1
+  },
+  {
+   "slug": "pixi",
+   "name": "Pixi",
+   "missing": 4,
+   "best": 0
+  },
+  {
+   "slug": "guerlain",
+   "name": "Guerlain",
+   "missing": 4,
+   "best": 0
+  },
+  {
+   "slug": "mo-barcelona",
+   "name": "MO BARCELONA",
+   "missing": 4,
+   "best": 0
+  },
+  {
+   "slug": "mala-beauty",
+   "name": "MALA Beauty",
+   "missing": 3,
+   "best": 0
+  },
+  {
+   "slug": "laneige",
+   "name": "LANEIGE",
+   "missing": 3,
+   "best": 0
+  },
+  {
+   "slug": "abdulsamad-al-qurashi",
+   "name": "Abdulsamad al-qurashi",
+   "missing": 3,
+   "best": 0
+  },
+  {
+   "slug": "ajmal",
+   "name": "AJMAL",
+   "missing": 3,
+   "best": 0
+  },
+  {
+   "slug": "elizavecca",
+   "name": "Elizavecca",
+   "missing": 3,
+   "best": 0
+  },
+  {
+   "slug": "chi",
+   "name": "Chi",
+   "missing": 3,
+   "best": 0
+  },
+  {
+   "slug": "olaplex",
+   "name": "Olaplex",
+   "missing": 3,
+   "best": 0
+  },
+  {
+   "slug": "laura-mercier",
+   "name": "Laura Mercier",
+   "missing": 3,
+   "best": 0
+  },
+  {
+   "slug": "janelle",
+   "name": "Janelle",
+   "missing": 3,
+   "best": 1
+  },
+  {
+   "slug": "shark",
+   "name": "Shark",
+   "missing": 3,
+   "best": 1
+  },
+  {
+   "slug": "al-rasasi",
+   "name": "AL RASASI",
+   "missing": 3,
+   "best": 0
+  },
+  {
+   "slug": "nfry",
+   "name": "Nfry",
+   "missing": 3,
+   "best": 0
+  },
+  {
+   "slug": "epii",
+   "name": "epii",
+   "missing": 3,
+   "best": 2
+  },
+  {
+   "slug": "carmex",
+   "name": "Carmex",
+   "missing": 3,
+   "best": 0
+  },
+  {
+   "slug": "bourjois",
+   "name": "Bourjois",
+   "missing": 3,
+   "best": 0
+  },
+  {
+   "slug": "moms-bath-recipe",
+   "name": "Mom's Bath Recipe",
+   "missing": 3,
+   "best": 0
+  },
+  {
+   "slug": "dolce-gabbana",
+   "name": "Dolce & gabbana",
+   "missing": 3,
+   "best": 1
+  },
+  {
+   "slug": "aromatica",
+   "name": "Aromatica",
+   "missing": 3,
+   "best": 0
+  },
+  {
+   "slug": "haus-labs",
+   "name": "Haus Labs",
+   "missing": 3,
+   "best": 0
+  },
+  {
+   "slug": "the-inkey-list",
+   "name": "The INKEY List",
+   "missing": 3,
+   "best": 2
+  },
+  {
+   "slug": "im-from",
+   "name": "im-from",
+   "missing": 3,
+   "best": 0
+  },
+  {
+   "slug": "round-lab",
+   "name": "round-lab",
+   "missing": 3,
+   "best": 0
+  },
+  {
+   "slug": "morphe",
+   "name": "Morphe",
+   "missing": 2,
+   "best": 0
+  },
+  {
+   "slug": "baren",
+   "name": "Baren",
+   "missing": 2,
+   "best": 0
+  },
+  {
+   "slug": "morfose",
+   "name": "Morfose",
+   "missing": 2,
+   "best": 0
+  },
+  {
+   "slug": "made-by-mitchell",
+   "name": "Made By Mitchell",
+   "missing": 2,
+   "best": 0
+  },
+  {
+   "slug": "supergoop",
+   "name": "Supergoop",
+   "missing": 2,
+   "best": 0
+  },
+  {
+   "slug": "aliona-cosmetics",
+   "name": "Aliona Cosmetics",
+   "missing": 2,
+   "best": 1
+  },
+  {
+   "slug": "lys-beauty",
+   "name": "Lys Beauty",
+   "missing": 2,
+   "best": 0
+  },
+  {
+   "slug": "wet-n-wild",
+   "name": "WET N WILD",
+   "missing": 2,
+   "best": 0
+  },
+  {
+   "slug": "langhaar-ma-dchen",
+   "name": "Langhaar Mädchen",
+   "missing": 2,
+   "best": 0
+  },
+  {
+   "slug": "nicolai",
+   "name": "NICOLAI",
+   "missing": 2,
+   "best": 0
+  },
+  {
+   "slug": "tiziana-terenzi",
+   "name": "Tiziana Terenzi",
+   "missing": 2,
+   "best": 0
+  },
+  {
+   "slug": "sorciere",
+   "name": "Sorciere",
+   "missing": 2,
+   "best": 0
+  },
+  {
+   "slug": "touchland",
+   "name": "Touchland",
+   "missing": 2,
+   "best": 0
+  },
+  {
+   "slug": "abib",
+   "name": "Abib",
+   "missing": 2,
+   "best": 0
+  },
+  {
+   "slug": "ouai",
+   "name": "Ouai",
+   "missing": 2,
+   "best": 0
+  },
+  {
+   "slug": "missoni",
+   "name": "Missoni",
+   "missing": 2,
+   "best": 0
+  },
+  {
+   "slug": "gucci",
+   "name": "Gucci",
+   "missing": 2,
+   "best": 0
+  },
+  {
+   "slug": "crest",
+   "name": "Crest",
+   "missing": 2,
+   "best": 0
+  },
+  {
+   "slug": "chanel-paris",
+   "name": "CHANEL PARIS",
+   "missing": 2,
+   "best": 1
+  },
+  {
+   "slug": "schwarzkopf",
+   "name": "Schwarzkopf",
+   "missing": 2,
+   "best": 0
+  },
+  {
+   "slug": "tom-ford",
+   "name": "Tom Ford",
+   "missing": 2,
+   "best": 0
+  },
+  {
+   "slug": "milani",
+   "name": "Milani",
+   "missing": 2,
+   "best": 0
+  },
+  {
+   "slug": "aprilskin",
+   "name": "Aprilskin",
+   "missing": 2,
+   "best": 0
+  },
+  {
+   "slug": "unleashia",
+   "name": "Unleashia",
+   "missing": 2,
+   "best": 0
+  },
+  {
+   "slug": "biodance",
+   "name": "Biodance",
+   "missing": 2,
+   "best": 0
+  },
+  {
+   "slug": "shiseido",
+   "name": "Shiseido",
+   "missing": 2,
+   "best": 1
+  },
+  {
+   "slug": "v-r",
+   "name": "V&R",
+   "missing": 2,
+   "best": 0
+  },
+  {
+   "slug": "dunhill",
+   "name": "Dunhill",
+   "missing": 2,
+   "best": 0
+  },
+  {
+   "slug": "etude-house",
+   "name": "Etude House",
+   "missing": 2,
+   "best": 0
+  },
+  {
+   "slug": "danessa-myricks",
+   "name": "Danessa Myricks",
+   "missing": 2,
+   "best": 0
+  },
+  {
+   "slug": "caudalie",
+   "name": "Caudalie",
+   "missing": 2,
+   "best": 0
+  },
+  {
+   "slug": "kiko-milano",
+   "name": "KIKO Milano",
+   "missing": 2,
+   "best": 0
+  },
+  {
+   "slug": "la-mer",
+   "name": "La mer",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "beauty-creations",
+   "name": "Beauty creations",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "beaund",
+   "name": "BEAUND",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "loccitane",
+   "name": "L'Occitane",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "moev",
+   "name": "Moev",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "lilyeve",
+   "name": "Lilyeve",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "babe-original",
+   "name": "BABE ORIGINAL",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "tosowoong",
+   "name": "TOSOWOONG",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "afnan",
+   "name": "Afnan",
+   "missing": 1,
+   "best": 1
+  },
+  {
+   "slug": "zimaya",
+   "name": "Zimaya",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "balibody",
+   "name": "BALIBODY",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "duo",
+   "name": "Duo",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "viktor-rolf",
+   "name": "Viktor&Rolf",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "kopher",
+   "name": "Kopher",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "meditherapy",
+   "name": "Meditherapy",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "nudestix",
+   "name": "NUDESTIX",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "real-techniques",
+   "name": "Real Techniques",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "wadi-al-khaleej",
+   "name": "Wadi Al Khaleej",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "mavala",
+   "name": "Mavala",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "coty",
+   "name": "Coty",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "st-ives",
+   "name": "St.Ives",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "sgx-nyc",
+   "name": "SGX NYC",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "tommy-hilfiger",
+   "name": "Tommy Hilfiger",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "dr-organic",
+   "name": "Dr.organic",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "inglot",
+   "name": "INGLOT",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "westman-atelier",
+   "name": "Westman atelier",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "medipeel",
+   "name": "MEDIPEEL",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "jo-malone-london",
+   "name": "Jo Malone London",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "clean-reserve",
+   "name": "Clean reserve",
+   "missing": 1,
+   "best": 1
+  },
+  {
+   "slug": "the-breath-co",
+   "name": "The Breath Co",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "tresemme",
+   "name": "Tresemmé",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "kojie-san",
+   "name": "Kojie San",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "invisibobble",
+   "name": "INVISIBOBBLE",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "joop",
+   "name": "Joop",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "physicians-formula",
+   "name": "Physicians Formula",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "ilia",
+   "name": "ILIA",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "acm",
+   "name": "ACM",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "amika",
+   "name": "Amika",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "maison-al-hambra",
+   "name": "Maison Al Hambra",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "paris-corner",
+   "name": "Paris Corner",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "azzaro",
+   "name": "Azzaro",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "natures-way",
+   "name": "Nature's way",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "iunik",
+   "name": "Iunik",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "smashbox",
+   "name": "Smashbox",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "iconic-london",
+   "name": "Iconic London",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "sidmool",
+   "name": "Sidmool",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "merit",
+   "name": "Merit",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "pat-mcgrath-labs",
+   "name": "Pat Mcgrath Labs",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "kylie",
+   "name": "KYLIE",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "ichikami",
+   "name": "Ichikami",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "stridex",
+   "name": "Stridex",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "kaminomoto",
+   "name": "Kaminomoto",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "the-body-shop",
+   "name": "The Body Shop",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "este-e-lauder",
+   "name": "Estée Lauder",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "de-la-cruz",
+   "name": "De la cruz",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "eyenlip",
+   "name": "Eyenlip",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "eadem",
+   "name": "EADEM",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "ole-henriksen",
+   "name": "Ole Henriksen",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "plouise",
+   "name": "Plouise",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "lalique-encre",
+   "name": "LALIQUE ENCRE",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "lion-pair",
+   "name": "Lion pair",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "secret-solution",
+   "name": "Secret solution",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "parfums-de-marly",
+   "name": "Parfums de Marly",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "mise-en-scene",
+   "name": "MISE EN SCENE",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "juvias-place",
+   "name": "Juvia's Place",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "dr-g",
+   "name": "Dr.G",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "armaf",
+   "name": "Armaf",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "billie-eilish",
+   "name": "Billie eilish",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "egyptian-magic",
+   "name": "Egyptian magic",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "feather-flamingo",
+   "name": "Feather flamingo",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "hauslabs",
+   "name": "Hauslabs",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "good-molecules",
+   "name": "Good molecules",
+   "missing": 1,
+   "best": 0
+  },
+  {
+   "slug": "mielle",
+   "name": "Mielle",
+   "missing": 1,
+   "best": 0
+  }
+ ],
+ "brandsMissingLogos": [
+  "others (undefined)",
+  "topface (undefined)",
+  "dsquared2 (undefined)",
+  "wishful (undefined)",
+  "paul-vess (undefined)",
+  "moms-bath-recipe (undefined)",
+  "chanel-paris (undefined)",
+  "moev (undefined)",
+  "duo (undefined)",
+  "wadi-al-khaleej (undefined)",
+  "secret-solution (undefined)"
+ ]
+}
