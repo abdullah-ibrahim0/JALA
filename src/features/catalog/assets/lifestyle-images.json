@@ -97,5 +97,245 @@
     "retrievedAt": "2026-08-30",
     "alt_en": "Beauty portrait of a young woman with dewy bare skin resting her hand against her cheek, white studio backdrop",
     "status": "ok"
+  },
+  "cat-hair": {
+    "path": "/lifestyle/cat-hair.webp",
+    "squarePath": "/lifestyle/cat-hair-sq.webp",
+    "photographer": "Fernanda Neitzel",
+    "sourcePage": "https://www.pexels.com/photo/long-wavy-blonde-hair-against-neutral-background-34606770/",
+    "sourceUrl": "https://images.pexels.com/photos/34606770/pexels-photo-34606770.jpeg?auto=compress&cs=tinysrgb&w=2600",
+    "license": "Pexels License",
+    "alt_en": "Woman with long, glossy honey-blonde wavy hair in soft studio light",
+    "status": "ok"
+  },
+  "cat-body": {
+    "path": "/lifestyle/cat-body.webp",
+    "squarePath": "/lifestyle/cat-body-sq.webp",
+    "photographer": "Alexander Krivitskiy",
+    "sourcePage": "https://www.pexels.com/photo/woman-face-and-shoulder-15973129/",
+    "sourceUrl": "https://images.pexels.com/photos/15973129/pexels-photo-15973129.jpeg?auto=compress&cs=tinysrgb&w=2600",
+    "license": "Pexels License",
+    "alt_en": "Elegant bare back and profile of a woman with luminous smooth skin",
+    "status": "ok"
+  },
+  "cat-fragrance": {
+    "path": "/lifestyle/cat-fragrance.webp",
+    "squarePath": "/lifestyle/cat-fragrance-sq.webp",
+    "photographer": "Aziza Mohammed",
+    "sourcePage": "https://www.pexels.com/photo/elegant-frosted-perfume-bottle-with-pink-hue-31511709/",
+    "sourceUrl": "https://images.pexels.com/photos/31511709/pexels-photo-31511709.jpeg?auto=compress&cs=tinysrgb&w=2600",
+    "license": "Pexels License",
+    "alt_en": "Frosted pink glass perfume bottle in soft luminous light",
+    "status": "ok"
+  },
+  "cat-fragrance-women": {
+    "path": "/lifestyle/cat-fragrance-women.webp",
+    "squarePath": "/lifestyle/cat-fragrance-women-sq.webp",
+    "photographer": "Andrea Piacquadio",
+    "sourcePage": "https://www.pexels.com/photo/alluring-relaxed-woman-wearing-boho-clothes-and-accessories-spraying-aromatic-perfume-to-neck-3774940/",
+    "sourceUrl": "https://images.pexels.com/photos/3774940/pexels-photo-3774940.jpeg?auto=compress&cs=tinysrgb&w=2600",
+    "license": "Pexels License",
+    "alt_en": "Elegant woman in a lace veil with a perfume bottle, feminine mood",
+    "status": "ok"
+  },
+  "cat-fragrance-men": {
+    "path": "/lifestyle/cat-fragrance-men.webp",
+    "squarePath": "/lifestyle/cat-fragrance-men-sq.webp",
+    "photographer": "Abhijeet Gourav",
+    "sourcePage": "https://www.pexels.com/photo/black-perfume-bottle-for-men-17978253/",
+    "sourceUrl": "https://images.pexels.com/photos/17978253/pexels-photo-17978253.jpeg?auto=compress&cs=tinysrgb&w=2600",
+    "license": "Pexels License",
+    "alt_en": "Refined black men's cologne bottle on dark charcoal stones",
+    "status": "ok"
+  },
+  "cat-fragrance-unisex": {
+    "path": "/lifestyle/cat-fragrance-unisex.webp",
+    "squarePath": "/lifestyle/cat-fragrance-unisex-sq.webp",
+    "photographer": "Maram",
+    "sourcePage": "https://www.pexels.com/photo/elegant-flat-lay-of-luxury-perfume-bottles-32816849/",
+    "sourceUrl": "https://images.pexels.com/photos/32816849/pexels-photo-32816849.jpeg?auto=compress&cs=tinysrgb&w=2600",
+    "license": "Pexels License",
+    "alt_en": "Styled flat lay of assorted perfume bottles on white linen",
+    "status": "ok"
+  },
+  "cat-fragrance-mists": {
+    "path": "/lifestyle/cat-fragrance-mists.webp",
+    "squarePath": "/lifestyle/cat-fragrance-mists-sq.webp",
+    "photographer": "MART PRODUCTION",
+    "sourcePage": "https://www.pexels.com/photo/a-person-holding-a-perfume-while-spraying-on-arm-8450252/",
+    "sourceUrl": "https://images.pexels.com/photos/8450252/pexels-photo-8450252.jpeg?auto=compress&cs=tinysrgb&w=2600",
+    "license": "Pexels License",
+    "alt_en": "Hand spraying a fine perfume mist onto the wrist in airy light",
+    "status": "ok"
+  },
+  "cat-face-makeup": {
+    "path": "/lifestyle/cat-face-makeup.webp",
+    "squarePath": "/lifestyle/cat-face-makeup-sq.webp",
+    "photographer": "Shiny Diamond",
+    "sourcePage": "https://www.pexels.com/photo/woman-with-radiant-skin-3762760/",
+    "sourceUrl": "https://images.pexels.com/photos/3762760/pexels-photo-3762760.jpeg?auto=compress&cs=tinysrgb&w=2600",
+    "license": "Pexels License",
+    "alt_en": "Model with a fresh, dewy, radiant complexion and natural makeup",
+    "status": "ok"
+  },
+  "cat-eye-makeup": {
+    "path": "/lifestyle/cat-eye-makeup.webp",
+    "squarePath": "/lifestyle/cat-eye-makeup-sq.webp",
+    "photographer": "MART PRODUCTION",
+    "sourcePage": "https://www.pexels.com/photo/a-close-up-shot-of-an-eyes-with-colorful-eyeshadow-7290125/",
+    "sourceUrl": "https://images.pexels.com/photos/7290125/pexels-photo-7290125.jpeg?auto=compress&cs=tinysrgb&w=2600",
+    "license": "Pexels License",
+    "alt_en": "Editorial close-up of eyes with colorful coral and gold eyeshadow",
+    "status": "ok"
+  },
+  "cat-lip-makeup": {
+    "path": "/lifestyle/cat-lip-makeup.webp",
+    "squarePath": "/lifestyle/cat-lip-makeup-sq.webp",
+    "photographer": "Julija Šileikaitė",
+    "sourcePage": "https://www.pexels.com/photo/close-up-shot-of-lips-with-lip-gloss-12829921/",
+    "sourceUrl": "https://images.pexels.com/photos/12829921/pexels-photo-12829921.jpeg?auto=compress&cs=tinysrgb&w=2600",
+    "license": "Pexels License",
+    "alt_en": "Extreme close-up of glossy pink lips with luminous lip gloss",
+    "status": "ok"
+  },
+  "cat-makeup-sets": {
+    "path": "/lifestyle/cat-makeup-sets.webp",
+    "squarePath": "/lifestyle/cat-makeup-sets-sq.webp",
+    "photographer": "Ray Piedra",
+    "sourcePage": "https://www.pexels.com/photo/stylish-beauty-products-arranged-on-pink-table-1502219/",
+    "sourceUrl": "https://images.pexels.com/photos/1502219/pexels-photo-1502219.jpeg?auto=compress&cs=tinysrgb&w=2600",
+    "license": "Pexels License",
+    "alt_en": "Flat lay of assorted makeup and beauty products on a coral surface",
+    "status": "ok"
+  },
+  "cat-makeup-tools": {
+    "path": "/lifestyle/cat-makeup-tools.webp",
+    "squarePath": "/lifestyle/cat-makeup-tools-sq.webp",
+    "photographer": "Diana ✨",
+    "sourcePage": "https://www.pexels.com/photo/make-up-brush-set-1830447/",
+    "sourceUrl": "https://images.pexels.com/photos/1830447/pexels-photo-1830447.jpeg?auto=compress&cs=tinysrgb&w=2600",
+    "license": "Pexels License",
+    "alt_en": "Row of professional makeup brushes on a clean white surface",
+    "status": "ok"
+  },
+  "cat-nails": {
+    "path": "/lifestyle/cat-nails.webp",
+    "squarePath": "/lifestyle/cat-nails-sq.webp",
+    "photographer": "Valeria Boltneva",
+    "sourcePage": "https://www.pexels.com/photo/person-s-hand-with-pink-manicure-939835/",
+    "sourceUrl": "https://images.pexels.com/photos/939835/pexels-photo-939835.jpeg?auto=compress&cs=tinysrgb&w=2600",
+    "license": "Pexels License",
+    "alt_en": "Manicured hand with soft pink nail polish in soft focus",
+    "status": "ok"
+  },
+  "cat-hair-wash": {
+    "path": "/lifestyle/cat-hair-wash.webp",
+    "squarePath": "/lifestyle/cat-hair-wash-sq.webp",
+    "photographer": "Sora Shimazaki",
+    "sourcePage": "https://www.pexels.com/photo/crop-woman-with-foam-on-hand-5938292/",
+    "sourceUrl": "https://images.pexels.com/photos/5938292/pexels-photo-5938292.jpeg?auto=compress&cs=tinysrgb&w=2600",
+    "license": "Pexels License",
+    "alt_en": "Woman in a towel with cleansing lather in a bright bathroom",
+    "status": "ok"
+  },
+  "cat-hair-treatment": {
+    "path": "/lifestyle/cat-hair-treatment.webp",
+    "squarePath": "/lifestyle/cat-hair-treatment-sq.webp",
+    "photographer": "Beyzanur K.",
+    "sourcePage": "https://www.pexels.com/photo/applying-hair-serum-to-red-curls-in-close-up-28994394/",
+    "sourceUrl": "https://images.pexels.com/photos/28994394/pexels-photo-28994394.jpeg?auto=compress&cs=tinysrgb&w=2600",
+    "license": "Pexels License",
+    "alt_en": "Dropper applying hair serum oil to glossy auburn hair",
+    "status": "ok"
+  },
+  "cat-hair-color": {
+    "path": "/lifestyle/cat-hair-color.webp",
+    "squarePath": "/lifestyle/cat-hair-color-sq.webp",
+    "photographer": "Adrianna CA",
+    "sourcePage": "https://www.pexels.com/photo/beautiful-long-hair-of-woman-23384615/",
+    "sourceUrl": "https://images.pexels.com/photos/23384615/pexels-photo-23384615.jpeg?auto=compress&cs=tinysrgb&w=2600",
+    "license": "Pexels License",
+    "alt_en": "Back view of long balayage-colored hair with glossy waves outdoors",
+    "status": "ok"
+  },
+  "cat-hair-styling": {
+    "path": "/lifestyle/cat-hair-styling.webp",
+    "squarePath": "/lifestyle/cat-hair-styling-sq.webp",
+    "photographer": "Daniil Kondrashin",
+    "sourcePage": "https://www.pexels.com/photo/a-woman-at-a-hairdresser-14615063/",
+    "sourceUrl": "https://images.pexels.com/photos/14615063/pexels-photo-14615063.jpeg?auto=compress&cs=tinysrgb&w=2600",
+    "license": "Pexels License",
+    "alt_en": "Hairstylist blow-drying hair with a round brush in a salon",
+    "status": "ok"
+  },
+  "cat-body-care": {
+    "path": "/lifestyle/cat-body-care.webp",
+    "squarePath": "/lifestyle/cat-body-care-sq.webp",
+    "photographer": "Linda Prebreza",
+    "sourcePage": "https://www.pexels.com/photo/applying-body-lotion-care-cosmetic-product-286951/",
+    "sourceUrl": "https://images.pexels.com/photos/286951/pexels-photo-286951.jpeg?auto=compress&cs=tinysrgb&w=2600",
+    "license": "Pexels License",
+    "alt_en": "Hands applying moisturizing body cream in soft neutral tones",
+    "status": "ok"
+  },
+  "cat-body-bath": {
+    "path": "/lifestyle/cat-body-bath.webp",
+    "squarePath": "/lifestyle/cat-body-bath-sq.webp",
+    "photographer": "Kate Branch",
+    "sourcePage": "https://www.pexels.com/photo/wooden-bath-tray-with-liquid-soap-scented-candle-and-flowers-on-a-bathtub-at-the-albert-hotel-11493061/",
+    "sourceUrl": "https://images.pexels.com/photos/11493061/pexels-photo-11493061.jpeg?auto=compress&cs=tinysrgb&w=2600",
+    "license": "Pexels License",
+    "alt_en": "Luxurious spa bath tray with candle, white flowers and foam by a window",
+    "status": "ok"
+  },
+  "cat-deodorants": {
+    "path": "/lifestyle/cat-deodorants.webp",
+    "squarePath": "/lifestyle/cat-deodorants-sq.webp",
+    "photographer": "Lucas Daniel Villanueva",
+    "sourcePage": "https://www.pexels.com/photo/woman-with-her-arm-s-raised-10987871/",
+    "sourceUrl": "https://images.pexels.com/photos/10987871/pexels-photo-10987871.jpeg?auto=compress&cs=tinysrgb&w=2600",
+    "license": "Pexels License",
+    "alt_en": "Woman in a light shirt with arms raised, fresh and clean mood",
+    "status": "ok"
+  },
+  "cat-body-sun": {
+    "path": "/lifestyle/cat-body-sun.webp",
+    "squarePath": "/lifestyle/cat-body-sun-sq.webp",
+    "photographer": "Okiki Onipede",
+    "sourcePage": "https://www.pexels.com/photo/elegant-portrait-of-a-woman-in-sunshine-36289375/",
+    "sourceUrl": "https://images.pexels.com/photos/36289375/pexels-photo-36289375.jpeg?auto=compress&cs=tinysrgb&w=2600",
+    "license": "Pexels License",
+    "alt_en": "Woman with glowing sun-kissed skin in warm light",
+    "status": "ok"
+  },
+  "cat-oral-care": {
+    "path": "/lifestyle/cat-oral-care.webp",
+    "squarePath": "/lifestyle/cat-oral-care-sq.webp",
+    "photographer": "Boko Shots",
+    "sourcePage": "https://www.pexels.com/photo/smiling-woman-with-white-teeth-20130737/",
+    "sourceUrl": "https://images.pexels.com/photos/20130737/pexels-photo-20130737.jpeg?auto=compress&cs=tinysrgb&w=2600",
+    "license": "Pexels License",
+    "alt_en": "Woman with a bright, confident white smile, clean and radiant",
+    "status": "ok"
+  },
+  "cat-skincare-sets": {
+    "path": "/lifestyle/cat-skincare-sets.webp",
+    "squarePath": "/lifestyle/cat-skincare-sets-sq.webp",
+    "photographer": "min o",
+    "sourcePage": "https://www.pexels.com/photo/flat-lay-of-skincare-products-with-pink-aesthetic-31552021/",
+    "sourceUrl": "https://images.pexels.com/photos/31552021/pexels-photo-31552021.jpeg?auto=compress&cs=tinysrgb&w=2600",
+    "license": "Pexels License",
+    "alt_en": "Flat lay of skincare bottles in soft peach tones with a carnation",
+    "status": "ok"
+  },
+  "cat-skincare-devices": {
+    "path": "/lifestyle/cat-skincare-devices.webp",
+    "squarePath": "/lifestyle/cat-skincare-devices-sq.webp",
+    "photographer": "Content Pixie",
+    "sourcePage": "https://www.pexels.com/photo/close-up-shot-of-person-holding-jade-facial-roller-2736498/",
+    "sourceUrl": "https://images.pexels.com/photos/2736498/pexels-photo-2736498.jpeg?auto=compress&cs=tinysrgb&w=2600",
+    "license": "Pexels License",
+    "alt_en": "Hand holding a jade facial-roller skincare tool over white fabric",
+    "status": "ok"
   }
 }

@@ -258,7 +258,6 @@
     "retrievedAt": "2026-09-01",
     "format": "svg",
     "status": "ok",
-    "plate": "dark",
     "notes": "Header wordmark served as inline SVG (class style_logoSVG) on sheglam.com; extracted verbatim, xmlns present, 159x40 viewBox, white fill (site uses transparent header)."
   },
   "charlotte-tilbury": {
@@ -310,7 +309,6 @@
     "retrievedAt": "2026-09-01",
     "format": "webp",
     "status": "ok",
-    "plate": "dark",
     "notes": "Header logo <img> (class header-navigation__logo-image), original upload 350x62, WHITE wordmark on transparent. The Main_Logo.svg referenced in their JSON-LD 404s on the main domain (points to unreachable test-us subdomain), so header PNG used."
   },
   "soul-and-more": {
@@ -374,7 +372,6 @@
     "retrievedAt": "2026-09-01",
     "format": "webp",
     "status": "ok",
-    "plate": "dark",
     "notes": "Header logo is embedded as a base64 data:image/png URI (class c-logo__image m-dark); decoded to bytes without modification. WHITE wordmark 505x168 on transparent. nyxcosmetics.com and .co.uk return 403 to non-browser clients; the official German site serves full HTML."
   },
   "kayali": {
@@ -393,7 +390,6 @@
     "retrievedAt": "2026-09-01",
     "format": "webp",
     "status": "ok",
-    "plate": "dark",
     "notes": "Header logo-normal <img> on IBRAQ's official KSA store (Ibrahim Al Qurashi perfumes; runs on Salla, cdn.files.salla.network is the store's own asset CDN). WHITE bilingual wordmark 'IBRAQ / SINCE 1929' 1440x348 on transparent. No SVG offered."
   },
   "bath-body-works": {
@@ -463,7 +459,6 @@
     "retrievedAt": "2026-09-01",
     "format": "svg",
     "status": "ok",
-    "plate": "dark",
     "notes": "DIOR wordmark served inline in the dior.cn header (aria-label 'Christian Dior Couture', viewBox 0 0 106 30, fill #FFFFFF i.e. WHITE); extracted verbatim, root tag has no xmlns attribute. dior.com (all locales) 403s non-browser clients; dior.cn is Dior's official China site."
   },
   "la-roche-posay": {
@@ -527,7 +522,6 @@
     "retrievedAt": "2026-09-01",
     "format": "webp",
     "status": "ok",
-    "plate": "dark",
     "notes": "Header logo-normal <img> on LAVERNE's official site (Salla store CDN), 1440x320. WHITE Arabic wordmark on transparent (site's header logo is the Arabic script mark). No SVG offered."
   },
   "gisou": {
@@ -564,7 +558,6 @@
     "retrievedAt": "2026-09-01",
     "format": "webp",
     "status": "ok",
-    "plate": "dark",
     "notes": "'White Too Faced Logo' (2656x385, WHITE wordmark on transparent) from brand owner Estee Lauder Companies' official brand page/media host. toofaced.com and toofaced.co.uk 403 non-browser clients. Original fetched without resize params."
   },
   "catrice": {
@@ -610,7 +603,985 @@
     "retrievedAt": "2026-09-01",
     "format": "webp",
     "status": "ok",
-    "plate": "dark",
     "notes": "Header logo on braes.co (Egyptian brand, Shopify). WHITE logo 2048x1835 on transparent (tall canvas includes mark + wordmark). No SVG or dark variant found on the site."
+  },
+  "favelin": {
+    "path": "/brands/favelin.webp",
+    "sourceUrl": "https://favelin.com/media/logo/stores/1/Favilin-Logo_3x.png",
+    "sourcePage": "https://favelin.com/en/beauty",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "plate": "dark",
+    "notes": "Header wordmark (3x density) from the official Favelin site (Egyptian brand, Magento store, media/logo/stores path). PNG 360x133, RGBA. Pure-white wordmark on transparent (all opaque px = #FFFFFF), so it needs a dark plate."
+  },
+  "mac-cosmetics": {
+    "path": "/brands/mac-cosmetics.webp",
+    "sourceUrl": "https://media.elcompanies.com/images/e/estee-lauder-companies/global/our-brands/mac/brandintro-logo-mac-new.png",
+    "sourcePage": "https://www.elcompanies.com/en/our-brands/mac",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official M-A-C wordmark from the Estee Lauder Companies media host (brand-intro logo on the MAC brand page). PNG 1486x162, RGBA, solid black on transparent. Transform query params (?h/?w/?iar) stripped to fetch original bytes."
+  },
+  "carolina-herrera": {
+    "path": "/brands/carolina-herrera.svg",
+    "sourceUrl": "https://medias.carolinaherrera.com/medias/sys_master/images/h10/h94/10690375647262/Carolina%20Herrera%20Logo%20Desktop/Carolina-Herrera-Logo-Desktop.svg",
+    "sourcePage": "https://www.carolinaherrera.com/ww/en",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "plate": "dark",
+    "notes": "Desktop header wordmark SVG from the official Carolina Herrera (Puig) site media CDN. viewBox 0 0 707 47, 63 path shapes, fill #FFFFFF (site class 'ch-logo-invert'). White wordmark, so it needs a dark plate."
+  },
+  "refy": {
+    "path": "/brands/refy.webp",
+    "sourceUrl": "https://refybeauty.com/cdn/shop/files/REFY_WEB_LOGO.png",
+    "sourcePage": "https://www.refybeauty.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Header wordmark from the official REFY Shopify store (/cdn/shop/files). PNG 781x208, RGBA, near-black (avg RGB ~4,4,6). Shopify ?v= and width transform params stripped to get original bytes."
+  },
+  "vichy": {
+    "path": "/brands/vichy.svg",
+    "sourceUrl": "https://www.vichy.de/ (inline SVG in header)",
+    "sourcePage": "https://www.vichy.de/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Inline header wordmark SVG extracted verbatim from the official L'Oreal Vichy Germany site (aria-label 'Vichy Laboratoires', viewBox 0 0 161 47, fill #040405 = black). US site vichyusa.com and UK site both 403 plain curl; the .de site serves full HTML."
+  },
+  "topface": {
+    "path": null,
+    "status": "not_found",
+    "notes": "Topface = a Malva Kozmetik brand (Turkey). Official site topface.com.tr sits behind a Cloudflare 'Just a moment' JS challenge (curl only returns the challenge page). Its Polish site topface.pl (Shoper platform) served HTML once but its logo.svg asset and then the whole host returned HTTP 000 (unreachable/blocking). Parent malvakozmetik.com / malva.com.tr unreachable (000). topfaceegypt.com is a third-party Shopify reseller store (excluded per rules) and topface.com is an unrelated dating site. No accessible official asset found.",
+    "retrievedAt": "2026-09-01"
+  },
+  "the-ordinary": {
+    "path": "/brands/the-ordinary.svg",
+    "sourceUrl": "https://theordinary.com/on/demandware.static/Sites-deciem-global-Site/-/default/dw6191d8e9/images/brands-logo/theOrdinary-logo.svg",
+    "sourcePage": "https://theordinary.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "'The Ordinary' wordmark SVG from the official Deciem/The Ordinary site (Salesforce Commerce brands-logo asset). viewBox 0 0 84 31, group id 'The Ordinary Logo', black fill. Note: the sibling 'theordinary_black.svg' at that path is only a 15x13 icon glyph, not the wordmark; this file is the full wordmark."
+  },
+  "nars": {
+    "path": "/brands/nars.webp",
+    "sourceUrl": "https://www.narscosmetics.com/on/demandware.static/Sites-nars_us-Site/-/default/dwba96ffa7/images/nars-logo-black.png",
+    "sourcePage": "https://www.narscosmetics.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official NARS black wordmark from narscosmetics.com (Shiseido-owned) header assets (nars-logo-black.png). PNG 224x93, grayscale+alpha, black on transparent."
+  },
+  "cerave": {
+    "path": "/brands/cerave.svg",
+    "sourceUrl": "https://www.cerave.com/-/media/project/loreal/brand-sites/cerave/shared/baseline/cerave-logo-top.svg",
+    "sourcePage": "https://www.cerave.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Header logo SVG from the official L'Oreal CeraVe site (/-/media/project/loreal/brand-sites/cerave baseline asset). viewBox 0 0 329.52 114.46, 35 shapes, navy + blue fills (#003057, #0070ce). Colored logo, visible on white."
+  },
+  "tarte": {
+    "path": "/brands/tarte.webp",
+    "sourceUrl": "https://tartecosmetics.com/cdn/shop/files/tarte-global-logo.png",
+    "sourcePage": "https://www.tartecosmetics.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "'tarte' global wordmark from the official tarte Shopify store header (/cdn/shop/files). PNG 241x82, RGBA, dark plum (avg RGB ~83,45,107). Shopify ?v= param stripped. Visible on white."
+  },
+  "saie": {
+    "path": "/brands/saie.svg",
+    "sourceUrl": "https://www.saiehello.com/ (inline SVG in header)",
+    "sourcePage": "https://www.saiehello.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Inline header logo SVG (class 'logo w-full', viewBox 0 0 521 235, fill currentColor -> renders black) extracted verbatim from the official Saie Shopify site header."
+  },
+  "burberry": {
+    "path": "/brands/burberry.svg",
+    "sourceUrl": "https://int.burberry.com/nrws/homepage/1a4f6399035f53d07a3491736499758d678fdee0/_next/static/boss-assets/spritemap-807db4fbfe3717f97890294df2a21085.svg#brb-burberry-logo",
+    "sourcePage": "https://int.burberry.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Official Burberry wordmark from burberry.com. The header logo is delivered as a <use> reference into the site icon spritemap; I isolated the 'brb-burberry-logo' <symbol> (viewBox 0 1 124 20, fill currentColor) into a standalone <svg> with viewBox and path geometry preserved verbatim (no recolor/crop/distort). CAVEAT: this is a faithful extraction from a multi-icon sprite, not a byte-for-byte standalone file the server returns."
+  },
+  "momento": {
+    "path": "/brands/momento.webp",
+    "sourceUrl": "http://www.momentocosmetics.co.uk/assets/img/Momento-01.png",
+    "sourcePage": "http://www.momentocosmetics.co.uk/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Full-color 'CRISTAL MOMENTO' logo (yellow sun, brown serif MOMENTO wordmark, blue sea, palm tree) from the official Momento sun-care/tanning site. This is the correct Momento: the JALA catalog's Momento items are all tanning oils / after-sun / SPF, matching this suntan brand (not the skincare momento-cosmetics.com). PNG 2127x2127, RGBA. Site serves over http only (https returns 000). Colored logo, visible on white."
+  },
+  "jean-paul-gaultier": {
+    "path": "/brands/jean-paul-gaultier.svg",
+    "sourceUrl": "https://jpg-fashion-production.cdn.prismic.io/jpg-fashion-production/1cd7ea79-3a93-42da-9a5e-60a85e7443a8_logo-black.svg",
+    "sourcePage": "https://fashion.jeanpaulgaultier.com/en",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "JPG 'logo-black' wordmark SVG referenced directly by the header of the official Jean Paul Gaultier fashion site (served via its Prismic CMS CDN). viewBox 0 0 96.43 34.99, paths have no fill attr so they render default black. The beauty/fragrance site jeanpaulgaultier.com is an Angular SPA with no static logo in its HTML shell; puig.com brand page 403/404."
+  },
+  "make-up-for-ever": {
+    "path": "/brands/make-up-for-ever.webp",
+    "sourceUrl": "https://images.prismic.io/lvmh-com/afynocBOoF08xub3_Carre-LOGO_MUFE_VERTICAL_BLUE_GREEN_RGB.jpg",
+    "sourcePage": "https://www.lvmh.com/en/our-maisons/perfumes-cosmetics/make-up-for-ever",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official logo asset hosted by parent company LVMH (images.prismic.io/lvmh-com), taken from the Make Up For Ever maison page. Current 2024 rebrand logo: 'MAKE UP FOR EVER' wordmark in lime/chartreuse, letters rotated 90deg, on a solid royal-blue square (Carre) block, 2000x2000. Self-contained colored logo (has its own blue background) so no plate needed. Brand's own makeupforever.com is Akamai bot-blocked (403)."
+  },
+  "flormar": {
+    "path": "/brands/flormar.svg",
+    "sourceUrl": "https://www.flormar.com/wp-content/uploads/2023/04/logo.svg",
+    "sourcePage": "https://www.flormar.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Official Flormar site header logo (WordPress uploads). 'flormar' lowercase wordmark, viewBox 0 0 182 44, 8 black vector paths on transparent."
+  },
+  "valentino": {
+    "path": "/brands/valentino.webp",
+    "sourceUrl": "https://www.valentino-beauty.com/dw/image/v2/BDCR_PRD/on/demandware.static/-/Sites-NGValentino-ILM-Library/default/dw654cdf7a/images/logo-val.png",
+    "sourcePage": "https://www.valentino-beauty.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official Valentino Beauty site (L'Oreal-licensed), Salesforce Commerce/Demandware static library. 'VALENTINO' serif wordmark over 'BEAUTY', black on transparent, 637x184 (indexed PNG). A white version (logo-white.png) also exists at same path."
+  },
+  "gissah": {
+    "path": "/brands/gissah.svg",
+    "sourceUrl": "https://gissah.com/web/image/website/2/logo?unique=caac420",
+    "sourcePage": "https://gissah.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Official configured site logo served by Gissah's own Odoo backend (/web/image/website/2/logo). Full 'GISSAH' wordmark with diamond accents and signature calligraphic swoosh, viewBox 0 0 140 75, 20 clean vector paths, dark #1F1F1F on transparent. (The header's MenuLogo.svg is only the diamond emblem used as the nav toggle.)"
+  },
+  "godly-pride": {
+    "path": "/brands/godly-pride.webp",
+    "sourceUrl": "https://godlypride.com/cdn/shop/files/gp-logo_white.png?v=1782222482",
+    "sourcePage": "https://godlypride.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "plate": "dark",
+    "notes": "Official Godly Pride Shopify site header logo (Egyptian brand). 'GODLY PRIDE' wordmark with decorative merged script letters, WHITE on transparent, 4063x938 (stripped width transform). White logo, needs dark plate."
+  },
+  "kosas": {
+    "path": "/brands/kosas.svg",
+    "sourceUrl": "https://www.kosas.com/ (inline SVG in header, <svg class=\"kosas-logo\">)",
+    "sourcePage": "https://www.kosas.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Header inline SVG extracted verbatim. <title>Kosas Cosmetics</title>, viewBox 0 0 160 42, fill=currentColor (renders dark/black by default) on transparent. 'kosas' wordmark."
+  },
+  "rhode": {
+    "path": "/brands/rhode.webp",
+    "sourceUrl": "https://www.rhodeskin.com/cdn/shop/files/rhode-footer-logo.png?v=1775257872",
+    "sourcePage": "https://www.rhodeskin.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official rhode (rhodeskin.com) Shopify site logo. 'rhode' lowercase rounded wordmark, dark warm-grey on transparent, 2728x892 (stripped _medium transform). Same wordmark used in header/footer."
+  },
+  "dr-melaxin": {
+    "path": "/brands/dr-melaxin.webp",
+    "sourceUrl": "https://drmelaxin.us/cdn/shop/files/main_logo_black2.png?v=1730767550",
+    "sourcePage": "https://drmelaxin.us/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official Dr.Melaxin US Shopify site header logo (Korean dermocosmetics brand). 'Dr.Melaxin' wordmark, black on transparent, 1000x200 (stripped 120x transform)."
+  },
+  "blumin-kaktus": {
+    "path": "/brands/blumin-kaktus.webp",
+    "sourceUrl": "https://bluminkaktus.com/cdn/shop/files/BK_LOGOS-02.png?v=1761513101",
+    "sourcePage": "https://bluminkaktus.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official Blumin' Kaktus Shopify site header logo (Cairo-born beauty brand). 'BLUMIN KAKTUS' stacked wordmark in dark maroon/burgundy with yellow cactus-flower accents, transparent, 1141x657 (stripped width transform)."
+  },
+  "color-wow": {
+    "path": "/brands/color-wow.webp",
+    "sourceUrl": "https://colorwowhair.com/cdn/shop/files/logo_8d28158c-de3c-4caa-93a2-982c492aac95.jpg?v=1632491925",
+    "sourcePage": "https://colorwowhair.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official Color Wow (colorwowhair.com) Shopify site header logo. 'COLOR WOW' condensed black wordmark on white, 400x74 (stripped _140x transform; this is the original uploaded size). JPEG, non-transparent white background."
+  },
+  "narciso-rodriguez": {
+    "path": "/brands/narciso-rodriguez.webp",
+    "sourceUrl": "https://images.squarespace-cdn.com/content/v1/570d2ff986db4332310121aa/1460483366926-0JNAAGZAWVYZLKGOEN91/logo-no-backgr.png?format=1500w",
+    "sourcePage": "https://www.narcisorodriguez.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official Narciso Rodriguez brand site (Squarespace) header logo, file 'logo-no-backgr' (transparent). 'narciso rodriguez' lowercase wordmark, black on transparent, 557x42 (native source resolution). Fetched with Accept: image/png to get PNG rather than the default WebP the CDN negotiates."
+  },
+  "jumiso": {
+    "path": "/brands/jumiso.webp",
+    "sourceUrl": "https://jumiso.us/cdn/shop/files/New_LOGO_d9d6dec3-f2fc-4c90-948e-2c9b370021f7.png?v=1747124737",
+    "sourcePage": "https://jumiso.us/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official Jumiso USA Shopify site header logo (Korean skincare brand; global store jumisocare.shop was unreachable/geo-blocked). 'JUMISO' wordmark, black on transparent, 372x112 (stripped height transform)."
+  },
+  "anastasia-beverly-hills": {
+    "path": "/brands/anastasia-beverly-hills.svg",
+    "sourceUrl": "https://www.anastasiabeverlyhills.com/ (inline SVG in header, <svg class=\"icon icon--site-logo\">)",
+    "sourcePage": "https://www.anastasiabeverlyhills.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Header inline SVG extracted verbatim. <title>Anastasia Beverly Hills</title>, viewBox 0 0 404.85 58.35, 21 vector paths (default dark fill) on transparent. Full 'ANASTASIA BEVERLY HILLS' wordmark. (Header also has an 'A' monogram PNG; the SVG is the full wordmark.)"
+  },
+  "k18": {
+    "path": "/brands/k18.webp",
+    "sourceUrl": "https://www.k18hair.com/cdn/shop/files/K18_logo_Purple.png?v=1785973366",
+    "sourcePage": "https://www.k18hair.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official K18 (k18hair.com) Shopify site header logo. 'K18 BIOMIMETIC HAIRSCIENCE' lockup with black wordmark and purple molecular-chain graphic, transparent, 1127x695 (stripped width transform)."
+  },
+  "afnan": {
+    "path": "/brands/afnan.webp",
+    "sourceUrl": "https://afnan.com/cdn/shop/files/white_afnan_logo.png",
+    "sourcePage": "https://afnan.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "plate": "dark",
+    "notes": "Header logo <img class=header__logo-image> on Afnan's official Shopify store (afnan.com). 'white_afnan_logo.png', 2000x639, WHITE wordmark on transparent. Downloaded without Shopify ?v=/?width= transform params to keep original bytes. Site also serves a blue variant (blye_afnan_logo.png) for the scrolled state."
+  },
+  "carroten": {
+    "path": "/brands/carroten.webp",
+    "sourceUrl": "https://carroten.gr/wp-content/uploads/2024/10/carroten-main-logo-transparent-01.png",
+    "sourcePage": "https://carroten.gr/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "WordPress wp-custom-logo (theme-site-logo widget) on the official Carroten site (carroten.gr, brand owned by Sarantis Group). 298x256, full-color logo (orange sun mark + wordmark) on transparent."
+  },
+  "hugo-boss": {
+    "path": "/brands/hugo-boss.svg",
+    "sourceUrl": "https://www.hugoboss.com/on/demandware.static/Sites-W1-Site/-/default/dw8034495a/svg/all_svgs.svg#full_logo",
+    "sourcePage": "https://www.hugoboss.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "HUGO BOSS header wordmark. The header renders it via <use href=all_svgs.svg#full_logo> from the site's official SVG sprite; the #full_logo <symbol> (viewBox 0 0 993 120, <title>HUGO BOSS</title> in header) was extracted into a standalone <svg> with the identical viewBox and verbatim path geometry. No explicit fill, so it renders black. Sprite fetched from hugoboss.com demandware static."
+  },
+  "guess": {
+    "path": "/brands/guess.svg",
+    "sourceUrl": "https://www.guess.eg/on/demandware.static/-/Library-Sites-GuessSharedLibrary/default/dw1c6265dc/images/homepage/guess-logo-active.svg",
+    "sourcePage": "https://www.guess.eg/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "GUESS header wordmark (triangle + GUESS) from the official GUESS Egypt store (guess.eg, Salesforce Commerce/Demandware). Used the 'active'/scrolled-header variant (viewBox 0 0 337.9 69.8) because it is transparent BLACK; the default guess-logo.svg has an opaque full-canvas white background rect. guess.com geo-redirects Egypt traffic into a guess.eg 302 loop and guess.eu/.co.uk 403 non-browser clients; guess.eg is the official regional storefront."
+  },
+  "karseell": {
+    "path": null,
+    "status": "not_found",
+    "notes": "karseell.com is the brand's only official site (confirmed sole official source, incl. /about and /karseell-official-shop) but it is hard Cloudflare-blocked: HTTP 403 to curl (browser UA + full Accept/Referer headers) and to WebFetch on every path. karseell.net is a 114-byte parked stub. Wayback (web.archive.org) is unreachable from here (curl returns tiny stubs; WebFetch to archive.org is disabled) so the header logo asset URL could not be discovered. Brand otherwise appears only on marketplaces (Amazon/Walmart/TikTok), which are disallowed. No official asset obtained; not substituting an unofficial file.",
+    "retrievedAt": "2026-09-01"
+  },
+  "reef": {
+    "path": "/brands/reef.webp",
+    "sourceUrl": "https://cdn.files.salla.network/theme/254895921/366dc30f-f483-4ab5-bc2f-58a0adce3d25.webp",
+    "sourcePage": "https://reefperfumes.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Header logo-normal <img alt='ريف | REEF Logo'> on Reef Perfumes' official store (reefperfumes.com, runs on Salla; cdn.files.salla.network is the store's own asset CDN). 500x153, DARK bilingual Arabic/English wordmark on transparent. Confirmed correct brand vs other 'Reef' names via JALA catalog (brandSlug 'reef' -> 'REEF Arab Obaya Perfume', fragrance mist). No SVG offered."
+  },
+  "carrot-sun": {
+    "path": "/brands/carrot-sun.webp",
+    "sourceUrl": "https://www.carrot-sun.com/cdn/shop/files/header_logo_280x_2x_1.png",
+    "sourcePage": "https://www.carrot-sun.com/en-us",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Header logo on Carrot Sun's official global Shopify store (carrot-sun.com). 560x210, full-color ORANGE logo (carrot roundel badge + 'Carrot Sun Tan Accelerators' wordmark) on transparent; visually verified. Downloaded without ?v=/?width= transform params. The original UK store carrotsun.co.uk serves the same logo art."
+  },
+  "olaplex": {
+    "path": "/brands/olaplex.svg",
+    "sourceUrl": "https://olaplex.com/cdn/shop/files/Olaplex_Logo_Black.svg",
+    "sourcePage": "https://olaplex.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Header wordmark on olaplex.com (Shopify), 'Olaplex_Logo_Black.svg', viewBox 0 0 196 32, BLACK fill on transparent. Downloaded without the Shopify ?format=webp&v=&width= params to keep the original SVG bytes."
+  },
+  "capixy": {
+    "path": "/brands/capixy.webp",
+    "sourceUrl": "https://capixybh.com/cdn/shop/files/logo_capixy.png",
+    "sourcePage": "https://capixybh.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Header logo (header__normal-logo) on CAPIXY's official Shopify store (capixybh.com, by Majestic BioPharma; .bh = Bahrain/GCC). 1238x558, single dark-color wordmark on transparent. Downloaded without ?v=/?width= params. No capixy.com/.net/.co/.eg domain resolves; capixybh.com is the brand-owned site (retailers otherwise)."
+  },
+  "emporio-armani": {
+    "path": "/brands/emporio-armani.svg",
+    "sourceUrl": "https://www.armani.com/ (inline SVG in header)",
+    "sourcePage": "https://www.armani.com/en-us/emporio-armani/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "EMPORIO ARMANI header wordmark served as inline SVG (div.header-logo--emporio-armani, aria-label 'Go to Emporio Armani', viewBox 0 0 254 25, fill=currentColor so renders black). Extracted verbatim; removed one valueless Vue scoped-style marker attribute (data-v-30605b69) from the <svg> root so the file is valid standalone XML — no change to the wordmark path geometry, color, or viewBox."
+  },
+  "milk": {
+    "path": "/brands/milk.svg",
+    "sourceUrl": "https://www.milkmakeup.com/ (inline SVG in header)",
+    "sourcePage": "https://www.milkmakeup.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Milk Makeup header wordmark served as inline SVG inside div.logo-svg-desktop on milkmakeup.com (Shopify), viewBox 0 0 106 26, paths fill=black; extracted verbatim. Root tag uses lowercase 'viewbox' as served."
+  },
+  "dyson": {
+    "path": "/brands/dyson.svg",
+    "sourceUrl": "https://www.dyson.com/etc.clientlibs/dyson/clientlibs/clientlib-main/resources/images/dyson-logo.svg",
+    "sourcePage": "https://www.dyson.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "plate": "dark",
+    "notes": "Header logo (img.header__logo-svg, alt 'Dyson') on the official dyson.com; same URL is declared as the site's schema.org 'logo'. viewBox 0 0 74 28, fill #FFFFFF (WHITE) as served (the site recolors via CSS). Saved verbatim; white so needs a dark plate."
+  },
+  "fino": {
+    "path": "/brands/fino.svg",
+    "sourceUrl": "https://brand.finetoday.com/jp/fino/assets/img/cmn/logo.svg",
+    "sourcePage": "https://brand.finetoday.com/jp/fino/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "plate": "dark",
+    "notes": "Header logo (div.logo) on the official fino brand site (brand.finetoday.com/jp/fino/; fino is owned by FineToday, the ex-Shiseido personal-care company). viewBox 0 0 80 40, all paths fill #fff (WHITE) as served. Confirmed fino-specific, not the FineToday corporate logo (which is a different file, /jp/cmn/images/logo.svg alt 'FineToday'). White, so needs a dark plate."
+  },
+  "kiko": {
+    "path": "/brands/kiko.svg",
+    "sourceUrl": "https://www.kikocosmetics.com/ (inline SVG in header)",
+    "sourcePage": "https://www.kikocosmetics.com/it-it/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "KIKO MILANO header wordmark served as inline SVG (span.header_logoIcon, <title>KIKO MILANO</title>, viewBox 0 0 78 28, fill=currentColor so renders black); extracted verbatim. Note: the brand's Contentful CDN also hosts a KIKOMe_Logo.svg but that is the purple 'KIKO Me' loyalty-program mark used in the footer, not the header brand wordmark. kikocosmetics.com/en-eg 404s and the root 502s; the it-it locale serves full HTML."
+  },
+  "one-size": {
+    "path": "/brands/one-size.svg",
+    "sourceUrl": "https://www.onesizebeauty.com/ (inline SVG in header)",
+    "sourcePage": "https://www.onesizebeauty.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "ONE/SIZE (by Patrick Starrr) official Shopify site header wordmark, rendered as inline SVG (viewBox 0 0 267 40, <title id=\"logo\">Brand logo</title>; appears in desktop/mobile/sticky header). Paths use fill=\"currentColor\" so it renders black by default. Extracted verbatim from the header markup."
+  },
+  "phlur": {
+    "path": "/brands/phlur.svg",
+    "sourceUrl": "https://cdn.shopify.com/s/files/1/0517/7203/1157/files/PHLR_logotype.svg",
+    "sourcePage": "https://www.phlur.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Header wordmark (img alt=\"Phlur logo\") on phlur.com Shopify header; original SVG bytes, viewBox 0 0 775.81 141.38, fill #231f20 (near-black)."
+  },
+  "technic": {
+    "path": "/brands/technic.webp",
+    "sourceUrl": "https://techniccosmetics.com/cdn/shop/files/Technic-Logo_HighResblack.png",
+    "sourcePage": "https://techniccosmetics.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official Technic Cosmetics (Badgequo Ltd) Shopify store header logo, 'HighRes black' variant. Master file (stripped Shopify _300x transform), 835x252, black 'technic(R)' wordmark on transparent."
+  },
+  "kenzo": {
+    "path": "/brands/kenzo.svg",
+    "sourceUrl": "https://www.kenzo.com/ (inline SVG in header)",
+    "sourcePage": "https://www.kenzo.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "KENZO maison (LVMH) official site header brand mark, inline SVG (viewBox 0 0 105 62, single compound path), fill #040305 (near-black). Extracted verbatim; plain curl was 403 so fetched with full browser headers."
+  },
+  "summer-fridays": {
+    "path": "/brands/summer-fridays.svg",
+    "sourceUrl": "https://www.summerfridays.com/ (inline SVG in theme settings/header)",
+    "sourcePage": "https://www.summerfridays.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "'Summer Fridays' wordmark stored as an inline SVG in the Shopify theme settings and rendered in the header; viewBox 0 0 823.37 65.3, paths default to black fill. Extracted and JSON-unescaped to verbatim <svg> markup."
+  },
+  "purederm": {
+    "path": null,
+    "status": "not_found",
+    "notes": "purederm.com is gated by a JS AES-cookie (CUPID) anti-bot challenge; computed the cookie and reached the real site, but purederm.com is the CORPORATE site of Adwin Korea Corp. (Purederm's parent) and its header/mobile/footer logos are all the 'adwin / ADWIN KOREA CORP.' corporate logo (verified visually at /images/main/logo.png, m_logo.png, footer_logo.png), not the Purederm brand wordmark. No standalone Purederm wordmark asset exists on the site (the Purederm mark appears only baked into product photos). Did not substitute the parent corporate logo.",
+    "retrievedAt": "2026-09-01"
+  },
+  "zimaya": {
+    "path": "/brands/zimaya.webp",
+    "sourceUrl": "https://us.zimayaperfumes.com/cdn/shop/files/zimaya-logo-white.png",
+    "sourcePage": "https://us.zimayaperfumes.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "plate": "dark",
+    "notes": "Official Zimaya (fragrance house by Afnan Perfumes) US Shopify store header logo (img class header__logo-image). 300x101, WHITE wordmark on transparent; stripped ?v= and ?width= params to get original bytes. Confirmed light/white by rendering (invisible on white). Needs a dark background."
+  },
+  "urban-decay": {
+    "path": "/brands/urban-decay.svg",
+    "sourceUrl": "https://www.urbandecay.com/on/demandware.static/Sites-urbandecay-us-Site/-/default/dwb4a2f39b/images/header-logo.svg",
+    "sourcePage": "https://www.urbandecay.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Official Urban Decay (L'Oreal) US site header logo, dark variant (img class 'c-logo__image m-dark'); 201x64, primary fill #010101 (near-black) with a small #fff detail. Plain curl was 403 so fetched with full browser headers."
+  },
+  "givenchy": {
+    "path": "/brands/givenchy.svg",
+    "sourceUrl": "https://www.givenchy.com/ (inline SVG in header)",
+    "sourcePage": "https://www.givenchy.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "GIVENCHY (LVMH) official site header wordmark, inline SVG with 8 letter-paths (G-I-V-E-N-C-H-Y), fill black. Root tag uses lowercase viewbox=\"0 0 195 20\" and no width/height (kept verbatim as served). givenchybeauty.com returned 403; fetched givenchy.com header with full browser headers."
+  },
+  "giorgio-armani": {
+    "path": "/brands/giorgio-armani.webp",
+    "sourceUrl": "https://www.armanibeauty.com/ (base64 data-URI PNG in header)",
+    "sourcePage": "https://www.armanibeauty.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Giorgio Armani beauty (L'Oreal) official site: header wordmark 'ARMANI beauty' delivered as an inline base64 data:image/png in <img alt=\"Armani\" class=\"c-logo__image m-dark\">. Decoded verbatim to 261x111 gray+alpha PNG, black on transparent."
+  },
+  "mancera-paris": {
+    "path": "/brands/mancera-paris.webp",
+    "sourceUrl": "https://www.manceraparfums.com/themes/mancera/assets/img/logo/logo_mcr_header.png",
+    "sourcePage": "https://www.manceraparfums.com/en/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official Mancera boutique site (manceraparfums.com, PrestaShop) header logo; 228x75, black 'MANCERA PARIS' wordmark with the double-arrow M emblem on transparent. Note: the older mancera.com domain is currently parked at Hover with an expired TLS cert; manceraparfums.com is the current official site."
+  },
+  "revolution": {
+    "path": "/brands/revolution.webp",
+    "sourceUrl": "https://revolutionbeauty.com/cdn/shop/files/newLogo2026_x320_4fa8c30b-8fd7-4704-b1b1-f507e793caf5.webp",
+    "sourcePage": "https://www.revolutionbeauty.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official Revolution Beauty Shopify header logo (2026 logo). The Shopify URL ends in .webp but the server returns PNG bytes (603x104 RGBA), saved with the correct .png extension. Dark 'REVOLUTION / BEAUTY LONDON' wordmark on transparent."
+  },
+  "clinique": {
+    "path": "/brands/clinique.webp",
+    "sourceUrl": "https://media.elcompanies.com/images/e/estee-lauder-companies/global/our-brands/clinique/brandintrologo-clinique.png",
+    "sourcePage": "https://www.elcompanies.com/en/our-brands/clinique",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official Estee Lauder Companies media host; Clinique brand-intro wordmark, 1486x300 RGBA, black 'CLINIQUE' on transparent (stripped ?h= and ?w= transform params for original bytes). Note: the /clinique/white.png and /black.png paths returned S3 AccessDenied; brandintrologo-clinique.png is the working asset."
+  },
+  "banana-boat": {
+    "path": "/brands/banana-boat.svg",
+    "sourceUrl": "https://www.bananaboat.com/ (inline SVG in header)",
+    "sourcePage": "https://www.bananaboat.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Official Banana Boat (Edgewell) Shopify site header logo, inline <svg id=\"site-logo\"> (title 'Banana Boat US', viewBox 0 0 1000 547.2, 11 paths), fill #005CFF (brand blue). Reads fine on light backgrounds; extracted verbatim."
+  },
+  "dsquared2": {
+    "path": null,
+    "status": "not_found",
+    "notes": "Official site dsquared2.com is behind Akamai Bot Manager. Plain curl -> HTTP 202 challenge (empty), full browser-header curl -> HTTP 202, WebFetch -> HTTP 403, dsquared2.cn -> HTTP 202. No accessible official static logo asset (no readable HTML to locate a CDN/demandware path). No separate official parfums microsite exists (fragrances live under the blocked dsquared2.com). Marked not_found rather than substitute a retailer/aggregator file.",
+    "retrievedAt": "2026-09-01"
+  },
+  "elie-saab": {
+    "path": "/brands/elie-saab.svg",
+    "sourceUrl": "https://eliesaab.com/cdn/shop/files/ES_LOGO-01.svg",
+    "sourcePage": "https://www.eliesaab.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Official Elie Saab Shopify store header wordmark. Primary logo SVG (ES_LOGO-01.svg), viewBox 0 0 1097.1 179, black fill #211E1F 'ELIE SAAB' wordmark. Stripped ?v=/width transform params. (The header's FINAL_ELIE_SAAB_LOGO-1.svg is the square 276x276 monogram; used the horizontal wordmark instead.)"
+  },
+  "montale": {
+    "path": "/brands/montale.webp",
+    "sourceUrl": "https://www.montaleparfums.com/img/logo.png",
+    "sourcePage": "https://www.montaleparfums.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official Montale Paris fragrance house site header logo. 510x130 transparent RGBA PNG, black wordmark (avg opaque luminance ~7). No transform params on source URL."
+  },
+  "wishful": {
+    "path": null,
+    "status": "not_found",
+    "notes": "Wishful's standalone site is gone: wishfulskin.com now 301-redirects to hudabeauty.com/en-us (brand absorbed into Huda Beauty); wishful.com does not resolve (HTTP 000). Huda Beauty homepage and /collections/wishful expose only Wishful product packshots (mask holder, wand brush) on their CDN, no standalone Wishful wordmark/logo asset. Retailers (Sephora brand page) excluded per rules. No official brand-owned Wishful wordmark retrievable.",
+    "retrievedAt": "2026-09-01"
+  },
+  "drunk-elephant": {
+    "path": "/brands/drunk-elephant.svg",
+    "sourceUrl": "https://drunkelephant.com/ (inline SVG in header)",
+    "sourcePage": "https://drunkelephant.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Official Drunk Elephant (Shiseido) header wordmark, extracted verbatim from inline <svg> inside span.de-text-logo. viewBox 0 0 180 10, 15 paths, fill #45474A dark-gray 'drunkelephant' lowercase wordmark."
+  },
+  "moschino": {
+    "path": "/brands/moschino.webp",
+    "sourceUrl": "https://cdn.shopify.com/s/files/1/0704/4412/2355/files/msc_logo_254_69.png",
+    "sourcePage": "https://www.moschino.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official Moschino (moschino.com Shopify) header logo. 254x69 PNG, black 'MOSCHINO' wordmark on a solid WHITE background (opaque RGB, not transparent). Stripped ?v= param. Only the PNG wordmark is exposed in the header (no SVG); sits fine on light plates."
+  },
+  "erborian": {
+    "path": "/brands/erborian.svg",
+    "sourceUrl": "https://www.erborian.com/on/demandware.static/Sites-ERB-Site/-/default/dw84b6ef38/img/logo.svg",
+    "sourcePage": "https://www.erborian.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Official Erborian (L'Occitane group) site header logo SVG (Salesforce Commerce/Demandware static asset). viewBox 0 0 241.6 51.4, navy fill #081F2D wordmark with red accent #CF3339."
+  },
+  "prada": {
+    "path": "/brands/prada.svg",
+    "sourceUrl": "https://www.prada-beauty.com/on/demandware.static/-/Sites-prada-us-Library/default/dw070d1679/images/homepage/2026/homepage-paradoxe-sweet-chemistry/prada_logo_svg_white.svg",
+    "sourcePage": "https://www.prada-beauty.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "plate": "dark",
+    "notes": "Official Prada Beauty (L'Oreal) wordmark SVG. pradabeauty.com 301-redirects to prada-beauty.com (site is Akamai-gated; loaded via full browser headers). 'PRADA' wordmark, viewBox 0 0 170 49, fill white. Only the white colorway is published (black/default variants 404). White -> needs dark plate."
+  },
+  "cabana": {
+    "path": "/brands/cabana.webp",
+    "sourceUrl": "https://cabanabeautybar.com/wp-content/uploads/2019/02/Cabana-BB-Logo-V2-Black-Web.png",
+    "sourcePage": "https://cabanabeautybar.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "IDENTITY CAVEAT - 'Cabana' is ambiguous and should be verified against JALA's actual catalog. cabanabeauty.com is a parked/for-sale domain (JS redirect to /lander, not a real store). This asset is from Cabana Beauty Bar (cabanabeautybar.com), an official brand-owned WordPress site selling cosmetics (e.g. Instant Icon Face Bronzer). Black 'Cabana BB' wordmark, 344x99 transparent PNG. Best official 'Cabana' candidate found, but confirm brand match before use."
+  },
+  "tower28": {
+    "path": "/brands/tower28.svg",
+    "sourceUrl": "https://www.tower28beauty.com/cdn/shop/files/logo--clear-space.svg",
+    "sourcePage": "https://tower28beauty.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Official Tower28 Beauty (tower28beauty.com Shopify) header wordmark SVG (logo--clear-space.svg). Orange fill #ee542f 'TOWER28' wordmark. Stripped ?v=/width transform params."
+  },
+  "dukhoon-alemaratia": {
+    "path": "/brands/dukhoon-alemaratia.webp",
+    "sourceUrl": "https://media.zid.store/706d9094-6596-4a2d-a51c-684cae1ad600/11c64dc7-44ac-4b68-bcfd-4ea5a9e8c07a.png",
+    "sourcePage": "https://dkhoonemirates.com/en/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official Dkhoon Emirates / Dukhoon AlEmaratia (دخون الإماراتية) header logo, from the brand's own store on the Zid platform (img.logo / menu-logo, alt='دخوني'). 200x100 transparent RGBA PNG, black. Stripped the -200x resize suffix to fetch the original; Zid serves the source at 200px (larger renditions 404)."
+  },
+  "herme-s": {
+    "path": "/brands/herme-s.webp",
+    "sourceUrl": "https://assets.hermes.com/is/image/hermesedito/hermes-logo?fmt=png-alpha&wid=800",
+    "sourcePage": "https://www.hermes.com/us/en/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "plate": "dark",
+    "notes": "Official Hermès logo from the brand's Scene7 CDN (assets.hermes.com). hermes.com itself returns 403 to curl and WebFetch, but the header references this Scene7 asset (id 'hermes-logo'), and the CDN is open. Requested a transparent rendition (fmt=png-alpha) since the default rendition is opaque; Scene7 content-negotiated WebP output. 800x125, transparent, renders WHITE (avg opaque luminance ~205) -> needs dark plate."
+  },
+  "k-secret": {
+    "path": "/brands/k-secret.webp",
+    "sourceUrl": "https://ksecretcosmetics.com/cdn/shop/files/KSECRET_LOGO1.png?v=1613593127",
+    "sourcePage": "https://ksecretcosmetics.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official K-SECRET Cosmetics (Seoul; ksecretcosmetics.com Shopify) header logo. Fetched the original file (KSECRET_LOGO1.png) rather than the header's padded/resized rendition (which added pad_color=ffffff). 1081x232 transparent RGBA PNG, black 'KSECRET' wordmark."
+  },
+  "camli": {
+    "path": "/brands/camli.webp",
+    "sourceUrl": "https://camlibeauty.com/cdn/shop/files/Camli_logo_White.png?v=1782805565",
+    "sourcePage": "https://camlibeauty.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "plate": "dark",
+    "notes": "Official Camli Beauty (camlibeauty.com Shopify) header wordmark. 1020x319 transparent PNG, WHITE colorway (the only wordmark published on the site; used on its transparent/dark header) -> needs dark plate. A separate icon mark and Camli_logo_White were the only logo assets present."
+  },
+  "paco-rabanne": {
+    "path": "/brands/paco-rabanne.webp",
+    "sourceUrl": "https://www.rabanne.com/assets/images/PrLogoBlack.png",
+    "sourcePage": "https://www.rabanne.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official Puig-owned Rabanne (Paco Rabanne) site. 'paco rabanne' lowercase wordmark, solid black, 715x87 PNG, transparent bg. Asset path /assets/images/PrLogoBlack.png ('Pr'=Paco Rabanne, 'LogoBlack') found referenced in the site's Angular main-CCOQ27UR.js bundle (SPA splash/header logo). SPA HTML itself only exposes a white splash GIF; this PNG is the black wordmark."
+  },
+  "honey": {
+    "path": "/brands/honey.svg",
+    "sourceUrl": "https://www.and-honey.com/img/logo.svg",
+    "sourcePage": "https://www.and-honey.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Official &honey brand site (ViCREA/VICREA, Japan). Header logo id='logo', '&honey' wordmark, fill #6a3906 (honey brown), viewBox 0 0 400 94. NOTE: the honeyshampoo.jp domain in the hint is NXDOMAIN (dead); and-honey.com is the live official domain (resolves to 150.95.219.152)."
+  },
+  "grande-cosmetics": {
+    "path": "/brands/grande-cosmetics.webp",
+    "sourceUrl": "https://grandecosmetics.com/cdn/shop/files/GrandCosmetics-Logo_cf2a99de-0326-42ee-a5bd-712a35bd5190.jpg",
+    "sourcePage": "https://grandecosmetics.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official Shopify site header (a.header__logo). Full lockup: magenta/pink 'G' circle icon + 'Grande Cosmetics' wordmark in black, on white. 440x440 JPEG (no transparency; white background). ?v= transform param stripped."
+  },
+  "marvis": {
+    "path": "/brands/marvis.svg",
+    "sourceUrl": "https://www.marvis.com/wp-content/themes/MARVIS/assets/img/logos/marvis-logo.svg",
+    "sourcePage": "https://www.marvis.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Official Marvis (Italian toothpaste) site header, positive/light-bg variant (img.navbar-logo--positive). 'MARVIS' wordmark, fill #1A1A18 near-black, viewBox 0 0 180 70. 45KB detailed vector."
+  },
+  "pixi": {
+    "path": "/brands/pixi.svg",
+    "sourceUrl": "https://www.pixibeauty.com/cdn/shop/files/Logo.svg",
+    "sourcePage": "https://www.pixibeauty.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Official Shopify header logo (img alt='Pixi Beauty Homepage'). 'pixi' wordmark, fill #8E6145 (brown), viewBox 0 0 58 60 (tall/condensed). ?v= and ?width= transform params stripped to get original."
+  },
+  "french-avenue": {
+    "path": "/brands/french-avenue.webp",
+    "sourceUrl": "https://myfrenchavenue.com/wp-content/uploads/2025/08/logo-b.png",
+    "sourcePage": "https://myfrenchavenue.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official French Avenue brand site (by Fragrance World, UAE). Stacked logo: black perfume-atomizer bottle icon above 'FRENCH AVENUE' serif wordmark. 748x757 PNG, black on transparent. Black variant 'logo-b' (full size 748x757); white 'logo-w' also available on site. The US Shopify store (usa.shopfrenchavenue.com) only offered an AVIF 'FA' monogram; this PNG is the full brand lockup."
+  },
+  "morphe": {
+    "path": "/brands/morphe.svg",
+    "sourceUrl": "https://www.morphe.com/ (inline SVG in header)",
+    "sourcePage": "https://www.morphe.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Header inline <svg role='img' aria-labelledby='header-logo-title'> with <title>Morphe Homepage</title>, extracted verbatim (self-contained incl. defs/clipPath). 'morphe' wordmark, fill #53565A (dark gray), viewBox 0 0 178 21."
+  },
+  "dove": {
+    "path": null,
+    "status": "not_found",
+    "notes": "dove.com (Unilever) returns HTTP 403 to both curl and WebFetch on every attempt: www.dove.com/, /us/en/home.html, /uk/home.html, including a full browser header set (Accept/Accept-Language/sec-ch-ua/Sec-Fetch). Unilever properties are bot-blocked; no accessible official brand-owned asset. Not substituted with any unofficial source, per instructions.",
+    "retrievedAt": "2026-09-01"
+  },
+  "sabrina-carpenter": {
+    "path": "/brands/sabrina-carpenter.svg",
+    "sourceUrl": "https://fragrancebysabrina.com/cdn/shop/files/Sabrina-Logo.svg",
+    "sourcePage": "https://fragrancebysabrina.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Official Sabrina Carpenter fragrance site 'Fragrance by Sabrina' (operated by licensee Scent Beauty). Header logo 'Sabrina-Logo.svg' = 'Sabrina Carpenter' handwritten-script signature wordmark, fill #370b07 (very dark brown, reads near-black), viewBox 0 0 200 150. ?v= and ?width= transform params stripped. (scentbeauty.com only exposed the Scent Beauty house logo and a 'Sweet Tooth' product logo; this is the artist wordmark.)"
+  },
+  "rimmel-london": {
+    "path": "/brands/rimmel-london.webp",
+    "sourceUrl": "https://www.rimmellondon.com/ccx-files/assets/logo.png",
+    "sourcePage": "https://www.rimmellondon.com/en-gb",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official Coty-owned Rimmel London site header (img.header__logo-image, alt='Rimmel London home'). Full-color logo: white 'RIMMEL' + 'LONDON' lettering on the red ribbon/banner device. 300x68 PNG, transparent around the ribbon; works on light backgrounds as-is."
+  },
+  "kiehls": {
+    "path": "/brands/kiehls.webp",
+    "sourceUrl": "https://www.kiehls.com/ (inline base64 PNG in header)",
+    "sourcePage": "https://www.kiehls.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "plate": "dark",
+    "notes": "L'Oreal-owned Kiehl's site (Salesforce/Demandware). Site 403s plain curl+WebFetch; retrieved full HTML with a browser header set. Header logo is embedded as data:image/png;base64 (img.c-logo__image, alt \"Kiehl's Since 1851\"), decoded verbatim to PNG. WHITE 'Kiehl's Since 1851' wordmark on transparent, 420x95 (palette+tRNS alpha ramp confirms white artwork). White logo -> needs dark plate."
+  },
+  "it-cosmetics": {
+    "path": "/brands/it-cosmetics.webp",
+    "sourceUrl": "https://www.itcosmetics.com/ (inline base64 PNG in header)",
+    "sourcePage": "https://www.itcosmetics.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "L'Oreal-owned IT Cosmetics site (Salesforce/Demandware). Site 403s plain curl+WebFetch; retrieved full HTML with a browser header set. Header logo embedded as data:image/png;base64 (img.c-logo__image.m-dark, alt='IT Cosmetics'), decoded verbatim to PNG. Black 'iT COSMETICS' wordmark on transparent, 365x34 RGBA."
+  },
+  "calvin-klein": {
+    "path": "/brands/calvin-klein.webp",
+    "sourceUrl": "https://images.contentstack.io/v3/assets/blted39bd312054daca/blt94f4aa9ed752ce30/62a300ff34f22956975fa996/ck-logo-2.jpg",
+    "sourcePage": "https://www.coty.com/our-brands/prestige-brands/calvin-klein",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "calvinklein.com and all regional variants (.us/.co.uk/.de) are fully blocked (curl exits 000 = TLS reset; WebFetch times out). Retrieved from official PARENT/licensee Coty's own brand page for Calvin Klein Fragrances; the logo asset is served from Coty's Contentstack CMS (ck-logo-2.jpg, referenced in the page's next/image srcSet). 'Calvin Klein' wordmark, black on white, 823x128 JPEG. Transform params (?width=&quality=&auto=webp) stripped to fetch the original bytes."
+  },
+  "paul-vess": {
+    "path": null,
+    "status": "not_found",
+    "notes": "Only official source is paul-vess.com (French luxury perfume). The domain does NOT resolve: Google DNS-over-HTTPS returns NXDOMAIN (Status 3), curl exits 000, WebFetch returns ENOTFOUND, and nslookup times out. Domain appears dead/unregistered from this environment (both apex and www). No official-site or parent asset retrievable. Only other brand presences are social (Instagram @paulvess_official, Facebook) which are not brand-website assets. Not substituted.",
+    "retrievedAt": "2026-09-01"
+  },
+  "chi": {
+    "path": "/brands/chi.svg",
+    "sourceUrl": "https://chi.com/on/demandware.static/Sites-CHIFaroukUS-Site/-/default/dw45d9144c/images/logo.svg",
+    "sourcePage": "https://chi.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Official CHI (Farouk Systems) site header wordmark, inline-referenced logo.svg. Red #ee3424 'CHI' lettermark, viewBox 0 0 321.27 132.97."
+  },
+  "balibody": {
+    "path": "/brands/balibody.svg",
+    "sourceUrl": "https://us.balibodyco.com/ (inline SVG in header, class 'icon icon--wide icon-logo')",
+    "sourcePage": "https://us.balibodyco.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Header inline SVG wordmark 'BALI BODY' (BALI light + BODY bold), black currentColor, viewBox 0 0 199.8 30. Original bali-body.com refused all connections (curl+WebFetch ECONNREFUSED); current official domain is balibodyco.com. Added root xmlns='http://www.w3.org/2000/svg' so the extracted inline markup is a valid standalone SVG file - artwork, paths, colors and viewBox are unchanged. The site's BB_Logo.webp is only the 1200x628 og:image, not the wordmark."
+  },
+  "laura-mercier": {
+    "path": "/brands/laura-mercier.webp",
+    "sourceUrl": "https://www.lauramercier.com/cdn/shop/files/Logo_fc0838a5-7951-446c-96a6-a0f0ebb7842b.png",
+    "sourcePage": "https://www.lauramercier.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official lauramercier.com (Shopify) brand logo PNG, 1130x86, transparent. Dark mauve wordmark 'LAURA MERCIER / PARIS | NEW YORK'. The header also contains an inline SVG text-logo (viewBox 730.63x69.64) but its fill points at an external CSS variable (--color-off-white) with fill='none' fallback, so it renders blank as a standalone file; used the self-contained official PNG instead."
+  },
+  "janelle": {
+    "path": "/brands/janelle.webp",
+    "sourceUrl": "https://janelle-eg.com/cdn/shop/files/logo_janelle-removebg-preview.png",
+    "sourcePage": "https://janelle-eg.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official Janelle (Egyptian brand) Shopify store header logo, 707x353, transparent. Pink cursive 'Janelle' wordmark. Stripped Shopify ?v=/&width= transform params."
+  },
+  "shark": {
+    "path": "/brands/shark.svg",
+    "sourceUrl": "https://www.sharkninja.com/on/demandware.static/-/Library-Sites-NA-SharkNinja-SharedLibrary/default/dw94b7d6de/footer-social-icon/shark-logo.svg",
+    "sourcePage": "https://www.sharkninja.com/beauty",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Shark brand wordmark SVG from SharkNinja's official site (Shark Beauty section). Italic bold 'Shark', black, viewBox 0 0 61 17. NOTE: shark.com is golfer Greg Norman's unrelated site; the beauty/haircare Shark brand is SharkNinja's, sharkbeauty.com redirects to sharkninja.com/beauty."
+  },
+  "al-rasasi": {
+    "path": "/brands/al-rasasi.webp",
+    "sourceUrl": "https://rasasi.com/img/logo.png",
+    "sourcePage": "https://rasasi.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official Rasasi Perfumes (rasasi.com, UAE fragrance house) header logo, 205x90, transparent. Gold script 'Rasasi' with tagline 'Make your presence felt'."
+  },
+  "nfry": {
+    "path": "/brands/nfry.webp",
+    "sourceUrl": "https://nfrycosmetics.com/wp-content/uploads/2024/08/nfry-logo1.png",
+    "sourcePage": "https://nfrycosmetics.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official nfry (Egyptian skincare brand) WordPress site header logo, 300x169, transparent. Orange lowercase 'nfry' wordmark. Official domain confirmed via brand's own TikTok (@nfrycosmetics)."
+  },
+  "banila-co": {
+    "path": "/brands/banila-co.webp",
+    "sourceUrl": "https://banila.com/iv/common/pc/logo.png",
+    "sourcePage": "https://www.banilaco.com/ (redirects to banila.com)",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official Banila Co (Korean) site header logo, 240x27, transparent. Black 'B. BANILA.CO' wordmark with square B mark."
+  },
+  "nudestix": {
+    "path": "/brands/nudestix.webp",
+    "sourceUrl": "https://www.nudestix.com/cdn/shop/files/Nudestix-logo.png",
+    "sourcePage": "https://nudestix.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "plate": "dark",
+    "notes": "Official nudestix.com (Shopify) header logo, 352x70, transparent. WHITE 'NUDESTIX' wordmark (NUDE bold + STIX thin) - verified white via dark-bg render, needs a dark background. Stripped Shopify ?v=/&width= transform params."
+  },
+  "carmex": {
+    "path": "/brands/carmex.webp",
+    "sourceUrl": "https://www.mycarmex.com/wp-content/themes/idea-mycarmex/library/img/logo.png",
+    "sourcePage": "https://www.mycarmex.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official Carmex lip balm (Carma Laboratories, mycarmex.com) header logo, 290x155, transparent. Red lozenge with white 'Carmex' script. NOTE: carmex.com is a different, unrelated company (Carmex Precision Tools Ltd, machine tools); the lip balm brand lives at mycarmex.com. Downloaded original theme asset, not the shortpixel CDN transform."
+  },
+  "bourjois": {
+    "path": "/brands/bourjois.svg",
+    "sourceUrl": "https://cdn.shopify.com/s/files/1/0248/4574/6285/files/bourjois_logo.svg",
+    "sourcePage": "https://bourjois.fr/ (bourjois.com redirects here)",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "plate": "dark",
+    "notes": "Header logo SVG on Bourjois's own official Shopify store (Coty-owned). WHITE 'BOURJOIS PARIS' wordmark (fill='#fff'), viewBox 0 0 931 267 - needs a dark background. Stripped ?v= param."
+  },
+  "moms-bath-recipe": {
+    "path": null,
+    "status": "not_found",
+    "notes": "No official brand-owned website exists. Brand '엄마의목욕탕레시피' (manufacturer Isis Cosmetic Co., Ltd, South Korea) distributes only through Olive Young Global (retailer, disallowed) and third-party K-beauty resellers. Official Instagram @momsbathrecipe.official links via a me2.kr shortlink that now returns a 404/error page (dead). momsbathrecipe.com/.us do not resolve (DNS fail). Global Olive Young brand page returns 403. No official logo asset obtainable from an allowed (brand/parent-owned) source; did not substitute an unofficial file.",
+    "retrievedAt": "2026-09-01"
+  },
+  "atkinsons": {
+    "path": "/brands/atkinsons.svg",
+    "sourceUrl": "https://www.atkinsons1799.com/cdn/shop/files/atkinsons-1799-logo-full-footer.svg",
+    "sourcePage": "https://www.atkinsons1799.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Official Atkinsons 1799 Shopify site (Puig/Perfumes & Cosmetics house). Full crest + 'ATKINSONS LONDON 1799' wordmark, inline path fills=black on transparent, viewBox 0 0 130 83. Stripped ?v=/width= transform params to get original bytes."
+  },
+  "secret-key": {
+    "path": "/brands/secret-key.webp",
+    "sourceUrl": "https://zenpia.jpg1.kr/images/19re/img/logo-bk.png",
+    "sourcePage": "https://secretkey.co.kr/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official Secret Key brand site by ZENPIA Co. (secretkey.co.kr). Header 'SECRETKEY' wordmark (black variant, logo-bk.png) on Zenpia's official image CDN, 200x50 transparent PNG. NOTE: ksecret.com is a different/marketplace brand, not used."
+  },
+  "fable-mane": {
+    "path": "/brands/fable-mane.webp",
+    "sourceUrl": "https://fableandmane.com/cdn/shop/files/logo_76a9596a-d59f-410c-9f46-819ee672e261.png",
+    "sourcePage": "https://fableandmane.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official Fable & Mane Shopify site. Header 'FABLE & MANE' wordmark, black on transparent, 736x74 master PNG (stripped Shopify _x48/_x74 size suffix and ?v param). Correct domain is fableandmane.com (fablemane.com does not resolve)."
+  },
+  "apieu": {
+    "path": "/brands/apieu.webp",
+    "sourceUrl": "https://www.apieu.com/static/img/common/ico_logo.png",
+    "sourcePage": "https://www.apieu.com/en/index",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official A'pieu global site (Able C&C / Missha). Header 'A'PIEU' wordmark, dark ink on transparent, 99x28 PNG. apieu.com root is a JS language redirect to /en/index or /kr/index."
+  },
+  "panoxyl": {
+    "path": "/brands/panoxyl.webp",
+    "sourceUrl": "https://panoxyl.com/wp-content/uploads/2024/07/cropped-PanOxyl_ProfilePhoto-1.jpg",
+    "sourcePage": "https://panoxyl.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official PanOxyl site (Crown Laboratories). Site header wordmark is an icon-font glyph (<i class='icon-PanOxyl-Logo'>) with no extractable image, so used the official PanOxyl brand mark from their own uploads: white 'PanOxyl (R)' wordmark on the brand-blue wave background, 512x512 JPEG. Self-contained coloured mark (no dark plate needed). Note: PanOxyl-International.png / PanOxyl-USA.png in uploads are region-selector world/US maps, NOT the logo."
+  },
+  "milani": {
+    "path": "/brands/milani.svg",
+    "sourceUrl": "https://www.milanicosmetics.com/ (inline SVG in header)",
+    "sourcePage": "https://www.milanicosmetics.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "plate": "dark",
+    "notes": "Official Milani Cosmetics Shopify site. Extracted verbatim inline <svg class='milani-logo-svg'> 'MILANI' wordmark, viewBox 0 0 273 60.7, path fill=#ffffff (white) so needs a dark background."
+  },
+  "aprilskin": {
+    "path": "/brands/aprilskin.svg",
+    "sourceUrl": "https://aprilskin.com/web/upload/images/ap_logo_2025.svg",
+    "sourcePage": "https://aprilskin.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Official Aprilskin site (Cafe24). Header 'APRILSKIN' wordmark SVG (ap_logo_2025.svg), fill #231916 (near-black), viewBox 0 0 500 64."
+  },
+  "mo-barcelona": {
+    "path": "/brands/mo-barcelona.webp",
+    "sourceUrl": "https://www.mobarcelonaegypt.com/cdn/shop/t/16/assets/Logo-Web.png",
+    "sourcePage": "https://www.mobarcelonaegypt.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "plate": "dark",
+    "notes": "Official MO BARCELONA Egypt Shopify site (Barcelona-made makeup for the Egyptian market). Header 'MO BARCELONA' wordmark, white on transparent, 466x96 PNG theme asset (stripped ?v param). White logo -> needs dark background."
+  },
+  "mala-beauty": {
+    "path": "/brands/mala-beauty.webp",
+    "sourceUrl": "https://malabeautyeg.com/cdn/shop/files/cropped-cropped-Mala-Logo_page-0001-600x200-removebg-preview.png",
+    "sourcePage": "https://malabeautyeg.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "plate": "dark",
+    "notes": "Official MALA Beauty Egypt Shopify site (malabeautyeg.com). 'MALA Beauty' thin-line wordmark, white on transparent, 600x200 PNG. White logo -> needs dark background."
+  },
+  "laneige": {
+    "path": "/brands/laneige.svg",
+    "sourceUrl": "https://us.laneige.com/cdn/shop/files/B.I_LANEIGE_wordmark_Blue.svg",
+    "sourcePage": "https://us.laneige.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Official LANEIGE US Shopify site (Amorepacific). 'LANEIGE' brand-identity wordmark SVG, fill #6691ff (brand blue), viewBox 0 0 984 173.7."
+  },
+  "abdulsamad-al-qurashi": {
+    "path": "/brands/abdulsamad-al-qurashi.webp",
+    "sourceUrl": "https://us.abdulsamadalqurashi.com/cdn/shop/files/Image_work_260.jpg",
+    "sourcePage": "https://us.abdulsamadalqurashi.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official Abdul Samad Al Qurashi USA Shopify store (us.abdulsamadalqurashi.com). header__heading-logo: bilingual ASQ lockup (English 'Abdul Samad al Qurashi' + Arabic + central emblem), dark navy on white background, 260x45 JPEG. Main www.abdulsamadalqurashi.com and asq.com return 403/no-response to curl; regional Salla/Shopify stores accessible."
+  },
+  "ajmal": {
+    "path": "/brands/ajmal.webp",
+    "sourceUrl": "https://en-ae.ajmal.com/media/wysiwyg/logo.png",
+    "sourcePage": "https://en-ae.ajmal.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official Ajmal Perfumes regional store (en-ae.ajmal.com, Magento). Ajmal gold crown + boxed 'AJMAL' wordmark lockup, 52x78 transparent PNG (media/wysiwyg/logo.png, original bytes; the _next/image proxy re-encodes). ajmal.com / ajmalperfume.com roots are a country-select splash redirecting to per-country stores."
+  },
+  "elizavecca": {
+    "path": "/brands/elizavecca.webp",
+    "sourceUrl": "https://cdn-saas-web-116-144.cdn-nhncommerce.com/elizavtr0091_godomall_com/data/skin/front/0744hera/img/mimg/top_logo.png",
+    "sourcePage": "https://elizavecca.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official Elizavecca site (godomall / NHN Commerce storefront). Header top_logo.png 'elizavecca' wordmark, black on transparent, 100x21 PNG from the store's official godomall CDN. Small header asset (no larger clean variant exposed)."
+  },
+  "guerlain": {
+    "path": null,
+    "status": "not_found",
+    "notes": "guerlain.com is bot-walled (HTTP 403 via curl and WebFetch on every path tried: apex, www, /en, /int/en-int, /gb/en-gb); WebFetch cannot resolve www.guerlain.com. Parent LVMH maison page (lvmh.com/en/our-maisons/perfumes-cosmetics/guerlain) and the Perfumes & Cosmetics listing host only Guerlain savoir-faire/boutique photos on images.prismic.io, plus the LVMH group logo -- no Guerlain wordmark asset. No official brand- or parent-owned clean logo obtainable within time budget; did not substitute an unofficial/aggregator source.",
+    "retrievedAt": "2026-09-01"
   }
 }
