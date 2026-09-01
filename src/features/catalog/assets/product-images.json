@@ -5393,5 +5393,456 @@
       "status": "ok",
       "notes": "official afnan.com packshot; matched \"9 PM Elixir\""
     }
+  ],
+  "la-roche-posay-hyalu-b5-suractivated-serum": [
+    {
+      "path": "/products/la-roche-posay-hyalu-b5-suractivated-serum/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.laroche-posay.co.uk/dw/image/v2/AAQP_PRD/on/demandware.static/-/Sites-lrp-ng-master-catalog/en_GB/dw4447b050/LRP_Product/HyaluB5suractivatedserum/LaRochePosay-Product-Skincare-HyaluB5-suractivated-serum-3337875920582-ATF-PIM-Packshot_1.jpg",
+      "sourcePage": "https://www.laroche-posay.co.uk/en_GB/hyalu-b5-suractivated-serum/LRP_950.html",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.laroche-posay.co.uk packshot; matched \"hyalu b5 suractivated serum\""
+    }
+  ],
+  "la-roche-posay-anthelios-uvair-serum-sunscreen-spf50": [
+    {
+      "path": "/products/la-roche-posay-anthelios-uvair-serum-sunscreen-spf50/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.laroche-posay.us/on/demandware.static/-/Sites-acd-laroche-posay-master-catalog/default/dw89655a74/img/3606000650114/01-UVair-packshot-1500x1500.jpg",
+      "sourcePage": "https://www.laroche-posay.us/es-us/our-products/sun/face-sunscreen/anthelios-uv-air-spf-50-serum-sunscreen-3606000650114.html",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.laroche-posay.us packshot; matched \"Anthelios UVAir™ SPF 50 Serum Sunscreen\""
+    }
+  ],
+  "la-roche-posay-retinol-b3-pure-retinol-serum": [
+    {
+      "path": "/products/la-roche-posay-retinol-b3-pure-retinol-serum/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.laroche-posay.us/on/demandware.static/-/Sites-acd-laroche-posay-master-catalog/default/dw2ed802c8/img/3337875694469/la-roche-posay-pure-retinol-serum-3337875694469-1.jpg",
+      "sourcePage": "https://www.laroche-posay.us/es-us/our-products/face/face-serum/retinol-b3-pure-retinol-serum-3337875694469.html",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.laroche-posay.us packshot; matched \"Retinol B3 Pure Retinol Serum\""
+    }
+  ],
+  "la-roche-posay-effaclar-micellar-water": [
+    {
+      "path": "/products/la-roche-posay-effaclar-micellar-water/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.laroche-posay.us/on/demandware.static/-/Sites-acd-laroche-posay-master-catalog/default/dw859507f3/img/effaclarmicellarwaterultra/la-roche-posay-effaclar-micellar-water-for-oily-skin-3337872412516-1.jpg",
+      "sourcePage": "https://www.laroche-posay.us/es-us/our-products/face/acne-products/effaclar-micellar-water-for-oily-skin-effaclarmicellarwaterultra.html",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.laroche-posay.us packshot; matched \"Effaclar Micellar Water for Oily Skin\""
+    }
+  ],
+  "laroche-posay-redermic-r-retinol-eye-cream": [
+    {
+      "path": "/products/laroche-posay-redermic-r-retinol-eye-cream/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.laroche-posay.us/on/demandware.static/-/Sites-acd-laroche-posay-master-catalog/default/dwe23d6b28/img/3337872414039/la-roche-posay-redermic-retinol-eye-cream-with-retinol-3337872414039-1.jpg",
+      "sourcePage": "https://www.laroche-posay.us/es-us/our-products/face/eye-cream/redermic-r-retinol-eye-cream-3337872414039.html",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.laroche-posay.us packshot; matched \"Redermic R Retinol Eye Cream\""
+    }
+  ],
+  "nyx-buttermelt-glow-boosting-highlighter-stix": [
+    {
+      "path": "/products/nyx-buttermelt-glow-boosting-highlighter-stix/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.nyxcosmetics.com/on/demandware.static/-/Sites-cpd-nyxusa-master-catalog/default/dw08692e84/ProductImages/2025/FACE/BUTTERMELT-HIGHLIGHTER-STIX/06-A-WHOLE-MELT/NYX-PMU-Makeup-Face-Highlighter-BUTTERMELT-STIX-BMS06-A-WHOLE-MELT-0800897275846-PackshotWithTexture.png",
+      "sourcePage": "https://www.nyxcosmetics.com/face/highlighter/buttermelt-glow-boosting-highlighter-stix/NYX_1166.html",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.nyxcosmetics.com packshot; matched \"Buttermelt Glow Boosting Highlighter Stix\""
+    }
+  ],
+  "nyx-suede-matte-lip-liner": [
+    {
+      "path": "/products/nyx-suede-matte-lip-liner/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.nyxcosmetics.com/on/demandware.static/-/Sites-cpd-nyxusa-master-catalog/default/dw01387add/ProductImages/2016/Lips/Suede_Matte_Lip_Liner/suedemattelipliner_main.jpg",
+      "sourcePage": "https://www.nyxcosmetics.com/lip/lip-liner/suede-matte-lip-liner/NYX_355.html",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.nyxcosmetics.com packshot; matched \"Suede Matte Lip Liner\""
+    }
+  ],
+  "nyx-jelly-job-shine-gloss": [
+    {
+      "path": "/products/nyx-jelly-job-shine-gloss/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.nyxcosmetics.com/on/demandware.static/-/Sites-cpd-nyxusa-master-catalog/default/dw10810372/ProductImages/2025/LIPS/JELLY-JOB/01-JUST-JELLY/NYX-PMU-Makeup-Lip-Lip-Gloss-JELLY-JOB-VSG01-JUST-JELLY-0800897275921-PackshotWithTexture.png",
+      "sourcePage": "https://www.nyxcosmetics.com/lip/lip-gloss/jelly-job-full-bodied-high-shine-gloss/NYX_1164.html",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.nyxcosmetics.com packshot; matched \"Jelly Job Full-Bodied High Shine Gloss\""
+    }
+  ],
+  "nyx-line-loud-vegan-longwear-lip-liner": [
+    {
+      "path": "/products/nyx-line-loud-vegan-longwear-lip-liner/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.nyxcosmetics.com/on/demandware.static/-/Sites-cpd-nyxusa-master-catalog/default/dw0cede2fe/ProductImages/2022/LIPS/LINE-LOUD-LIP-PENCILS/LLLP01-GIMME-DRAMA-0800897221614/NYX-PMU-Makeup-Lips-Lip-Liner-LINE-LOUD-LIP-LINER-LLLP01-GIMME-DRAMA-0800897221614-Front.jpg",
+      "sourcePage": "https://www.nyxcosmetics.com/lip/line-loud-vegan-longwear-lip-liner/NYX_1021.html",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.nyxcosmetics.com packshot; matched \"Line Loud Vegan Longwear Lip Liner\""
+    }
+  ],
+  "nyx-lip-gloss": [
+    {
+      "path": "/products/nyx-lip-gloss/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.nyxcosmetics.com/on/demandware.static/-/Sites-cpd-nyxusa-master-catalog/default/dwe996d427/ProductImages/Lips/Butter_Gloss/buttergloss_main.jpg",
+      "sourcePage": "https://www.nyxcosmetics.com/lip/lip-gloss/butter-gloss-non-sticky-lip-gloss/NYX_089.html",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.nyxcosmetics.com packshot; matched \"Butter Gloss Non-Sticky Lip Gloss\""
+    }
+  ],
+  "nyx-fat-oil-slick-click": [
+    {
+      "path": "/products/nyx-fat-oil-slick-click/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.nyxcosmetics.com/on/demandware.static/-/Sites-cpd-nyxusa-master-catalog/default/dw8568bc4c/ProductImages/2023/LIP/FAT-OIL-SLICK-CLICK/CLOUT/NYX-PMU-Makeup-Lip-LIPSTICK-FAT-OIL-SLICK-CLICK-FOS02-CLOUT-0800897249519-PackshotWithTexture.jpg",
+      "sourcePage": "https://www.nyxcosmetics.com/lip/lip-oil/fat-oil-slick-click/NYX_1094.html",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.nyxcosmetics.com packshot; matched \"FAT OIL SLICK CLICK\""
+    }
+  ],
+  "nyx-duck-lip-gloss": [
+    {
+      "path": "/products/nyx-duck-lip-gloss/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.nyxcosmetics.com/on/demandware.static/-/Sites-cpd-nyxusa-master-catalog/default/dw82488f67/ProductImages/2023/LIP/DUCK-PLUMP-HIGH-PIGMENT-LIP-GLOSS/CLEARLY-SPICY/NYX-PMU-Makeup-Lip-LIP-GLOSS-DUCK-PLUMP-LIP-LACQUER-DPLL01-CLEARLY-SPICY-0800897250232-PackshotWithTexture.jpg",
+      "sourcePage": "https://www.nyxcosmetics.com/lip/lip-gloss/duck-plump-high-pigment-plumping-lip-gloss/NYX_1093.html",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.nyxcosmetics.com packshot; matched \"Duck Plump High Pigment Plumping Lip Gloss\""
+    }
+  ],
+  "nyx-buttermelt-blush": [
+    {
+      "path": "/products/nyx-buttermelt-blush/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.nyxcosmetics.com/on/demandware.static/-/Sites-cpd-nyxusa-master-catalog/default/dwfda7146c/ProductImages/2024/FACE/BUTTERMELT-BLUSH/ALL-THE-BUTTA/NYX-PMU-Makeup-Face-Blush-BUTTERMELT-BLUSH-BMBL12-ALL-THE-BUTTA-0800897259068-PackshotWithTexture.jpg",
+      "sourcePage": "https://www.nyxcosmetics.com/face/blush/buttermelt-blush/NYX_1104.html",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.nyxcosmetics.com packshot; matched \"Buttermelt Blush\""
+    }
+  ],
+  "nyx-professional-makeup-coconut-cutie-hair-body-fragrance-mist": [
+    {
+      "path": "/products/nyx-professional-makeup-coconut-cutie-hair-body-fragrance-mist/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.nyxcosmetics.com/on/demandware.static/-/Sites-cpd-nyxusa-master-catalog/default/dw7c350c29/ProductImages/2026/BODY/COCONUT-CUTIE-FRAGRANCE-MIST/NYX-FAT-OIL-BODY-SPRAY-FOBS03-COCONUT-CUTIE-0800897280710-PackshotWithTexture.png",
+      "sourcePage": "https://www.nyxcosmetics.com/body/coconut-cutie-hair-body-fragrance-mist/NYX_1191.html",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.nyxcosmetics.com packshot; matched \"Coconut Cutie Hair & Body Fragrance Mist\""
+    }
+  ],
+  "nyx-vivid-brights-colored-liquid-eyeliner": [
+    {
+      "path": "/products/nyx-vivid-brights-colored-liquid-eyeliner/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.nyxcosmetics.com/on/demandware.static/-/Sites-cpd-nyxusa-master-catalog/default/dw5248adfa/ProductImages/2016/Eyes/Vivid_Brights_Liner/vividbrightsliner_main.jpg",
+      "sourcePage": "https://www.nyxcosmetics.com/eye/eyeliner/vivid-brights-colored-liquid-eyeliner/NYX_326.html",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.nyxcosmetics.com packshot; matched \"Vivid Brights Colored Liquid Eyeliner\""
+    }
+  ],
+  "nyx-wonder-snatch™-loose-setting-powder": [
+    {
+      "path": "/products/nyx-wonder-snatch™-loose-setting-powder/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.nyxcosmetics.com/on/demandware.static/-/Sites-cpd-nyxusa-master-catalog/default/dw5d06b155/ProductImages/2025/FACE/MAKE-EM-WONDER-POWDER/01-SUGAR-SERVE/NYX-PMU-Makeup-Face-Loose-Powder-WONDER-SNATCH-POWDER-WSP01-SUGAR-SERVE-0800897276102-PackshotWithTexture.png",
+      "sourcePage": "https://www.nyxcosmetics.com/face/powder/wonder-snatch-loose-setting-powder/NYX_1165.html",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.nyxcosmetics.com packshot; matched \"Wonder Snatch™ Loose Setting Powder\""
+    }
+  ],
+  "kerastase-chroma-absolu-fondant-cica-chroma-conditioner": [
+    {
+      "path": "/products/kerastase-chroma-absolu-fondant-cica-chroma-conditioner/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.kerastase.co.uk/on/demandware.static/-/Sites-ker-master-catalog/en_GB/dw07d3503c/product/chroma_absolu/KERASTASE-21---CHROMA-ABSOLU---All-Format---Fondant-Cica-Chroma---200ml---Recto---EC1-(DBD).png",
+      "sourcePage": "https://www.kerastase.co.uk/ranges/regimen/chroma-absolu/chroma-absolu-fondant-cica-chroma-conditioner/KER_00119.html",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.kerastase.co.uk packshot; matched \"Chroma Absolu Fondant Cica Chroma Conditioner\""
+    }
+  ],
+  "lancome-idole-peach-n-roses": [
+    {
+      "path": "/products/lancome-idole-peach-n-roses/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.lancome.co.uk/dw/image/v2/AAQP_PRD/on/demandware.static/-/Sites-lac-master-catalog/default/dw92195f9b/images/pdp/01195-LAC/01195-LAC-50ml_idole-peach-n-roses-main.jpg",
+      "sourcePage": "https://www.lancome.co.uk/perfume/women-s-perfume/idole/idole-peach-n-roses-eau-de-parfum/01195-LAC.html",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.lancome.co.uk packshot; matched \"idole peach n roses eau de parfum\""
+    }
+  ],
+  "giorgio-armani-si-passione-edp": [
+    {
+      "path": "/products/giorgio-armani-si-passione-edp/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.armanibeauty.com/on/demandware.static/-/Sites-armani-master/default/dwa8f8fbe5/products/ww-00123-arm/armani_si_passione_3614271994806_50ml.png",
+      "sourcePage": "https://www.armanibeauty.com/int/fragrances/women-s-fragrance/si/si-passione-eau-de-parfum/ww-00123-arm.html",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.armanibeauty.com packshot; matched \"SÌ PASSIONE EAU DE PARFUM\""
+    }
+  ],
+  "giorgio-armani-si-edp": [
+    {
+      "path": "/products/giorgio-armani-si-edp/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.armanibeauty.com/on/demandware.static/-/Sites-armani-master/default/dwffa65a82/products/ww-00380-arm/GA_SI-EDP_50ml_L4390403_3605521816580_RVB_3000_v2.jpg",
+      "sourcePage": "https://www.armanibeauty.com/int/fragrances/women-s-fragrance/si/si-eau-de-parfum/ww-00380-arm.html",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.armanibeauty.com packshot; matched \"SÌ EAU DE PARFUM\""
+    }
+  ],
+  "charlotte-tilbury-collagen-facial-oil": [
+    {
+      "path": "/products/charlotte-tilbury-collagen-facial-oil/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://images.ctfassets.net/wlke2cbybljx/6GCSxLmUe0SrGTvlXbgFnS/2672638beb94914f90596b017bee5385/CollagenOil-30ml-Packshot.png?w=500&h=500&fit=fill&fm=jpg&bg=rgb%3Affffff",
+      "sourcePage": "https://www.charlottetilbury.com/uk/product/collagen-superfusion-facial-oil",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.charlottetilbury.com packshot; matched \"collagen superfusion facial oil\""
+    }
+  ],
+  "walk-of-no-shame-on-the-go": [
+    {
+      "path": "/products/walk-of-no-shame-on-the-go/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://images.ctfassets.net/wlke2cbybljx/01AaahHmo0IuIX43rZ7mXe/de00c3402177392090bd423264732816/WALK_OF_NO_SHAME_ON_THE_GO_KIT_PACKAGING.png?w=500&h=500&fit=fill&fm=jpg&bg=rgb%3Affffff",
+      "sourcePage": "https://www.charlottetilbury.com/uk/product/walk-of-no-shame-on-the-go",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.charlottetilbury.com packshot; matched \"walk of no shame on the go\""
+    }
+  ],
+  "jean-paul-gaultier-gaultier-divine-elixir-parfum": [
+    {
+      "path": "/products/jean-paul-gaultier-gaultier-divine-elixir-parfum/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://medias.jeanpaulgaultier.com/medias/sys_master/images/h1a/h42/10465363820574/10465363755038/10465363755038.png",
+      "sourcePage": "https://www.jeanpaulgaultier.com/uk/en/p/range-gaultier-divine/gaultier-divine-elixir-parfum-000000000065216989",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.jeanpaulgaultier.com packshot; matched \"gaultier divine elixir parfum\""
+    }
+  ],
+  "jean-paul-gaultier-le-male": [
+    {
+      "path": "/products/jean-paul-gaultier-le-male/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://medias.jeanpaulgaultier.com/medias/sys_master/images/h17/h6a/9660986687518/9660986621982/9660986621982.png",
+      "sourcePage": "https://www.jeanpaulgaultier.com/uk/en/p/range-le-male/le-male-le-parfum-eau-de-parfum-intense-000000000065170016",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.jeanpaulgaultier.com packshot; matched \"le male le parfum eau de parfum intense\""
+    }
+  ],
+  "jean-paul-gaultier-scandal-le-parfum-her-eau-de-parfum": [
+    {
+      "path": "/products/jean-paul-gaultier-scandal-le-parfum-her-eau-de-parfum/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://medias.jeanpaulgaultier.com/medias/sys_master/images/hcf/hde/9564751364126/9564751298590/9564751298590.png",
+      "sourcePage": "https://www.jeanpaulgaultier.com/uk/en/p/range-scandal/scandal-le-parfum-eau-de-parfum-intense-000000000065168248",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.jeanpaulgaultier.com packshot; matched \"scandal le parfum eau de parfum intense\""
+    }
+  ],
+  "jean-paul-gaultier-scandal-eau-de-parfum-for-women": [
+    {
+      "path": "/products/jean-paul-gaultier-scandal-eau-de-parfum-for-women/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://medias.jeanpaulgaultier.com/medias/sys_master/images/h29/h00/9660985671710/9660985606174/9660985606174.png",
+      "sourcePage": "https://www.jeanpaulgaultier.com/uk/en/p/range-scandal/scandal-eau-de-parfum-000000000065170017",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.jeanpaulgaultier.com packshot; matched \"scandal eau de parfum\""
+    }
+  ],
+  "jean-paul-gaultier-le-beau-le-parfum-edp-intense-125-ml": [
+    {
+      "path": "/products/jean-paul-gaultier-le-beau-le-parfum-edp-intense-125-ml/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://medias.jeanpaulgaultier.com/medias/sys_master/images/hd1/hd1/9534610309150/9534610243614/9534610243614.png",
+      "sourcePage": "https://www.jeanpaulgaultier.com/uk/en/p/range-le-beau/le-beau-le-parfum-eau-de-parfum-intense-000000000065180320",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.jeanpaulgaultier.com packshot; matched \"le beau le parfum eau de parfum intense\""
+    }
+  ],
+  "carolina-herrera-good-girl-eau-de-parfum-for-women": [
+    {
+      "path": "/products/carolina-herrera-good-girl-eau-de-parfum-for-women/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://medias.carolinaherrera.com/medias/sys_master/images/hb9/h94/10778603880478/10778603814942/10778603814942.jpg",
+      "sourcePage": "https://www.carolinaherrera.com/ae/en/p-fragrance/good-girl-eau-de-parfum",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.carolinaherrera.com packshot; matched \"good girl eau de parfum\""
+    }
+  ],
+  "benefit-fan-fest-fanning-volumizing-mascara": [
+    {
+      "path": "/products/benefit-fan-fest-fanning-volumizing-mascara/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.benefitcosmetics.com/on/demandware.static/-/Sites-bencos-master-catalog/default/dwaf837733/product_images/FANFEST/Tile_full_fanfest.jpg",
+      "sourcePage": "https://www.benefitcosmetics.com/en-gb/product/fan-fest-fanning-volumizing-mascara-FANFEST.html",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.benefitcosmetics.com packshot; matched \"fan fest fanning volumizing mascara\""
+    }
+  ],
+  "benefit-badgal-bang-volumizing-mascara-mini-size-4g": [
+    {
+      "path": "/products/benefit-badgal-bang-volumizing-mascara-mini-size-4g/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.benefitcosmetics.com/on/demandware.static/-/Sites-bencos-master-catalog/default/dw0e69ed2d/product_images/BADGALEM43/BADGALEM43_colors/Tile_full_badgalbang.jpg",
+      "sourcePage": "https://www.benefitcosmetics.com/en-gb/product/badgal-bang-volumizing-mascara-BADGALEM43.html",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.benefitcosmetics.com packshot; matched \"badgal bang volumizing mascara\""
+    }
+  ],
+  "versace-eau-fraiche-extreme-eau-de-parfum": [
+    {
+      "path": "/products/versace-eau-fraiche-extreme-eau-de-parfum/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.versace.com/dw/image/v2/BGWN_PRD/on/demandware.static/-/Sites-ver-master-catalog/default/dwd04fedc9/original/90_R501010-R100MLS_RNUL_20_EauFracheExtrmeEDP100ml-Eau~Frache-Versace-online-store_0_1.jpg?sw=850&q=85&strip=true",
+      "sourcePage": "https://www.versace.com/gb/en/men/accessories/fragrances-body-care/eau-fraiche/eau-fraiche-extreme-edp-100-ml---blue/R501010-R100MLS_RNUL.html",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.versace.com packshot; matched \"eau fraiche extreme edp\""
+    }
+  ],
+  "versace-yellow-diamond-eau-de-toilette": [
+    {
+      "path": "/products/versace-yellow-diamond-eau-de-toilette/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.versace.com/dw/image/v2/BGWN_PRD/on/demandware.static/-/Sites-ver-master-catalog/default/dwe75eff65/original/90_R520036-R200MLS_RNUL_20_YellowDiamondEDT200ml-Yellow~Diamond-Versace-online-store_3_2.jpg?sw=850&q=85&strip=true",
+      "sourcePage": "https://www.versace.com/gb/en/women/accessories/fragrances-body-care/yellow-diamond/yellow-diamond-edt-200-ml-yellow/R520036-R200MLS_RNUL.html",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.versace.com packshot; matched \"yellow diamond edt\""
+    }
+  ],
+  "versace-bright-crystal-eau-de-toilette": [
+    {
+      "path": "/products/versace-bright-crystal-eau-de-toilette/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.versace.com/dw/image/v2/BGWN_PRD/on/demandware.static/-/Sites-ver-master-catalog/default/dw1e803200/original/90_R510036-R200MLS_RNUL_20_Bright~Crystal~EDT~200~ml-Accessories-Versace-online-store_2_1.jpg?sw=850&q=85&strip=true",
+      "sourcePage": "https://www.versace.com/gb/en/women/accessories/fragrances-body-care/bright-crystal/bright-crystal-edt-200-ml-pink/R510036-R200MLS_RNUL.html",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.versace.com packshot; matched \"bright crystal edt\""
+    }
+  ],
+  "versace-crystal-noir-pour-femme-eau-de-parfum": [
+    {
+      "path": "/products/versace-crystal-noir-pour-femme-eau-de-parfum/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.versace.com/dw/image/v2/BGWN_PRD/on/demandware.static/-/Sites-ver-master-catalog/default/dwe13637b9/original/90_R07330-R050MLS_RNUL_20_CrystalNoirParfum50ml-Crystal~Noir-Versace-online-store_2_1.jpg?sw=850&q=85&strip=true",
+      "sourcePage": "https://www.versace.com/gb/en/women/accessories/fragrances-body-care/crystal-noir/crystal-noir-parfum-50-ml-black/R07330-R050MLS_RNUL.html",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.versace.com packshot; matched \"crystal noir parfum\""
+    }
+  ],
+  "versace-eros-najim-parfum-for-men": [
+    {
+      "path": "/products/versace-eros-najim-parfum-for-men/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.versace.com/dw/image/v2/BGWN_PRD/on/demandware.static/-/Sites-ver-master-catalog/default/dwbd16cb05/original/90_R740310-R100MLS_RNUL_20_Eros~Najim~Parfum~100~ml-Fragrances~~Body~Care-Versace-online-store_0_0.jpg?sw=850&q=85&strip=true",
+      "sourcePage": "https://www.versace.com/gb/en/men/accessories/fragrances-body-care/eros-najim-parfum-100-ml-brown/R740310-R100MLS_RNUL.html",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.versace.com packshot; matched \"eros najim parfum\""
+    }
+  ],
+  "versace-pour-homme": [
+    {
+      "path": "/products/versace-pour-homme/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.versace.com/dw/image/v2/BGWN_PRD/on/demandware.static/-/Sites-ver-master-catalog/default/dwceb9b317/original/90_R721011-R200MLS_RNUL_20_DylanBluePourHommeEDT200ml-Dylan~Blue~Pour~Homme-Versace-online-store_1_3.jpg?sw=850&q=85&strip=true",
+      "sourcePage": "https://www.versace.com/gb/en/men/accessories/fragrances-body-care/dylan-blue-pour-homme/dylan-blue-pour-homme-edt-200-ml-blue-gold/R721011-R200MLS_RNUL.html",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.versace.com packshot; matched \"dylan blue pour homme edt\""
+    }
+  ],
+  "versace-eros-man-edt": [
+    {
+      "path": "/products/versace-eros-man-edt/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.versace.com/dw/image/v2/BGWN_PRD/on/demandware.static/-/Sites-ver-master-catalog/default/dw8b197414/original/90_R740010-R100MLS_RNUL_20_Eros~EDT~100~ml-Accessories-Versace-online-store_3_1.jpg?sw=850&q=85&strip=true",
+      "sourcePage": "https://www.versace.com/gb/en/men/accessories/fragrances-body-care/eros/eros-edt-100-ml-blue/R740010-R100MLS_RNUL.html",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.versace.com packshot; matched \"eros edt\""
+    }
+  ],
+  "versace-perfume-women": [
+    {
+      "path": "/products/versace-perfume-women/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.versace.com/dw/image/v2/BGWN_PRD/on/demandware.static/-/Sites-ver-master-catalog/default/dw6775b47e/original/90_R750032-R100MLS_RNUL_20_Eros~Pour~Femme~EDP~100~ml-Accessories-Versace-online-store_0_1.jpg?sw=850&q=85&strip=true",
+      "sourcePage": "https://www.versace.com/gb/en/women/accessories/fragrances-body-care/eros-pour-femme/eros-pour-femme-edp-100-ml-gold/R750032-R100MLS_RNUL.html",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.versace.com packshot; matched \"eros pour femme edp\""
+    }
+  ],
+  "dior-luminizer": [
+    {
+      "path": "/products/dior-luminizer/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.dior.com/on/demandware.static/-/Sites-master_dior/default/dw7472b00c/Y0000010/Y0000010_E000000096_E01_RHC.jpg",
+      "sourcePage": "https://www.dior.com/en_gb/beauty/products/dior-forever-glow-luminizer-Y0000010.html",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.dior.com packshot; matched \"dior forever glow luminizer\""
+    }
+  ],
+  "dior-backstage-face-body-foundation": [
+    {
+      "path": "/products/dior-backstage-face-body-foundation/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.dior.com/on/demandware.static/-/Sites-master_dior/default/dw66e2de78/Y0330000/Y0330000_C033000100_E01_RHC.jpg",
+      "sourcePage": "https://www.dior.com/en_gb/beauty/products/dior-backstage-face-body-foundation-Y0330000.html",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.dior.com packshot; matched \"dior backstage face body foundation\""
+    }
+  ],
+  "dior-j-adore-eau-de-parfum": [
+    {
+      "path": "/products/dior-j-adore-eau-de-parfum/1.webp",
+      "variantLabel": null,
+      "sourceUrl": "https://www.dior.com/on/demandware.static/-/Sites-master_dior/default/dwe2120f18/Y0998031/Y0998031_C099800246_E01_RHC.jpg",
+      "sourcePage": "https://www.dior.com/en_gb/beauty/products/j%E2%80%99adore-eau-de-parfum-Y0998031.html",
+      "retrievedAt": "2026-09-01",
+      "status": "ok",
+      "notes": "official www.dior.com packshot; matched \"j’adore eau de parfum\""
+    }
   ]
 }
