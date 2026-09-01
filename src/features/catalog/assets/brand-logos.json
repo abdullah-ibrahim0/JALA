@@ -258,7 +258,8 @@
     "retrievedAt": "2026-09-01",
     "format": "svg",
     "status": "ok",
-    "notes": "Header wordmark served as inline SVG (class style_logoSVG) on sheglam.com; extracted verbatim, xmlns present, 159x40 viewBox, white fill (site uses transparent header)."
+    "notes": "Header wordmark served as inline SVG (class style_logoSVG) on sheglam.com; extracted verbatim, xmlns present, 159x40 viewBox, white fill (site uses transparent header).",
+    "plate": "dark"
   },
   "charlotte-tilbury": {
     "path": "/brands/charlotte-tilbury.svg",
@@ -309,7 +310,8 @@
     "retrievedAt": "2026-09-01",
     "format": "webp",
     "status": "ok",
-    "notes": "Header logo <img> (class header-navigation__logo-image), original upload 350x62, WHITE wordmark on transparent. The Main_Logo.svg referenced in their JSON-LD 404s on the main domain (points to unreachable test-us subdomain), so header PNG used."
+    "notes": "Header logo <img> (class header-navigation__logo-image), original upload 350x62, WHITE wordmark on transparent. The Main_Logo.svg referenced in their JSON-LD 404s on the main domain (points to unreachable test-us subdomain), so header PNG used.",
+    "plate": "dark"
   },
   "soul-and-more": {
     "path": "/brands/soul-and-more.webp",
@@ -372,7 +374,8 @@
     "retrievedAt": "2026-09-01",
     "format": "webp",
     "status": "ok",
-    "notes": "Header logo is embedded as a base64 data:image/png URI (class c-logo__image m-dark); decoded to bytes without modification. WHITE wordmark 505x168 on transparent. nyxcosmetics.com and .co.uk return 403 to non-browser clients; the official German site serves full HTML."
+    "notes": "Header logo is embedded as a base64 data:image/png URI (class c-logo__image m-dark); decoded to bytes without modification. WHITE wordmark 505x168 on transparent. nyxcosmetics.com and .co.uk return 403 to non-browser clients; the official German site serves full HTML.",
+    "plate": "dark"
   },
   "kayali": {
     "path": "/brands/kayali.svg",
@@ -381,7 +384,8 @@
     "retrievedAt": "2026-09-01",
     "format": "svg",
     "status": "ok",
-    "notes": "Header wordmark on kayali.com (brand's current official site). Note: kayalifragrances.com is now a GoDaddy-parked domain."
+    "notes": "Header wordmark on kayali.com (brand's current official site). Note: kayalifragrances.com is now a GoDaddy-parked domain.",
+    "plate": "dark"
   },
   "ibraq": {
     "path": "/brands/ibraq.webp",
@@ -390,7 +394,8 @@
     "retrievedAt": "2026-09-01",
     "format": "webp",
     "status": "ok",
-    "notes": "Header logo-normal <img> on IBRAQ's official KSA store (Ibrahim Al Qurashi perfumes; runs on Salla, cdn.files.salla.network is the store's own asset CDN). WHITE bilingual wordmark 'IBRAQ / SINCE 1929' 1440x348 on transparent. No SVG offered."
+    "notes": "Header logo-normal <img> on IBRAQ's official KSA store (Ibrahim Al Qurashi perfumes; runs on Salla, cdn.files.salla.network is the store's own asset CDN). WHITE bilingual wordmark 'IBRAQ / SINCE 1929' 1440x348 on transparent. No SVG offered.",
+    "plate": "dark"
   },
   "bath-body-works": {
     "path": "/brands/bath-body-works.svg",
@@ -426,7 +431,8 @@
     "retrievedAt": "2026-09-01",
     "format": "svg",
     "status": "ok",
-    "notes": "Header center logo of the official YSL Beauty Hong Kong site. US/UK/DE/FR/AU/JP/TW YSL Beauty sites all 403 non-browser clients."
+    "notes": "Header center logo of the official YSL Beauty Hong Kong site. US/UK/DE/FR/AU/JP/TW YSL Beauty sites all 403 non-browser clients.",
+    "plate": "dark"
   },
   "lattafa": {
     "path": "/brands/lattafa.svg",
@@ -462,7 +468,8 @@
     "retrievedAt": "2026-09-01",
     "format": "svg",
     "status": "ok",
-    "notes": "DIOR wordmark served inline in the dior.cn header (aria-label 'Christian Dior Couture', viewBox 0 0 106 30, fill #FFFFFF i.e. WHITE); extracted verbatim, root tag has no xmlns attribute. dior.com (all locales) 403s non-browser clients; dior.cn is Dior's official China site."
+    "notes": "DIOR wordmark served inline in the dior.cn header (aria-label 'Christian Dior Couture', viewBox 0 0 106 30, fill #FFFFFF i.e. WHITE); extracted verbatim, root tag has no xmlns attribute. dior.com (all locales) 403s non-browser clients; dior.cn is Dior's official China site.",
+    "plate": "dark"
   },
   "la-roche-posay": {
     "path": "/brands/la-roche-posay.webp",
@@ -480,7 +487,8 @@
     "retrievedAt": "2026-09-01",
     "format": "svg",
     "status": "ok",
-    "notes": "Header wordmark SVG on maybelline.com (L'Oreal brand-sites media path)."
+    "notes": "Header wordmark SVG on maybelline.com (L'Oreal brand-sites media path).",
+    "plate": "dark"
   },
   "versace": {
     "path": "/brands/versace.svg",
@@ -525,7 +533,8 @@
     "retrievedAt": "2026-09-01",
     "format": "webp",
     "status": "ok",
-    "notes": "Header logo-normal <img> on LAVERNE's official site (Salla store CDN), 1440x320. WHITE Arabic wordmark on transparent (site's header logo is the Arabic script mark). No SVG offered."
+    "notes": "Header logo-normal <img> on LAVERNE's official site (Salla store CDN), 1440x320. WHITE Arabic wordmark on transparent (site's header logo is the Arabic script mark). No SVG offered.",
+    "plate": "dark"
   },
   "gisou": {
     "path": "/brands/gisou.svg",
@@ -561,7 +570,8 @@
     "retrievedAt": "2026-09-01",
     "format": "webp",
     "status": "ok",
-    "notes": "'White Too Faced Logo' (2656x385, WHITE wordmark on transparent) from brand owner Estee Lauder Companies' official brand page/media host. toofaced.com and toofaced.co.uk 403 non-browser clients. Original fetched without resize params."
+    "notes": "'White Too Faced Logo' (2656x385, WHITE wordmark on transparent) from brand owner Estee Lauder Companies' official brand page/media host. toofaced.com and toofaced.co.uk 403 non-browser clients. Original fetched without resize params.",
+    "plate": "dark"
   },
   "catrice": {
     "path": "/brands/catrice.svg",
@@ -606,7 +616,8 @@
     "retrievedAt": "2026-09-01",
     "format": "webp",
     "status": "ok",
-    "notes": "Header logo on braes.co (Egyptian brand, Shopify). WHITE logo 2048x1835 on transparent (tall canvas includes mark + wordmark). No SVG or dark variant found on the site."
+    "notes": "Header logo on braes.co (Egyptian brand, Shopify). WHITE logo 2048x1835 on transparent (tall canvas includes mark + wordmark). No SVG or dark variant found on the site.",
+    "plate": "dark"
   },
   "favelin": {
     "path": "/brands/favelin.webp",
@@ -2013,7 +2024,8 @@
     "retrievedAt": "2026-09-01",
     "format": "webp",
     "status": "ok",
-    "notes": "Official Topicals site (mytopicals.com, Hydrogen/Oxygen headless). The header 'Topicals' wordmark is an inline SVG whose paths carry no fill and rely on Tailwind fill-current/currentColor while the root has fill='none', so it renders invisibly as a standalone file and cannot be made usable without a recolor edit (disallowed). Used Topicals' official clover/flower brand mark from their favicon, 99x99 transparent PNG. Self-contained mark (the brand symbol, not the wordmark). apple-touch-icon.png 404s; no other clean logo asset exposed."
+    "notes": "Official Topicals site (mytopicals.com, Hydrogen/Oxygen headless). The header 'Topicals' wordmark is an inline SVG whose paths carry no fill and rely on Tailwind fill-current/currentColor while the root has fill='none', so it renders invisibly as a standalone file and cannot be made usable without a recolor edit (disallowed). Used Topicals' official clover/flower brand mark from their favicon, 99x99 transparent PNG. Self-contained mark (the brand symbol, not the wordmark). apple-touch-icon.png 404s; no other clean logo asset exposed.",
+    "plate": "dark"
   },
   "jo-malone-london": {
     "path": "/brands/jo-malone-london.svg",
@@ -2131,7 +2143,8 @@
     "retrievedAt": "2026-09-01",
     "format": "webp",
     "status": "ok",
-    "notes": "WordPress site custom-logo (img class 'custom-logo', alt 'Maison-Alhambra-logo') on maisonalhambraperfume.com, the brand's official-presenting store for this Lattafa/UAE fragrance house. Genuine Maison Alhambra logo — black stag emblem above 'MAISON ALHAMBRA' wordmark on white, 681x526 JPEG (no alpha). Fetched with same-origin Referer to pass hotlink protection. Note: several look-alike domains present as 'official' for this brand; this is the one whose own site uses this mark."
+    "notes": "WordPress site custom-logo (img class 'custom-logo', alt 'Maison-Alhambra-logo') on maisonalhambraperfume.com, the brand's official-presenting store for this Lattafa/UAE fragrance house. Genuine Maison Alhambra logo — black stag emblem above 'MAISON ALHAMBRA' wordmark on white, 681x526 JPEG (no alpha). Fetched with same-origin Referer to pass hotlink protection. Note: several look-alike domains present as 'official' for this brand; this is the one whose own site uses this mark.",
+    "plate": "dark"
   },
   "paris-corner": {
     "path": "/brands/paris-corner.webp",
