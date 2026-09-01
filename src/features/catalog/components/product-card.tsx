@@ -67,6 +67,7 @@ export function ProductCard({ data }: { data: ProductCardData }) {
           <ProductImage
             src={image}
             alt={name}
+            brandName={product.brand.nameEn}
             zoom
             className="rounded-2xl bg-card"
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"

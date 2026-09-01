@@ -45,9 +45,14 @@ export function BrandLogo({
     );
   }
 
+  // Imported brands have no Arabic name — never render an empty tile. The English
+  // wordmark is the honest fallback (brand names are Latin), Arabic when we have it.
   return (
-    <span className="font-display text-center text-base font-semibold leading-tight text-foreground">
-      {nameAr}
+    <span
+      dir={nameAr ? "rtl" : "ltr"}
+      className="font-display text-center text-base font-semibold leading-tight text-foreground"
+    >
+      {nameAr ?? nameEn}
     </span>
   );
 }

@@ -13,6 +13,7 @@ export function ProductImage({
   src,
   alt,
   sizes,
+  brandName,
   priority = false,
   zoom = false,
   className,
@@ -20,6 +21,8 @@ export function ProductImage({
   src: string | null;
   alt: string;
   sizes: string;
+  /** Shown on the no-photo fallback so a photoless card still reads as branded. */
+  brandName?: string;
   priority?: boolean;
   /** Subtle scale on the parent `.group` hover — transform only, never layout. */
   zoom?: boolean;
@@ -51,10 +54,23 @@ export function ProductImage({
       ) : (
         <div
           aria-hidden="true"
-          className="flex h-full w-full items-center justify-center"
+          className="flex h-full w-full flex-col items-center justify-center gap-2.5 bg-gradient-to-b from-surface-blush to-secondary px-4 text-center"
         >
-          <span className="font-display text-5xl font-semibold text-blush">
-            {alt.charAt(0)}
+          {brandName ? (
+            <span
+              dir="ltr"
+              className="font-display text-base font-bold tracking-tight text-foreground/85"
+            >
+              {brandName}
+            </span>
+          ) : (
+            <span className="font-display text-4xl font-semibold text-magenta/70">
+              {alt.charAt(0)}
+            </span>
+          )}
+          <span className="h-px w-8 bg-magenta/40" />
+          <span className="line-clamp-2 text-[11px] leading-snug font-medium text-muted-foreground">
+            {alt}
           </span>
         </div>
       )}
