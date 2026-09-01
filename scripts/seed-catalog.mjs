@@ -15,7 +15,9 @@ import { fileURLToPath } from "node:url";
 import pg from "pg";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const data = JSON.parse(readFileSync(join(HERE, "data/jala-catalog.json"), "utf8"));
+const data = JSON.parse(
+  readFileSync(join(HERE, "data/jala-catalog.json"), "utf8"),
+);
 const dryRun = process.argv.includes("--dry-run");
 
 const summary = {
@@ -29,15 +31,48 @@ const summary = {
 function validate() {
   const catSlugs = new Set([
     // pre-existing tree from supabase/seed.sql
-    "skincare", "makeup", "hair", "body",
-    "cleanser", "toner", "serum", "moisturizer", "sun-care", "mask", "eye-lip",
+    "skincare",
+    "makeup",
+    "hair",
+    "body",
+    "cleanser",
+    "toner",
+    "serum",
+    "moisturizer",
+    "sun-care",
+    "mask",
+    "eye-lip",
     ...data.categories.map((c) => c.slug),
   ]);
   const brandSlugs = new Set([
-    "cosrx", "anua", "beauty-of-joseon", "medicube", "torriden", "round-lab", "isntree",
-    "some-by-mi", "axis-y", "tirtir", "im-from", "mixsoon", "purito", "skin1004",
-    "haruharu-wonder", "dr-althea", "tocobo", "mary-and-may", "celimax", "glow-recipe",
-    "numbuzin", "paulas-choice", "eqqualberry", "arencia", "farmstay", "epii", "seoul-1988", "tresia",
+    "cosrx",
+    "anua",
+    "beauty-of-joseon",
+    "medicube",
+    "torriden",
+    "round-lab",
+    "isntree",
+    "some-by-mi",
+    "axis-y",
+    "tirtir",
+    "im-from",
+    "mixsoon",
+    "purito",
+    "skin1004",
+    "haruharu-wonder",
+    "dr-althea",
+    "tocobo",
+    "mary-and-may",
+    "celimax",
+    "glow-recipe",
+    "numbuzin",
+    "paulas-choice",
+    "eqqualberry",
+    "arencia",
+    "farmstay",
+    "epii",
+    "seoul-1988",
+    "tresia",
     ...data.brands.map((b) => b.slug),
   ]);
   const slugs = new Set();
@@ -45,12 +80,16 @@ function validate() {
   for (const p of data.products) {
     if (slugs.has(p.slug)) problems.push(`duplicate slug: ${p.slug}`);
     slugs.add(p.slug);
-    if (!catSlugs.has(p.categorySlug)) problems.push(`${p.slug}: unknown category ${p.categorySlug}`);
-    if (!brandSlugs.has(p.brandSlug)) problems.push(`${p.slug}: unknown brand ${p.brandSlug}`);
+    if (!catSlugs.has(p.categorySlug))
+      problems.push(`${p.slug}: unknown category ${p.categorySlug}`);
+    if (!brandSlugs.has(p.brandSlug))
+      problems.push(`${p.slug}: unknown brand ${p.brandSlug}`);
     if (p.variants.length === 0) problems.push(`${p.slug}: no variants`);
-    if (p.variants.filter((v) => v.isDefault).length !== 1) problems.push(`${p.slug}: default variant count != 1`);
+    if (p.variants.filter((v) => v.isDefault).length !== 1)
+      problems.push(`${p.slug}: default variant count != 1`);
     for (const v of p.variants) {
-      if (!Number.isInteger(v.priceEgp) || v.priceEgp < 0) problems.push(`${p.slug}: bad price`);
+      if (!Number.isInteger(v.priceEgp) || v.priceEgp < 0)
+        problems.push(`${p.slug}: bad price`);
       if (v.compareAtPriceEgp != null && v.compareAtPriceEgp <= v.priceEgp)
         problems.push(`${p.slug}: compare_at <= price`);
     }
@@ -74,18 +113,30 @@ if (dryRun) {
 
 const url = process.env.DATABASE_URL;
 if (!url) {
-  console.error("Set DATABASE_URL (Supabase Dashboard → Connect → Session pooler URI).");
+  console.error(
+    "Set DATABASE_URL (Supabase Dashboard → Connect → Session pooler URI).",
+  );
   process.exit(1);
 }
 const client = new pg.Client({
   connectionString: url,
-  ssl: /localhost|127\.0\.0\.1/.test(url) ? undefined : { rejectUnauthorized: false },
+  ssl: /localhost|127\.0\.0\.1/.test(url)
+    ? undefined
+    : { rejectUnauthorized: false },
 });
 await client.connect();
 
 try {
+  // 0. Storefront browse function (create or replace — safe to re-run)
+  await client.query(
+    readFileSync(join(HERE, "../supabase/browse.sql"), "utf8"),
+  );
+  console.log("browse_catalog function applied");
+
   // 1. Categories — parents before children (data is ordered; parents have parent: null)
-  for (const c of [...data.categories].sort((a, b) => (a.parent ? 1 : 0) - (b.parent ? 1 : 0))) {
+  for (const c of [...data.categories].sort(
+    (a, b) => (a.parent ? 1 : 0) - (b.parent ? 1 : 0),
+  )) {
     const res = await client.query(
       `insert into public.categories (slug, parent_id, name_en, name_ar, sort_order, active)
        values ($1, (select id from public.categories where slug = $2), $3, $4, $5, true)
@@ -101,7 +152,15 @@ try {
       `insert into public.brands (slug, name_en, featured, verified, active, sort_order, search_aliases)
        values ($1, $2, $3, $4, $5, $6, $7)
        on conflict (slug) do nothing`,
-      [b.slug, b.nameEn, b.featured, b.verified, b.active, b.sortOrder, b.searchAliases],
+      [
+        b.slug,
+        b.nameEn,
+        b.featured,
+        b.verified,
+        b.active,
+        b.sortOrder,
+        b.searchAliases,
+      ],
     );
     summary.brandsInserted += res.rowCount;
   }
@@ -125,9 +184,19 @@ try {
            on conflict (slug) do nothing
            returning id`,
           [
-            p.slug, p.brandSlug, p.categorySlug, p.nameEn,
-            p.shortDescEn, p.shortDescAr, p.howToUseEn, p.howToUseAr,
-            p.skinConcerns, p.searchAliases, p.featured, p.bestSeller, p.active,
+            p.slug,
+            p.brandSlug,
+            p.categorySlug,
+            p.nameEn,
+            p.shortDescEn,
+            p.shortDescAr,
+            p.howToUseEn,
+            p.howToUseAr,
+            p.skinConcerns,
+            p.searchAliases,
+            p.featured,
+            p.bestSeller,
+            p.active,
           ],
         );
         if (res.rowCount === 0) {
@@ -141,7 +210,16 @@ try {
             `insert into public.product_variants
                (product_id, label_en, price_egp, compare_at_price_egp, stock_qty, is_default, active, sort_order)
              values ($1, $2, $3, $4, $5, $6, $7, $8)`,
-            [productId, v.labelEn, v.priceEgp, v.compareAtPriceEgp, v.stockQty, v.isDefault, v.active, v.sortOrder],
+            [
+              productId,
+              v.labelEn,
+              v.priceEgp,
+              v.compareAtPriceEgp,
+              v.stockQty,
+              v.isDefault,
+              v.active,
+              v.sortOrder,
+            ],
           );
           summary.variantsInserted++;
         }
@@ -151,7 +229,10 @@ try {
       await client.query("rollback");
       throw e;
     }
-    if ((i / CHUNK) % 5 === 0) console.log(`  ${Math.min(i + CHUNK, data.products.length)}/${data.products.length}…`);
+    if ((i / CHUNK) % 5 === 0)
+      console.log(
+        `  ${Math.min(i + CHUNK, data.products.length)}/${data.products.length}…`,
+      );
   }
 
   console.log("Done:", JSON.stringify(summary, null, 2));

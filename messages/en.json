@@ -105,7 +105,22 @@
     "sortPriceLow": "Price: low to high",
     "sortPriceHigh": "Price: high to low",
     "empty": "No products here yet",
-    "emptyHint": "Check back soon — new stock lands weekly."
+    "emptyHint": "Check back soon — new stock lands weekly.",
+    "results": "{count} products",
+    "filters": "Filters",
+    "clearAll": "Clear all",
+    "filterCategory": "Category",
+    "filterBrand": "Brand",
+    "filterPrice": "Price (LE)",
+    "priceMin": "From",
+    "priceMax": "To",
+    "inStockOnly": "In stock only",
+    "filterConcern": "Skin concern",
+    "searchBrands": "Search brands",
+    "loadMore": "Load more",
+    "loading": "Loading…",
+    "showing": "{shown} of {total}",
+    "sortBestSellers": "Best sellers"
   },
   "brandsPage": {
     "title": "All brands",

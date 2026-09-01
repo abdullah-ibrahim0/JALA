@@ -105,7 +105,22 @@
     "sortPriceLow": "السعر: من الأقل للأعلى",
     "sortPriceHigh": "السعر: من الأعلى للأقل",
     "empty": "لا توجد منتجات هنا بعد",
-    "emptyHint": "زورينا قريبًا — بضاعة جديدة بتوصل كل أسبوع."
+    "emptyHint": "زورينا قريبًا — بضاعة جديدة بتوصل كل أسبوع.",
+    "results": "{count} منتج",
+    "filters": "الفلاتر",
+    "clearAll": "مسح الكل",
+    "filterCategory": "القسم",
+    "filterBrand": "البراند",
+    "filterPrice": "السعر (ج.م)",
+    "priceMin": "من",
+    "priceMax": "إلى",
+    "inStockOnly": "المتوفر فقط",
+    "filterConcern": "مشكلة البشرة",
+    "searchBrands": "ابحثي عن براند",
+    "loadMore": "عرض المزيد",
+    "loading": "جارٍ التحميل…",
+    "showing": "{shown} من {total}",
+    "sortBestSellers": "الأكثر مبيعًا"
   },
   "brandsPage": {
     "title": "كل الماركات",

@@ -1,15 +1,12 @@
 import { z } from "zod";
 import { createClient } from "@/shared/lib/supabase/server";
-import {
-  computeEffectivePrice,
-  lowestEffectivePrice,
-} from "@/shared/lib/pricing";
+
+export { toCardData } from "../card-data";
 import { shippedProductImages } from "./images";
 import type {
   Brand,
   Category,
   Product,
-  ProductCardData,
   Promotion,
   Settings,
   ShippingZone,
@@ -184,36 +181,6 @@ export async function getActivePromotions(): Promise<Promotion[]> {
       badgeEn: p.badge_en,
       badgeAr: p.badge_ar,
     }));
-}
-
-const NEW_WINDOW_DAYS = 45;
-
-export function toCardData(
-  product: Product,
-  promotions: Promotion[],
-): ProductCardData | null {
-  const priceable = {
-    id: product.id,
-    brandId: product.brandId,
-    categoryId: product.categoryId,
-  };
-  const inStock = product.variants.filter((v) => v.stockQty > 0);
-  const pool = inStock.length > 0 ? inStock : product.variants;
-  const price = lowestEffectivePrice(pool, priceable, promotions);
-  if (!price) return null;
-  const prices = new Set(
-    product.variants.map(
-      (v) => computeEffectivePrice(v, priceable, promotions).finalEgp,
-    ),
-  );
-  return {
-    product,
-    price,
-    isFromPrice: prices.size > 1,
-    isNew:
-      Date.now() - new Date(product.createdAt).getTime() <
-      NEW_WINDOW_DAYS * 24 * 60 * 60 * 1000,
-  };
 }
 
 type ServerClient = Awaited<ReturnType<typeof createClient>>;
