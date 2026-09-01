@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { shippedProductImages } from "./api/images";
 import type { Product } from "./types";
 
 /** Filter state for the shop browser — serializable to/from the URL. */
@@ -172,12 +173,21 @@ export function parseBrowseRows(data: unknown): BrowsePage {
       stockQty: v.stock_qty,
       isDefault: v.is_default,
     })),
-    images: r.images.map((i) => ({
-      path: i.path,
-      variantId: i.variant_id,
-      altEn: i.alt_en,
-      altAr: i.alt_ar,
-    })),
+    // Locally shipped official packshots come first (same rule as api/catalog.ts).
+    images: [
+      ...shippedProductImages(r.slug).map((e) => ({
+        path: e.path,
+        variantId: null,
+        altEn: r.name_en,
+        altAr: r.name_ar,
+      })),
+      ...r.images.map((i) => ({
+        path: i.path,
+        variantId: i.variant_id,
+        altEn: i.alt_en,
+        altAr: i.alt_ar,
+      })),
+    ],
   }));
   return { products, total: rows[0]?.total_count ?? 0 };
 }
