@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { resolveBrandLogoUrl } from "../api/images";
+import { brandLogoPlate, resolveBrandLogoUrl } from "../api/images";
 
 /**
  * Brand mark (BRIEF §8.5): admin-uploaded logo → shipped official asset → wordmark
@@ -24,10 +24,14 @@ export function BrandLogo({
 }) {
   const [failed, setFailed] = useState(false);
   const url = resolveBrandLogoUrl(slug, logoPath);
+  const plate = brandLogoPlate(slug, logoPath);
 
   if (url && !failed) {
     return (
-      <span className={className ?? "relative block h-10 w-full"} dir="ltr">
+      <span
+        className={`${className ?? "relative block h-10 w-full"} ${plate === "dark" ? "rounded-lg bg-primary p-1.5" : ""}`}
+        dir="ltr"
+      >
         <Image
           src={url}
           alt={nameEn}

@@ -250,5 +250,367 @@
     "format": null,
     "status": "not_found",
     "notes": "No brand named 'Tresia' could be identified. Closest matches are TERESIA (Korean marine-collagen brand, teresia24.cafe24.com, stocked by Source Beauty Egypt) and Trisia Cosmetics; the spelling mismatch is too large to assume, so nothing was downloaded."
+  },
+  "sheglam": {
+    "path": "/brands/sheglam.svg",
+    "sourceUrl": "https://www.sheglam.com/ (inline SVG in header)",
+    "sourcePage": "https://www.sheglam.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "plate": "dark",
+    "notes": "Header wordmark served as inline SVG (class style_logoSVG) on sheglam.com; extracted verbatim, xmlns present, 159x40 viewBox, white fill (site uses transparent header)."
+  },
+  "charlotte-tilbury": {
+    "path": "/brands/charlotte-tilbury.svg",
+    "sourceUrl": "https://www.charlottetilbury.com/_next/static/media/CT-logo.138a7421.svg",
+    "sourcePage": "https://www.charlottetilbury.com/uk",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Header wordmark; header uses .word-mark CSS class whose background-image points to this Next.js static asset (found in site CSS /_next/static/css/d336779478bbe585.css)."
+  },
+  "lore-al-paris": {
+    "path": "/brands/lore-al-paris.svg",
+    "sourceUrl": "https://www.lorealparisusa.com/-/media/project/loreal/brand-sites/oap/shared/baseline/navigationext/loreal-paris-black-logo.svg",
+    "sourcePage": "https://www.lorealparisusa.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Header navigation logo (black variant) on official L'Oreal Paris USA site."
+  },
+  "essence": {
+    "path": "/brands/essence.svg",
+    "sourceUrl": "https://www.essence.eu/ (inline SVG in header)",
+    "sourcePage": "https://www.essence.eu/ar-eg",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Header brand logo served as inline SVG (class navigation__brand-logo-icon, viewBox 0 0 130 24); extracted verbatim. Root tag has no xmlns attribute (bytes kept as served)."
+  },
+  "others": {
+    "path": null,
+    "status": "not_found",
+    "notes": "Generic catch-all bucket in the catalog, not a real brand; no logo exists by design.",
+    "retrievedAt": "2026-09-01"
+  },
+  "sephora": {
+    "path": "/brands/sephora.svg",
+    "sourceUrl": "https://www.sephora.com/img/ufe/logo.svg",
+    "sourcePage": "https://www.sephora.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Site header wordmark on sephora.com (used for Sephora Collection products)."
+  },
+  "huda-beauty": {
+    "path": "/brands/huda-beauty.webp",
+    "sourceUrl": "https://hudabeauty.com/cdn/shop/files/Group_25_f0b82e6d-009c-4822-b0df-8a5869162940.png",
+    "sourcePage": "https://hudabeauty.com/en-us",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "plate": "dark",
+    "notes": "Header logo <img> (class header-navigation__logo-image), original upload 350x62, WHITE wordmark on transparent. The Main_Logo.svg referenced in their JSON-LD 404s on the main domain (points to unreachable test-us subdomain), so header PNG used."
+  },
+  "soul-and-more": {
+    "path": "/brands/soul-and-more.webp",
+    "sourceUrl": "https://soulandmore.com/wp-content/uploads/2018/12/soul_and_more_logo.png",
+    "sourcePage": "https://soulandmore.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "WordPress header logo, 316x120, color logo on transparent."
+  },
+  "victorias-secret": {
+    "path": "/brands/victorias-secret.svg",
+    "sourceUrl": "https://www.victoriassecret.com/images/vsweb/8f9bb269-388b-4037-9391-e4e079576c6e/VS_logoSmall_black.svg",
+    "sourcePage": "https://www.victoriassecret.com/us/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Header wordmark (black) referenced by the US homepage. Note: victoriassecret.com geo-redirects Egypt traffic to a 404 /eg/ page; fetched via /us/."
+  },
+  "fenty-beauty": {
+    "path": "/brands/fenty-beauty.webp",
+    "sourceUrl": "https://fentybeauty.com/cdn/shop/files/DESKTOP-FB-LOGOHEADER_2x_b20bcb45-fab5-4295-a5ac-2c5f1934b536.png",
+    "sourcePage": "https://fentybeauty.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Desktop header logo (FB-LOGOHEADER 2x), 488x70; downloaded without Shopify format=webp transform params to keep the original PNG bytes."
+  },
+  "sol-de-janeiro": {
+    "path": "/brands/sol-de-janeiro.webp",
+    "sourceUrl": "https://soldejaneiro.com/cdn/shop/files/SoldeJaneiro-logo.png",
+    "sourcePage": "https://soldejaneiro.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Header logo file on their Shopify CDN, original 410x82."
+  },
+  "e-l-f": {
+    "path": "/brands/e-l-f.svg",
+    "sourceUrl": "https://cdn.shopify.com/oxygen-v2/52705/112854/231813/4274734/assets/logo-black-DhmA-E2N.svg",
+    "sourcePage": "https://www.elfcosmetics.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Header wordmark (black) bundled asset of elfcosmetics.com's own Hydrogen/Oxygen app (their storefront's asset host)."
+  },
+  "benefit-cosmetics": {
+    "path": "/brands/benefit-cosmetics.webp",
+    "sourceUrl": "https://images.prismic.io/lvmh-com/Z1gT65bqstJ98QE5_Benefit_Wordmark_CMYK_Black-1-.png",
+    "sourcePage": "https://www.lvmh.com/en/our-maisons/perfumes-cosmetics/benefit-cosmetics",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Official 'Benefit_Wordmark_CMYK_Black' PNG (5656x1876) from brand owner LVMH's maison page (LVMH CMS asset host). benefitcosmetics.com hard-blocks all automated requests domain-wide (403 even on robots.txt and demandware static logo.svg paths)."
+  },
+  "nyx-professional-makeup": {
+    "path": "/brands/nyx-professional-makeup.webp",
+    "sourceUrl": "https://www.nyxcosmetics.de/ (base64 data URI header logo, decoded)",
+    "sourcePage": "https://www.nyxcosmetics.de/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "plate": "dark",
+    "notes": "Header logo is embedded as a base64 data:image/png URI (class c-logo__image m-dark); decoded to bytes without modification. WHITE wordmark 505x168 on transparent. nyxcosmetics.com and .co.uk return 403 to non-browser clients; the official German site serves full HTML."
+  },
+  "kayali": {
+    "path": "/brands/kayali.svg",
+    "sourceUrl": "https://kayali.com/cdn/shop/files/logo_svg.svg",
+    "sourcePage": "https://kayali.com/en-ae",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Header wordmark on kayali.com (brand's current official site). Note: kayalifragrances.com is now a GoDaddy-parked domain."
+  },
+  "ibraq": {
+    "path": "/brands/ibraq.webp",
+    "sourceUrl": "https://cdn.files.salla.network/other/2084701115/ab139722-93e7-4ea0-b942-68759ef2e55b-original.webp",
+    "sourcePage": "https://saudi.ibraqperfumes.com/en",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "plate": "dark",
+    "notes": "Header logo-normal <img> on IBRAQ's official KSA store (Ibrahim Al Qurashi perfumes; runs on Salla, cdn.files.salla.network is the store's own asset CDN). WHITE bilingual wordmark 'IBRAQ / SINCE 1929' 1440x348 on transparent. No SVG offered."
+  },
+  "bath-body-works": {
+    "path": "/brands/bath-body-works.svg",
+    "sourceUrl": "https://www.bathandbodyworks.ae/icons/logo.svg",
+    "sourcePage": "https://www.bathandbodyworks.ae/en/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Header logo icon of the official BBW Middle East site (AEM /icons/ convention), 350x34 wordmark. US site bathandbodyworks.com and corporate bbwinc.com are Akamai-blocked (403/redirect loop); .ae is the brand's official MENA storefront (operated under brand license by Alshaya, serves Egypt region)."
+  },
+  "revlon": {
+    "path": "/brands/revlon.svg",
+    "sourceUrl": "https://www.revlon.com/cdn/shop/files/revlon-logo.svg",
+    "sourcePage": "https://www.revlon.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Header wordmark on revlon.com (Shopify)."
+  },
+  "clarins": {
+    "path": "/brands/clarins.svg",
+    "sourceUrl": "https://www.clarinsusa.com/on/demandware.static/-/Library-Sites-clarins-v3/default/dwb8c1bc24/images/2025-clarins-logo.svg",
+    "sourcePage": "https://www.clarinsusa.com/en/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "2025 Clarins header logo from clarinsusa.com demandware library (referenced by the site header include). clarins.com root is only a country selector; clarins.us is a parked lander."
+  },
+  "yves-saint-laurent": {
+    "path": "/brands/yves-saint-laurent.svg",
+    "sourceUrl": "https://www.yslbeauty.com.hk/cache/260813-145144-4c85e/assets/upload/ysl-logo.svg",
+    "sourcePage": "https://www.yslbeauty.com.hk/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Header center logo of the official YSL Beauty Hong Kong site. US/UK/DE/FR/AU/JP/TW YSL Beauty sites all 403 non-browser clients."
+  },
+  "lattafa": {
+    "path": "/brands/lattafa.svg",
+    "sourceUrl": "https://lattafa.com/wp-content/uploads/2024/04/lattafa-logo-final-2.svg",
+    "sourcePage": "https://lattafa.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Header logo source file on lattafa.com WordPress uploads (nitrocdn-optimized copies also referenced; original WP URL used)."
+  },
+  "vaseline": {
+    "path": null,
+    "status": "not_found",
+    "notes": "Every official Unilever property is bot-blocked: vaseline.com (HTML and /content/dam static assets incl. the known 1228921-new-vaseline-logo.png), vaselinearabia.com, vaseline.in/.co.uk/.com.au/.co.th, unilever.com, unileverusa.com, unilever.co.id, hul.co.in all return 403 or reset/tarpit (curl, .NET HTTP stack, and WebFetch all fail). No official press kit found. Not substituting an unofficial file.",
+    "retrievedAt": "2026-09-01"
+  },
+  "vt-cosmetics": {
+    "path": "/brands/vt-cosmetics.svg",
+    "sourceUrl": "https://globalvt-cosmetics.com/cdn/shop/files/1vt_cosmetics_logo.svg",
+    "sourcePage": "https://globalvt-cosmetics.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Header wordmark on VT Cosmetics' official global store. vtcosmetics.com is a parked lander."
+  },
+  "dior": {
+    "path": "/brands/dior.svg",
+    "sourceUrl": "https://www.dior.cn/ (inline SVG in header, extracted)",
+    "sourcePage": "https://www.dior.cn/zh_cn",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "plate": "dark",
+    "notes": "DIOR wordmark served inline in the dior.cn header (aria-label 'Christian Dior Couture', viewBox 0 0 106 30, fill #FFFFFF i.e. WHITE); extracted verbatim, root tag has no xmlns attribute. dior.com (all locales) 403s non-browser clients; dior.cn is Dior's official China site."
+  },
+  "la-roche-posay": {
+    "path": "/brands/la-roche-posay.webp",
+    "sourceUrl": "https://www.larocheposay.de/-/media/project/loreal/brand-sites/lrp/shared/baseline/identity/lrp_logo/logo.png",
+    "sourcePage": "https://www.larocheposay.de/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Header identity logo (200x51) from the official German site (shared L'Oreal brand-sites media path). US/UK/AU LRP sites 403 non-browser clients; no SVG exposed."
+  },
+  "maybelline-new-york": {
+    "path": "/brands/maybelline-new-york.svg",
+    "sourceUrl": "https://www.maybelline.com/-/media/project/loreal/brand-sites/mny/master/demo/logos-logo-small.svg",
+    "sourcePage": "https://www.maybelline.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Header wordmark SVG on maybelline.com (L'Oreal brand-sites media path)."
+  },
+  "versace": {
+    "path": "/brands/versace.svg",
+    "sourceUrl": "https://www.versace.cn/ (inline SVG in header, extracted)",
+    "sourcePage": "https://www.versace.cn/zh/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "VERSACE wordmark served inline in the header of versace.cn (official Versace China site; <g id=\"Wordmark\">, xmlns present, viewBox 0 0 600 101.9); extracted verbatim. versace.com HTML and its demandware static versace-logo.png both 403 non-browser clients."
+  },
+  "rare-beauty": {
+    "path": "/brands/rare-beauty.webp",
+    "sourceUrl": "https://www.rarebeauty.com/cdn/shop/files/logo.png",
+    "sourcePage": "https://www.rarebeauty.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Brand logo file in their own Shopify files store (405x72, berry-colored wordmark on transparent; visually verified). The live header renders the logo from an SVG sprite sheet (sprite-icon-*.svg via CSS background), which is unsuitable as a standalone logo file, so the store's logo.png upload was used."
+  },
+  "assaf": {
+    "path": "/brands/assaf.webp",
+    "sourceUrl": "https://cdn.files.salla.network/homepage/935113581/c957040d-845b-4e7b-82d9-98249c2fbfbc.webp",
+    "sourcePage": "https://3saf.com/en",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Header logo-normal <img> on ASSAF's official site (3saf.com, 'Greatness or Nothing'; Salla store CDN). Black ASSAF wordmark 1440x584 on white (not transparent). No SVG offered."
+  },
+  "makeup-by-mario": {
+    "path": "/brands/makeup-by-mario.webp",
+    "sourceUrl": "https://cdn.shopify.com/s/files/1/0275/4822/1505/files/MakeupByMario_Logo.png",
+    "sourcePage": "https://www.makeupbymario.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "MakeupByMario_Logo.png from the brand's own Shopify files store (referenced as og:image on makeupbymario.com); original 2696x342 black wordmark, fetched without pad/resize params. Header itself has no separate logo asset."
+  },
+  "laverne": {
+    "path": "/brands/laverne.webp",
+    "sourceUrl": "https://cdn.files.salla.network/homepage/504871843/665b4849-cd8e-49c9-b3df-086a3e004d7f_1440x320.webp",
+    "sourcePage": "https://laverne.com/en",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "plate": "dark",
+    "notes": "Header logo-normal <img> on LAVERNE's official site (Salla store CDN), 1440x320. WHITE Arabic wordmark on transparent (site's header logo is the Arabic script mark). No SVG offered."
+  },
+  "gisou": {
+    "path": "/brands/gisou.svg",
+    "sourceUrl": "https://gisou.com/cdn/shop/files/logo.svg",
+    "sourcePage": "https://gisou.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Header wordmark on gisou.com (Shopify), fetched without crop/resize params."
+  },
+  "hourglass": {
+    "path": "/brands/hourglass.svg",
+    "sourceUrl": "https://www.hourglasscosmetics.com/ (inline SVG in header)",
+    "sourcePage": "https://www.hourglasscosmetics.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Header center logo served inline (<title>Hourglass Logo</title>, viewBox 0 0 172 20, xmlns present); extracted verbatim."
+  },
+  "ke-rastase": {
+    "path": "/brands/ke-rastase.webp",
+    "sourceUrl": "https://www.kerastase.in/ (base64 data URI header logo, decoded)",
+    "sourcePage": "https://www.kerastase.in/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Header logo embedded as base64 data:image/png (class c-logo__image m-dark); decoded to bytes without modification. Black 'KERASTASE PARIS' wordmark 191x54. kerastase.com/.fr/-usa.com 403 non-browser clients; official India site serves full HTML."
+  },
+  "too-faced": {
+    "path": "/brands/too-faced.webp",
+    "sourceUrl": "https://media.elcompanies.com/images/e/estee-lauder-companies/global/our-brands/too-faced/white.png",
+    "sourcePage": "https://www.elcompanies.com/en/our-brands/too-faced",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "plate": "dark",
+    "notes": "'White Too Faced Logo' (2656x385, WHITE wordmark on transparent) from brand owner Estee Lauder Companies' official brand page/media host. toofaced.com and toofaced.co.uk 403 non-browser clients. Original fetched without resize params."
+  },
+  "catrice": {
+    "path": "/brands/catrice.svg",
+    "sourceUrl": "https://www.catrice.eu/ (inline SVG in header)",
+    "sourcePage": "https://www.catrice.eu/ar-eg",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Header brand logo served as inline SVG (class navigation__brand-logo-icon, viewBox 0 0 119 20, same cosnova platform as essence); extracted verbatim. Root tag has no xmlns attribute (bytes kept as served)."
+  },
+  "lanco-me": {
+    "path": "/brands/lanco-me.svg",
+    "sourceUrl": "https://www.lancome-usa.com/on/demandware.static/Sites-lancome-us-Site/-/default/dwda25df26/images/logo.svg",
+    "sourcePage": "https://www.lancome.com.tr/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Official Lancome header logo.svg on lancome-usa.com demandware static (HTML pages on lancome-usa.com/.fr 403, but the static asset is served; URL discovered via the official Turkish site's header which references it)."
+  },
+  "garnier": {
+    "path": "/brands/garnier.webp",
+    "sourceUrl": "https://www.garnierusa.com/-/media/project/loreal/brand-sites/garnier/usa/us/mega-menu/2026/garnier-logo.png?rev=3bdf6d76e044496496710813345c86a9",
+    "sourcePage": "https://www.garnierusa.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "notes": "Header (mega-menu) logo on official Garnier USA site, 240x60 color logo. garnier.com global redirector not used; no SVG exposed."
+  },
+  "patrick-ta": {
+    "path": "/brands/patrick-ta.svg",
+    "sourceUrl": "https://patrickta.com/cdn/shop/files/logo-dark.svg",
+    "sourcePage": "https://www.patrickta.com/",
+    "retrievedAt": "2026-09-01",
+    "format": "svg",
+    "status": "ok",
+    "notes": "Header wordmark (dark variant) on patrickta.com (Shopify)."
+  },
+  "braes": {
+    "path": "/brands/braes.webp",
+    "sourceUrl": "https://braes.co/cdn/shop/files/braes-logo-white.png",
+    "sourcePage": "https://braes.co/",
+    "retrievedAt": "2026-09-01",
+    "format": "webp",
+    "status": "ok",
+    "plate": "dark",
+    "notes": "Header logo on braes.co (Egyptian brand, Shopify). WHITE logo 2048x1835 on transparent (tall canvas includes mark + wordmark). No SVG or dark variant found on the site."
   }
 }

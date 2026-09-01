@@ -14,6 +14,7 @@ import productImagesJson from "../assets/product-images.json";
 
 interface BrandLogoEntry {
   path: string | null;
+  plate?: "dark";
   sourceUrl?: string;
   sourcePage?: string;
   retrievedAt?: string;
@@ -83,6 +84,15 @@ export function resolveBrandLogoUrl(
   const entry = brandLogos[slug];
   if (entry && entry.status !== "not_found" && entry.path) return entry.path;
   return null;
+}
+
+/** White wordmarks need a dark plate behind them (manifest `plate: "dark"`). */
+export function brandLogoPlate(
+  slug: string,
+  dbLogoPath: string | null,
+): "dark" | null {
+  if (dbLogoPath) return null; // admin uploads are previewed as-is
+  return brandLogos[slug]?.plate === "dark" ? "dark" : null;
 }
 
 /** Locally shipped product images for a slug (empty when none were sourced). */

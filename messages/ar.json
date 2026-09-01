@@ -120,7 +120,10 @@
     "loadMore": "عرض المزيد",
     "loading": "جارٍ التحميل…",
     "showing": "{shown} من {total}",
-    "sortBestSellers": "الأكثر مبيعًا"
+    "sortBestSellers": "الأكثر مبيعًا",
+    "showResults": "عرض {count} منتج",
+    "presetUnder": "أقل من {amount}",
+    "presetOver": "أكثر من {amount}"
   },
   "brandsPage": {
     "title": "كل الماركات",
