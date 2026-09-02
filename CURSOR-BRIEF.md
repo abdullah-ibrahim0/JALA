@@ -14,8 +14,6 @@ from the **product's / brand's own official website**, running it through the ex
 normalize scripts, and appending to the existing JSON manifests — then `npm run verify`
 and commit. A machine-readable gap list is at `docs/asset-gaps.json`.
 
-
-
 ## 1. Project overview
 
 - **Stack:** Next.js 16 (App Router, Turbopack, `src/proxy.ts` not middleware), React 19,
@@ -50,11 +48,11 @@ adding a manifest entry is all it takes to make a real asset appear.
 
 ### The three manifests + their pipelines
 
-| Asset | Files live in | Manifest | Normalize script | Renditions |
-|---|---|---|---|---|
-| Brand logos | `public/brands/<slug>.{svg,webp}` | `src/features/catalog/assets/brand-logos.json` | `scripts/normalize-logos.mjs --in public/brands/_raw --out public/brands` | 400×200 transparent WebP, or SVG copied verbatim |
-| Product photos | `public/products/<slug>/1.webp` | `src/features/catalog/assets/product-images.json` | (sharp inline; see §5) | fit inside 1200×1200 WebP q82 |
-| Category/lifestyle | `public/lifestyle/cat-<slug>.webp` (+`-sq`) | `src/features/catalog/assets/lifestyle-images.json` | `scripts/prepare-lifestyle-images.mjs` | 1200×1500 + 1000×1000 |
+| Asset              | Files live in                               | Manifest                                            | Normalize script                                                          | Renditions                                       |
+| ------------------ | ------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------ |
+| Brand logos        | `public/brands/<slug>.{svg,webp}`           | `src/features/catalog/assets/brand-logos.json`      | `scripts/normalize-logos.mjs --in public/brands/_raw --out public/brands` | 400×200 transparent WebP, or SVG copied verbatim |
+| Product photos     | `public/products/<slug>/1.webp`             | `src/features/catalog/assets/product-images.json`   | (sharp inline; see §5)                                                    | fit inside 1200×1200 WebP q82                    |
+| Category/lifestyle | `public/lifestyle/cat-<slug>.webp` (+`-sq`) | `src/features/catalog/assets/lifestyle-images.json` | `scripts/prepare-lifestyle-images.mjs`                                    | 1200×1500 + 1000×1000                            |
 
 Raw download dirs `public/brands/_raw/` and `public/lifestyle/_raw/` are **gitignored**
 (staging only). The normalized outputs and the manifests are committed.
@@ -80,8 +78,16 @@ Raw download dirs `public/brands/_raw/` and `public/lifestyle/_raw/` are **gitig
 
 - **Brand logos: 245 / 256** live (official sources, provenance recorded, white marks on
   dark plates). 11 remain (§6).
-- **Product photos: 529** live (the original 31 + 498 official packshots from two agent
-  passes). ~2,980 remain (§5).
+- **Product photos: 732** live (2026-09-02). ~2,771 remain (§5). Use
+  `scripts/source-packshots.mjs --brand <slug> --domain <official-domain>` — it reads
+  the brand's own Shopify feed, matches conservatively, normalizes and stages; then
+  `scripts/merge-packshots.mjs`. Do NOT loosen the matching without re-reading the
+  comments in that file: every rule in it exists because an earlier version shipped a
+  wrong photo (a 10ml freebie for a full-size jar, one arbitrary shade for a
+  multi-shade parent, two different eye creams treated as one).
+  The brands left with the most missing bestsellers — La Roche-Posay, Benefit,
+  Charlotte Tilbury, Maybelline, Sephora, Clarins — are all **non-Shopify**, so they
+  need the Playwright + JSON-LD route in §5, not this script.
 - **24 category tile photos** (licensed Pexels editorial) — complete.
 - Storefront: filterable shop with Load-more, admin dashboard (full CRUD + offers +
   homepage + shipping + settings + consultations), bilingual, deployed.
@@ -120,6 +126,7 @@ havenlycosmetics.com (slug === handle, 3486/3486 match). Each packshot is normal
 Havenly has a collection image) go to `brand-logos` and `brands.logo_path`.
 
 Per brand, once (official-brand fallback when Havenly has no image):
+
 1. Find the brand's **official** store domain. Test `https://<domain>/products.json?limit=250&page=N`
    — most K-beauty/DTC brands are Shopify and expose it. Cache the whole catalog once.
    For non-Shopify official sites (L'Oréal, La Roche-Posay, Maybelline, NYX, luxury
@@ -158,9 +165,10 @@ clean PNG) to `public/brands/_raw/<slug>.<ext>`, run `node scripts/normalize-log
 then append to `brand-logos.json`. **Dark-plate rule:** if the logo art is white/near-white
 (would vanish on the white tile), set `"plate": "dark"`. To detect this reliably, rasterize
 with sharp and check the fraction of opaque pixels that are near-white (>0.8 near-white with
->0.15 transparency ⇒ `plate:"dark"`). Never recolor/crop a logo (trademark integrity);
-extracting one inline `<svg>`/`<symbol>` verbatim (adding only a root `xmlns`/`viewBox`, and
-removing a **duplicate** `id` so it's valid XML) is fine.
+
+> 0.15 transparency ⇒ `plate:"dark"`). Never recolor/crop a logo (trademark integrity);
+> extracting one inline `<svg>`/`<symbol>` verbatim (adding only a root `xmlns`/`viewBox`, and
+> removing a **duplicate** `id` so it's valid XML) is fine.
 
 ## 7. Everything else still outstanding (owner tasks + polish)
 
@@ -181,7 +189,6 @@ removing a **duplicate** `id` so it's valid XML) is fine.
 - Optional/known follow-ups: customer accounts, e2e tests, Lighthouse/a11y audit vs BRIEF §15.
 
 ## 8. Guardrails
-
 
 - Never break the RTL gate (`ps/pe/start/end`, not `pl/pr/left/right`) or add raw strings in
   `src/app`/`src/features` JSX (next-intl only; `react/jsx-no-literals` is enforced).

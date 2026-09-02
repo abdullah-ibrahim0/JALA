@@ -14,9 +14,69 @@ Push to `main`. Do bilingual AR/EN for every new string and test both locales (`
 
 ---
 
+# STATUS — 2026-09-02
+
+All ten items below were worked. The original context is kept intact underneath; this
+block says where each one actually landed.
+
+| #   | Item                           | State                                                                |
+| --- | ------------------------------ | -------------------------------------------------------------------- |
+| 1   | Brand mis-bucketing / DB drift | **Code done. Needs the owner to run one SQL file.**                  |
+| 2   | Category IA                    | **Done** — 5 department tiles + header mega-menu                     |
+| 3   | 256-brand UX                   | **Done** — A–Z directory, curated strip, scrollable facet            |
+| 4   | Filters + scrollbar            | **Done**                                                             |
+| 5   | Hero animation                 | **Done**                                                             |
+| 6   | Arabic font                    | **Waiting on the owner** — three candidates to pick from             |
+| 7   | Admin mobile nav               | **Done** — needs an admin login to confirm visually                  |
+| 8   | Consultation prominence        | **Done**                                                             |
+| 9   | Remaining assets               | **In progress** — 529 → 732 photos; the rest needs a Playwright pass |
+| 10  | Earlier leftovers              | **Owner tasks**                                                      |
+
+## What the owner has to do
+
+1. **Run `supabase/reconcile-catalog.sql`** in Supabase → SQL Editor. Until then the
+   live database still lists 8 products under the bucket brand and 18 descriptions
+   still read "Others's body moisturizer…". The storefront already hides the label,
+   so nothing is visibly broken, but the data is still wrong.
+   Proven against a disposable Postgres by `node scripts/test-reconcile-sql.mjs`
+   (11 checks, including "prices and stock untouched" and idempotency).
+2. **Run `supabase/homepage-curation.sql`** — adds `categories.show_on_homepage`
+   (the Admin → Categories toggle writes to it) and clears the demo seed's 9
+   `brands.featured` flags so that flag means "the owner ticked it".
+   Both files are safe to run twice.
+3. **Pick an Arabic font** from the three candidates.
+4. **Rotate the Supabase service-role key and DB password** — both were shared in
+   chat during earlier sessions. Still outstanding.
+
+## Notable corrections to this document
+
+- **§1's symptom was already fixed.** A full scan of the live database found PIXI
+  correctly on brand `pixi`, 0 brand mismatches beyond the 8 residual bucket rows,
+  and exactly 1 category mismatch. A previous session's `fix-others-brands.mjs
+--apply` had already re-synced. The real remaining problem was §1's _second_ half:
+  10 genuinely un-branded rows still rendering "Others" to customers, and 18
+  descriptions whose copy literally read "Others". Three of those had the wrong
+  product-type template entirely (an eau de parfum described as a face mist).
+- **§3's "brand facet already has a search box — good"** was not good enough. A
+  capped list plus search hides every brand from anyone who doesn't already know the
+  name. The facet now lists all 283 and pages in on scroll, with real logos.
+
+## New tooling
+
+| Script                           | What it does                                                        |
+| -------------------------------- | ------------------------------------------------------------------- |
+| `scripts/reconcile-catalog.mjs`  | DB↔catalog drift report · `--sql` migration · `--apply`             |
+| `scripts/test-reconcile-sql.mjs` | Proves the migration on a disposable Postgres                       |
+| `scripts/source-packshots.mjs`   | Official packshots from a brand's own Shopify feed · `--revalidate` |
+| `scripts/merge-packshots.mjs`    | Folds staged runs into `product-images.json`                        |
+| `scripts/asset-gaps.mjs`         | Regenerates `docs/asset-gaps.json`                                  |
+| `scripts/screenshot.mjs`         | Now takes ad-hoc targets: `/en/shop@390x844m`, `@1440x900v+1600`    |
+
+---
+
 ## 1. DATA BUG — brand mis-bucketing + DB drift (do this first; it's visible to customers)
 
-**Symptom:** the live product page shows *"PIXI Clarity Tonic"* under the brand **"OTHERS"**.
+**Symptom:** the live product page shows _"PIXI Clarity Tonic"_ under the brand **"OTHERS"**.
 
 **Root cause (verified):** the database was seeded from an early `scripts/data/jala-catalog.json`
 where products whose Havenly vendor was the generic house vendor, and whose brand wasn't in
@@ -26,6 +86,7 @@ products to 18) — **but the live Supabase DB was never re-synced**, so it stil
 wrong `brand_id` assignments (PIXI, Eucerin, Embryolisse, SheaMoisture, etc. under `others`).
 
 **Two problems to fix:**
+
 1. **DB is stale vs the catalog.** The catalog is the source of truth (`scripts/data/jala-catalog.json`,
    3,486 products keyed by slug). Write a reconcile script (needs `DATABASE_URL`, session pooler):
    for each catalog product, ensure the DB `products.brand_id` matches the catalog `brandSlug`
@@ -54,6 +115,7 @@ Eye Makeup, Hair Wash, …); the header top-nav lists every top-level category. 
 header maps all `categoryItems`. After the import there are 4 top-level + ~24 children.
 
 **Fix direction:**
+
 - Introduce a small curated set of **main categories** for the homepage (target 6, max 8):
   the 4 existing top-levels (Skincare, Makeup, Hair, Body) + Fragrance, and maybe Offers/Best
   sellers. Children (For Her/Him, Face/Eye/Lip Makeup, etc.) belong **inside** a category page
@@ -73,6 +135,7 @@ header maps all `categoryItems`. After the import there are 4 top-level + ~24 ch
 **Symptom:** 256 brands make the brands page, homepage brand strip, and filter list unwieldy.
 
 **Fix direction:**
+
 - **Homepage brand strip** (`BrandStrip` in `home-sections.tsx`): show only `featured` brands
   (the `brands.featured` flag exists and is admin-editable) + a "View all" → `/brands`. Cap ~12–15.
 - **Brands page** (`src/app/[locale]/(store)/brands/…`): add an A–Z jump index and/or a search
@@ -91,8 +154,9 @@ browser scrollbar (`src/features/catalog/components/shop-browser.tsx`: the `<asi
 container and the brand `<ul className="... max-h-60 overflow-y-auto">`).
 
 **Fix direction:**
+
 - Add a thin, themed scrollbar utility in `src/app/globals.css` (`scrollbar-width: thin;
-  scrollbar-color: var(--border) transparent;` + `::-webkit-scrollbar{width:6px}` +
+scrollbar-color: var(--border) transparent;` + `::-webkit-scrollbar{width:6px}` +
   `::-webkit-scrollbar-thumb{background:var(--border);border-radius:9999px}`) and apply it to
   the filter containers (and reuse anywhere else that scrolls).
 - General filter polish: tighten spacing, make the accordion headers lighter, ensure the active
@@ -151,6 +215,7 @@ enough; the owner wants customers to notice it immediately in a creative way.
 phone/WhatsApp live in `settings` (`whatsappNumber`, `consultationPhone`) surfaced in the footer.
 
 **Fix direction:**
+
 - Add a **floating WhatsApp/consultation button** (bottom corner, motion-safe, RTL-aware) present
   on all storefront pages, linking to `whatsappLink(settings.whatsappNumber)` — the helper exists
   in `src/shared/lib/phone.ts`. Don't cover the bottom nav on mobile.
