@@ -16,6 +16,7 @@ import {
   ProductRail,
 } from "@/features/catalog/components/home-sections";
 import { Hero } from "@/features/catalog/components/hero";
+import { formatPhone } from "@/shared/lib/format";
 import { whatsappLink } from "@/shared/lib/phone";
 import { Reveal } from "@/shared/ui/motion/reveal";
 import { safeQuery } from "@/shared/lib/safe-query";
@@ -104,7 +105,13 @@ export default async function HomePage({
     ),
     concerns: <ConcernTiles key="concerns" />,
     consultation: (
-      <ConsultationBand key="consultation" whatsappHref={whatsappHref} />
+      <ConsultationBand
+        key="consultation"
+        whatsappHref={whatsappHref}
+        phoneDisplay={
+          settings.whatsappNumber ? formatPhone(settings.whatsappNumber) : null
+        }
+      />
     ),
   };
 

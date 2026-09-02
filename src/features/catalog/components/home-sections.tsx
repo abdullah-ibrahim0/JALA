@@ -1,11 +1,13 @@
 import {
   Bandaids,
+  ChatCircleDots,
   Cloud,
   Drop,
   Eye,
   Feather,
   Flask,
   Hand,
+  Handshake,
   Hourglass,
   MaskHappy,
   Palette,
@@ -27,6 +29,8 @@ import { ProductCard } from "./product-card";
 import { BrandMarquee } from "./brand-marquee";
 import { RailCarousel } from "./rail-carousel";
 import { lifestyleImage } from "../api/images";
+import { buildCategoryTree, homepageCategories } from "../category-tree";
+import { homepageBrands } from "../brand-picks";
 import Image from "next/image";
 
 /** Decorative category marks — one Phosphor family, regular weight, aria-hidden. */
@@ -80,12 +84,18 @@ export async function ProductRail({
   );
 }
 
-/** Brand logo strip (BRIEF §8.2 #5) — real scroll, visible affordance, no mystery swipe. */
+/**
+ * Brand logo strip (BRIEF §8.2 #5) — real scroll, visible affordance, no mystery swipe.
+ *
+ * Shows a lead of ~15, not all 256: the owner's featured picks once they tick any in
+ * Admin → Brands, deepest ranges until then (see brand-picks.ts). "All 256 brands"
+ * links to the searchable A–Z directory.
+ */
 export async function BrandStrip({ brands }: { brands: Brand[] }) {
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations("home");
-  const tc = await getTranslations("common");
-  if (brands.length === 0) return null;
+  const lead = homepageBrands(brands);
+  if (lead.length === 0) return null;
 
   return (
     <section className="bg-pink py-8 text-pink-foreground sm:py-10">
@@ -96,13 +106,13 @@ export async function BrandStrip({ brands }: { brands: Brand[] }) {
           </h2>
           <Link
             href="/brands"
-            className="me-12 shrink-0 text-sm font-medium text-magenta hover:text-magenta"
+            className="me-12 shrink-0 text-sm font-semibold text-magenta hover:underline"
           >
-            {tc("seeAll")}
+            {t("allBrands", { count: brands.length })}
           </Link>
         </div>
         <BrandMarquee
-          brands={brands.map((brand) => ({
+          brands={lead.map((brand) => ({
             id: brand.id,
             slug: brand.slug,
             nameEn: brand.nameEn,
@@ -119,6 +129,11 @@ export async function BrandStrip({ brands }: { brands: Brand[] }) {
  * Category tiles (§8.2 #6): editorial photography with ONE cohesive treatment — a
  * plum-to-transparent gradient for legibility and a faint pink tint so mixed shoots read
  * as a single campaign. Falls back to a pink gradient + icon when a photo is missing.
+ *
+ * Departments only. Before the import this rendered every category with stock, which
+ * after it meant 24 tiles — the sub-categories (For Her/For Him, Face/Eye/Lip Makeup…)
+ * now live in the header mega-menu and on each department page instead. Counts are
+ * rolled up because departments hold almost no products directly.
  */
 export async function CategoryTiles({
   categories,
@@ -127,7 +142,7 @@ export async function CategoryTiles({
 }) {
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations("home");
-  const visible = categories.filter((c) => c.productCount > 0);
+  const visible = homepageCategories(buildCategoryTree(categories));
   if (visible.length === 0) return null;
 
   return (
@@ -135,8 +150,8 @@ export async function CategoryTiles({
       <h2 className="mb-4 font-display text-2xl sm:text-3xl">
         {t("shopByCategory")}
       </h2>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-        {visible.map((category) => {
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        {visible.map(({ category, children, totalCount }) => {
           const CategoryIcon = CATEGORY_ICONS[category.slug] ?? Sparkle;
           const label = pickLocalized(locale, category.nameEn, category.nameAr);
           const photo = lifestyleImage(`cat-${category.slug}`);
@@ -152,7 +167,7 @@ export async function CategoryTiles({
                     src={photo.path}
                     alt=""
                     fill
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
                   />
                   <span
@@ -174,8 +189,16 @@ export async function CategoryTiles({
                   {label}
                 </span>
                 <span className="price text-sm text-card/80">
-                  {t("productCount", { count: category.productCount })}
+                  {t("productCount", { count: totalCount })}
                 </span>
+                {children.length > 0 && (
+                  <span className="line-clamp-1 text-[11px] text-card/70">
+                    {children
+                      .slice(0, 3)
+                      .map((c) => pickLocalized(locale, c.nameEn, c.nameAr))
+                      .join(" · ")}
+                  </span>
+                )}
               </span>
             </Link>
           );
@@ -225,44 +248,108 @@ export async function ConcernTiles() {
   );
 }
 
-/** Free consultation band (§8.2 #11) — the differentiator, designed, not a green bubble. */
+/** The three reasons to ask, so the band argues for itself instead of just offering. */
+const CONSULTATION_POINTS = [
+  { key: "free", icon: Sparkle },
+  { key: "fast", icon: ChatCircleDots },
+  { key: "honest", icon: Handshake },
+] as const;
+
+/**
+ * Free consultation band (§8.2 #11) — the differentiator, and the owner's single
+ * biggest selling point against a marketplace.
+ *
+ * Editorial half + argument half: a face looking straight at the reader (a person is
+ * offering the advice, not a form), three reasons to take it, then the number in
+ * plain sight. Claim-free per BRIEF §9 — guidance, never a medical promise.
+ */
 export async function ConsultationBand({
   whatsappHref,
+  phoneDisplay,
 }: {
   whatsappHref: string | null;
+  phoneDisplay: string | null;
 }) {
   const t = await getTranslations("home");
   const tc = await getTranslations("consultation");
+  const photo = lifestyleImage("cat-toner");
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-8 sm:py-12">
-      <div className="rounded-3xl bg-pink px-6 py-10 text-pink-foreground sm:px-12">
-        <h2 className="font-display text-3xl font-semibold sm:text-4xl">
-          {t("consultationTitle")}
-        </h2>
-        <p className="mt-3 max-w-xl text-foreground/85">
-          {t("consultationBody")}
-        </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          {whatsappHref && (
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-plum px-6 py-3 font-semibold text-card shadow-sm transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-plum"
+      <div className="grid overflow-hidden rounded-3xl bg-pink text-pink-foreground shadow-sm md:grid-cols-[0.85fr_1.15fr]">
+        {photo && (
+          <div className="relative order-last min-h-56 md:order-first md:min-h-[26rem]">
+            <Image
+              src={photo.path}
+              alt=""
+              fill
+              sizes="(max-width: 768px) 100vw, 40vw"
+              className="object-cover object-top"
+            />
+            {/* Ties a neutral studio shot to the band's pink without recolouring it. */}
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 bg-pink/20 mix-blend-multiply"
+            />
+          </div>
+        )}
+
+        <div className="flex flex-col justify-center gap-5 px-6 py-10 sm:px-10 sm:py-12">
+          <div>
+            <p className="text-xs font-bold tracking-widest text-magenta uppercase">
+              {tc("title")}
+            </p>
+            <h2 className="font-display mt-2 text-3xl leading-tight font-semibold sm:text-4xl">
+              {t("consultationTitle")}
+            </h2>
+            <p className="mt-3 max-w-md text-foreground/85">
+              {t("consultationBody")}
+            </p>
+          </div>
+
+          <ul className="flex flex-col gap-2.5">
+            {CONSULTATION_POINTS.map(({ key, icon: PointIcon }) => (
+              <li key={key} className="flex items-start gap-2.5 text-sm">
+                <span className="mt-px flex size-6 shrink-0 items-center justify-center rounded-full bg-card text-magenta">
+                  <PointIcon size={14} weight="fill" aria-hidden="true" />
+                </span>
+                <span className="text-foreground/90">
+                  {t(`consultationPoint.${key}`)}
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="flex flex-wrap items-center gap-3">
+            {whatsappHref && (
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-plum px-6 font-semibold text-card shadow-sm transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum"
+              >
+                <WhatsappLogo size={20} weight="fill" aria-hidden="true" />
+                {t("consultationCta")}
+              </a>
+            )}
+            <Link
+              href="/consultation"
+              className="inline-flex h-12 items-center rounded-full border border-plum/30 bg-card px-6 font-semibold text-foreground transition-colors hover:border-plum focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum"
             >
-              <WhatsappLogo size={20} weight="fill" aria-hidden="true" />
-              {t("consultationCta")}
-            </a>
-          )}
-          <Link
-            href="/consultation"
-            className="rounded-full border border-plum/30 bg-card px-6 py-3 font-semibold text-foreground transition-colors hover:border-plum focus-visible:outline-2 focus-visible:outline-plum"
-          >
-            {tc("title")}
-          </Link>
+              {tc("formCta")}
+            </Link>
+            {phoneDisplay && (
+              <span
+                data-ltr-run
+                className="price text-sm font-semibold text-foreground/80"
+              >
+                {phoneDisplay}
+              </span>
+            )}
+          </div>
+
+          <p className="text-xs text-foreground/70">{tc("disclaimer")}</p>
         </div>
-        <p className="mt-4 text-xs text-foreground/70">{tc("disclaimer")}</p>
       </div>
     </section>
   );

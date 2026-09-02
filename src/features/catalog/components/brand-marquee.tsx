@@ -84,13 +84,16 @@ export function BrandMarquee({ brands }: { brands: MarqueeBrand[] }) {
               <Link
                 href={`/b/${brand.slug}`}
                 tabIndex={i >= brands.length ? -1 : undefined}
-                className="flex h-20 w-36 items-center justify-center rounded-2xl border border-border bg-card p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:border-magenta hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring"
+                className="flex h-24 w-40 items-center justify-center rounded-2xl border border-border bg-card p-3 shadow-sm transition-all hover:-translate-y-0.5 hover:border-magenta hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring"
               >
+                {/* Many marks are round emblems, so object-contain caps them at the
+                    box height — the tile has to be tall for the logo to read. */}
                 <BrandLogo
                   slug={brand.slug}
                   nameEn={brand.nameEn}
                   nameAr={brand.nameLocalized}
                   logoPath={brand.logoPath}
+                  className="relative block h-14 w-full"
                 />
               </Link>
             </CarouselItem>

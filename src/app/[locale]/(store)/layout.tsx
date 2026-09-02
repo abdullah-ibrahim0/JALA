@@ -1,6 +1,10 @@
 import { cookies } from "next/headers";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getCategories } from "@/features/catalog/api/catalog";
+import {
+  buildCategoryTree,
+  navigationCategories,
+} from "@/features/catalog/category-tree";
 import { loadSettings } from "@/features/catalog/api/load-settings";
 import type { Locale } from "@/i18n/routing";
 import { pickLocalized } from "@/shared/lib/localized";
@@ -11,6 +15,7 @@ import {
   AnnouncementBar,
 } from "@/shared/ui/storefront/announcement-bar";
 import { CartDrawer } from "@/features/cart/components/cart-drawer";
+import { FloatingConsultation } from "@/features/consultation/components/floating-consultation";
 import { BottomNav } from "@/shared/ui/storefront/bottom-nav";
 import { Footer } from "@/shared/ui/storefront/footer";
 import { Header } from "@/shared/ui/storefront/header";
@@ -48,26 +53,25 @@ export default async function StoreLayout({
     { href: "/offers", label: t("nav.offers") },
     { href: "/consultation", label: t("nav.consultation") },
   ];
-  // Top-level categories drive the primary navigation (live from the catalog).
-  // A parent's count includes its children (products hang off sub-categories).
-  const totalCount = (parentId: string) =>
-    categories
-      .filter((c) => c.id === parentId || c.parentId === parentId)
-      .reduce((sum, c) => sum + c.productCount, 0);
-  const categoryItems = [
-    { href: "/shop", label: t("nav.shop") },
-    ...categories
-      .filter((c) => c.parentId === null && totalCount(c.id) > 0)
-      .map((c) => ({
-        href: `/c/${c.slug}`,
-        label: pickLocalized(locale as Locale, c.nameEn, c.nameAr),
-      })),
-  ];
+  // Departments drive the primary navigation, their children fill the mega-menu.
+  // A department's roll-up count decides whether it appears at all — products hang
+  // off the children, so Hair/Body/Fragrance hold none of their own.
+  const label = (c: { nameEn: string; nameAr: string | null }) =>
+    pickLocalized(locale as Locale, c.nameEn, c.nameAr);
+  const categoryTree = navigationCategories(buildCategoryTree(categories)).map(
+    ({ category, children }) => ({
+      href: `/c/${category.slug}`,
+      label: label(category),
+      children: children
+        .filter((child) => child.productCount > 0)
+        .map((child) => ({ href: `/c/${child.slug}`, label: label(child) })),
+    }),
+  );
 
   return (
     <div className="flex min-h-dvh flex-col pb-[calc(64px+env(safe-area-inset-bottom))] md:pb-0">
       {announcement && <AnnouncementBar message={announcement} />}
-      <Header navItems={navItems} categoryItems={categoryItems} />
+      <Header navItems={navItems} categories={categoryTree} />
       <main className="flex-1">{children}</main>
       <Footer
         whatsappHref={
@@ -78,6 +82,11 @@ export default async function StoreLayout({
         }
       />
       <BottomNav />
+      <FloatingConsultation
+        whatsappHref={
+          settings.whatsappNumber ? whatsappLink(settings.whatsappNumber) : null
+        }
+      />
       <CartDrawer />
     </div>
   );

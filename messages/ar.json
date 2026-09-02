@@ -32,7 +32,8 @@
     "menu": "القائمة",
     "language": "English",
     "openMenu": "فتح القائمة",
-    "closeMenu": "إغلاق القائمة"
+    "closeMenu": "إغلاق القائمة",
+    "allOf": "كل {category}"
   },
   "announcement": {
     "freeShipping": "شحن مجاني للطلبات فوق {amount}",
@@ -87,7 +88,13 @@
     "railNext": "التقدم للأمام",
     "searchBar": "ابحثي عن منتجات أو ماركات أو احتياج بشرتك",
     "newBadge": "جديد",
-    "heroEyebrowBrand": "العناية بالبشرة والجمال"
+    "heroEyebrowBrand": "العناية بالبشرة والجمال",
+    "allBrands": "كل الماركات ({count, number})",
+    "consultationPoint": {
+      "free": "مجاني تمامًا — من غير أي شراء ومن غير أي ضغط.",
+      "fast": "حد حقيقي بيرد عليكي على واتساب، غالبًا في نفس اليوم.",
+      "honest": "ولو مفيش عندنا حاجة تناسبك، هنقولك بصراحة."
+    }
   },
   "concerns": {
     "title": "تسوقي حسب احتياج بشرتك",
@@ -106,7 +113,7 @@
     "sortPriceHigh": "السعر: من الأعلى للأقل",
     "empty": "لا توجد منتجات هنا بعد",
     "emptyHint": "زورينا قريبًا — بضاعة جديدة بتوصل كل أسبوع.",
-    "results": "{count} منتج",
+    "results": "{count, number} منتج",
     "filters": "الفلاتر",
     "clearAll": "مسح الكل",
     "filterCategory": "القسم",
@@ -119,15 +126,24 @@
     "searchBrands": "ابحثي عن براند",
     "loadMore": "عرض المزيد",
     "loading": "جارٍ التحميل…",
-    "showing": "{shown} من {total}",
+    "showing": "{shown, number} من {total, number}",
     "sortBestSellers": "الأكثر مبيعًا",
-    "showResults": "عرض {count} منتج",
+    "showResults": "عرض {count, number} منتج",
     "presetUnder": "أقل من {amount}",
-    "presetOver": "أكثر من {amount}"
+    "presetOver": "أكثر من {amount}",
+    "noBrandMatches": "مفيش ماركة مطابقة للبحث",
+    "moreBrands": "{count, plural, =0 {} one {فيه ماركة كمان — ابحثي عنها} two {فيه ماركتين كمان — ابحثي عنهم} few {فيه # ماركات كمان — ابحثي عنهم} many {فيه # ماركة كمان — ابحثي عنها} other {فيه # ماركة كمان — ابحثي عنها}}"
   },
   "brandsPage": {
     "title": "كل الماركات",
-    "searchPlaceholder": "ابحثي عن ماركة"
+    "searchPlaceholder": "ابحثي عن ماركة",
+    "subtitle": "كل الماركات اللي عندنا، مرتبة أبجديًا.",
+    "clearSearch": "مسح البحث",
+    "popular": "الأكثر توفرًا",
+    "jumpTo": "انتقلي لحرف",
+    "count": "{count, plural, =0 {مفيش ماركات} one {ماركة واحدة} two {ماركتين} few {# ماركات} many {# ماركة} other {# ماركة}}",
+    "noMatches": "مفيش ماركة بالاسم “{query}”",
+    "productCount": "{count, plural, =0 {مفيش منتجات} one {منتج واحد} two {منتجين} few {# منتجات} many {# منتج} other {# منتج}}"
   },
   "offersPage": {
     "title": "العروض والخصومات",
@@ -267,7 +283,10 @@
     "sent": "وصلنا طلبك — هنتواصل معاكي خلال يوم",
     "sticky": "الاستشارات المجانية",
     "stickyProduct": "اسألي عن المنتج ده",
-    "disclaimer": "نصائحنا إرشاد للمنتجات من واقع الخبرة، وليست استشارة طبية."
+    "disclaimer": "نصائحنا إرشاد للمنتجات من واقع الخبرة، وليست استشارة طبية.",
+    "formCta": "أو ابعتي طلب",
+    "floatingCta": "استشارة مجانية",
+    "floatingAria": "كلمينا على واتساب — استشارة مجانية"
   },
   "footer": {
     "tagline": "منتجات أصلية للعناية بالبشرة والجمال، بنوصلها لكل مصر.",
@@ -326,7 +345,9 @@
       "shipping": "الشحن",
       "consultations": "الاستشارات",
       "settings": "الإعدادات",
-      "viewStore": "عرض المتجر"
+      "viewStore": "عرض المتجر",
+      "more": "المزيد",
+      "openMenu": "فتح قائمة الإدارة"
     },
     "common": {
       "viewAll": "عرض الكل",
@@ -569,7 +590,10 @@
       "products": "{count} منتج",
       "empty": "لا توجد أقسام بعد",
       "confirmDelete": "حذف هذا القسم؟ ممكن فقط عندما لا يكون له منتجات.",
-      "dragHandle": "اسحبي {name}"
+      "dragHandle": "اسحبي {name}",
+      "showOnHomepage": "إظهار في الصفحة الرئيسية",
+      "showOnHomepageHint": "يدّي القسم ده مربع في شبكة «تسوقي حسب الفئة» في الصفحة الرئيسية. الأقسام الفرعية بتفضل في قايمة الهيدر.",
+      "onHomepage": "في الرئيسية"
     },
     "offers": {
       "title": "العروض",

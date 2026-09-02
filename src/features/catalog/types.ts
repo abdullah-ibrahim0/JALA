@@ -12,6 +12,8 @@ export interface Brand {
   nameAr: string | null;
   logoPath: string | null;
   featured: boolean;
+  /** Live products carried, used to rank brands when none are featured yet. */
+  productCount: number;
 }
 
 export interface Category {
@@ -22,6 +24,8 @@ export interface Category {
   imagePath: string | null;
   parentId: string | null;
   productCount: number;
+  /** Owner-controlled: does this department get a tile on the homepage grid? */
+  showOnHomepage: boolean;
 }
 
 export interface ProductVariant {

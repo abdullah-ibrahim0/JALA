@@ -67,7 +67,13 @@ export default async function ShopPage({
         initialProducts={page.products}
         initialTotal={page.total}
         promotions={promotions}
-        brands={brands.map((b) => ({ slug: b.slug, label: b.nameEn }))}
+        brands={brands.map((b) => ({
+          slug: b.slug,
+          label: b.nameEn,
+          nameEn: b.nameEn,
+          featured: b.featured,
+          productCount: b.productCount,
+        }))}
         categories={categoryFacets}
         concerns={SKIN_CONCERNS.map((slug) => ({
           slug,

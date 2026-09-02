@@ -29,6 +29,7 @@ import {
   type BrowseFilters,
   type BrowseSort,
 } from "../browse-shared";
+import { FACET_BRAND_LIMIT, popularBrands } from "../brand-picks";
 import { toCardData } from "../card-data";
 import type { Product, Promotion } from "../types";
 import { ProductCard } from "./product-card";
@@ -36,6 +37,13 @@ import { ProductCard } from "./product-card";
 export interface FacetOption {
   slug: string;
   label: string;
+}
+
+/** Brand facet rows carry enough to rank themselves — see brand-picks.ts. */
+export interface BrandFacetOption extends FacetOption {
+  nameEn: string;
+  featured: boolean;
+  productCount: number;
 }
 export interface CategoryFacet extends FacetOption {
   children: FacetOption[];
@@ -73,7 +81,7 @@ export function ShopBrowser({
   initialProducts: Product[];
   initialTotal: number;
   promotions: Promotion[];
-  brands: FacetOption[];
+  brands: BrandFacetOption[];
   categories: CategoryFacet[];
   concerns: FacetOption[];
 }) {
@@ -203,8 +211,21 @@ export function ShopBrowser({
   return (
     <div className="grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">
       <aside className="hidden lg:block">
-        <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto rounded-2xl bg-card p-4 shadow-sm">
-          <p className="font-display mb-1 text-lg font-bold">{t("filters")}</p>
+        <div className="scrollbar-thin sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto overscroll-contain rounded-2xl bg-card p-4 shadow-sm">
+          <div className="mb-1 flex items-baseline justify-between gap-2">
+            <p className="font-display text-lg font-bold">{t("filters")}</p>
+            {chips.length > 0 && (
+              <button
+                type="button"
+                onClick={() =>
+                  applyFilters({ ...emptyFilters(), sort: filters.sort })
+                }
+                className="text-xs font-bold text-magenta hover:underline"
+              >
+                {t("clearAll")}
+              </button>
+            )}
+          </div>
           {panel}
         </div>
       </aside>
@@ -240,7 +261,7 @@ export function ShopBrowser({
               <SheetHeader className="border-b border-border">
                 <SheetTitle>{t("filters")}</SheetTitle>
               </SheetHeader>
-              <div className="min-h-0 flex-1 overflow-y-auto px-4 py-2">
+              <div className="scrollbar-thin min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-2">
                 {panel}
               </div>
               <div className="border-t border-border bg-card p-3">
@@ -390,7 +411,7 @@ function FilterPanel({
 }: {
   filters: BrowseFilters;
   onChange: (f: BrowseFilters) => void;
-  brands: FacetOption[];
+  brands: BrandFacetOption[];
   categories: CategoryFacet[];
   concerns: FacetOption[];
 }) {
@@ -405,11 +426,27 @@ function FilterPanel({
     else set.add(slug);
     onChange({ ...filters, [key]: [...set] });
   };
-  const visibleBrands = brandQuery.trim()
-    ? brands.filter((b) =>
-        b.label.toLowerCase().includes(brandQuery.trim().toLowerCase()),
+  // Searching shows every match. Idle shows the brands the store carries in depth
+  // first — 256 alphabetical rows starting at "ACM" is a list, not a filter — with
+  // anything already selected pinned so a choice never scrolls out of sight.
+  const term = brandQuery.trim().toLowerCase();
+  const matching = term
+    ? brands.filter(
+        (b) =>
+          b.label.toLowerCase().includes(term) ||
+          b.nameEn.toLowerCase().includes(term),
       )
     : brands;
+  const selectedBrands = brands.filter((b) => filters.brands.includes(b.slug));
+  const visibleBrands = term
+    ? matching
+    : [
+        ...selectedBrands,
+        ...popularBrands(brands, FACET_BRAND_LIMIT).filter(
+          (b) => !filters.brands.includes(b.slug),
+        ),
+      ];
+  const hiddenBrandCount = term ? 0 : brands.length - visibleBrands.length;
 
   function applyPrice(min: number | null, max: number | null) {
     setMinText(min?.toString() ?? "");
@@ -463,7 +500,7 @@ function FilterPanel({
         className="w-full"
       >
         <AccordionItem value="category">
-          <AccordionTrigger className="text-sm font-bold">
+          <AccordionTrigger className="text-[11px] font-bold tracking-wider text-muted-foreground uppercase hover:no-underline">
             {t("filterCategory")}
           </AccordionTrigger>
           <AccordionContent className="flex flex-col gap-3">
@@ -491,7 +528,7 @@ function FilterPanel({
         </AccordionItem>
 
         <AccordionItem value="price">
-          <AccordionTrigger className="text-sm font-bold">
+          <AccordionTrigger className="text-[11px] font-bold tracking-wider text-muted-foreground uppercase hover:no-underline">
             {t("filterPrice")}
           </AccordionTrigger>
           <AccordionContent className="flex flex-col gap-3">
@@ -547,7 +584,7 @@ function FilterPanel({
         </AccordionItem>
 
         <AccordionItem value="brand">
-          <AccordionTrigger className="text-sm font-bold">
+          <AccordionTrigger className="text-[11px] font-bold tracking-wider text-muted-foreground uppercase hover:no-underline">
             {t("filterBrand")}
           </AccordionTrigger>
           <AccordionContent className="flex flex-col gap-2">
@@ -565,53 +602,67 @@ function FilterPanel({
                 className="h-9 rounded-lg ps-8"
               />
             </label>
-            <ul className="flex max-h-60 flex-col overflow-y-auto pe-1">
-              {visibleBrands.map((b) => {
-                const active = filters.brands.includes(b.slug);
-                return (
-                  <li key={b.slug}>
-                    <button
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => toggle("brands", b.slug)}
-                      className={cn(
-                        "flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-start text-sm transition-colors",
-                        active
-                          ? "bg-secondary font-semibold"
-                          : "hover:bg-secondary/60",
-                      )}
-                    >
-                      <span
-                        aria-hidden="true"
+            {visibleBrands.length === 0 ? (
+              <p className="px-2 py-4 text-center text-xs text-muted-foreground">
+                {t("noBrandMatches")}
+              </p>
+            ) : (
+              <ul className="scrollbar-thin flex max-h-64 flex-col overflow-y-auto overscroll-contain pe-1">
+                {visibleBrands.map((b) => {
+                  const active = filters.brands.includes(b.slug);
+                  return (
+                    <li key={b.slug}>
+                      <button
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => toggle("brands", b.slug)}
                         className={cn(
-                          "flex size-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold",
+                          "flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-start text-sm transition-colors",
                           active
-                            ? "bg-magenta text-white"
-                            : "bg-surface-blush text-magenta",
+                            ? "bg-secondary font-semibold"
+                            : "hover:bg-secondary/60",
                         )}
                       >
-                        {b.label.slice(0, 1).toUpperCase()}
-                      </span>
-                      <span dir="ltr" className="min-w-0 flex-1 truncate">
-                        {b.label}
-                      </span>
-                      {active && (
-                        <Check
-                          size={16}
+                        <span
                           aria-hidden="true"
-                          className="shrink-0 text-magenta"
-                        />
-                      )}
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
+                          className={cn(
+                            "flex size-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold",
+                            active
+                              ? "bg-magenta text-white"
+                              : "bg-surface-blush text-magenta",
+                          )}
+                        >
+                          {b.label.slice(0, 1).toUpperCase()}
+                        </span>
+                        <span dir="ltr" className="min-w-0 flex-1 truncate">
+                          {b.label}
+                        </span>
+                        <span className="price shrink-0 text-[11px] text-muted-foreground">
+                          {b.productCount}
+                        </span>
+                        {active && (
+                          <Check
+                            size={14}
+                            aria-hidden="true"
+                            className="shrink-0 text-magenta"
+                          />
+                        )}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+            {hiddenBrandCount > 0 && (
+              <p className="px-2 text-[11px] text-muted-foreground">
+                {t("moreBrands", { count: hiddenBrandCount })}
+              </p>
+            )}
           </AccordionContent>
         </AccordionItem>
 
         <AccordionItem value="concern" className="border-b-0">
-          <AccordionTrigger className="text-sm font-bold">
+          <AccordionTrigger className="text-[11px] font-bold tracking-wider text-muted-foreground uppercase hover:no-underline">
             {t("filterConcern")}
           </AccordionTrigger>
           <AccordionContent>

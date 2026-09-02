@@ -107,6 +107,9 @@ create table if not exists public.categories (
   name_ar text,
   image_path text,
   active boolean not null default true,
+  -- Homepage "Shop by category" grid. Departments only; children live in the header
+  -- mega-menu. When no row is flagged the storefront shows every stocked department.
+  show_on_homepage boolean not null default false,
   sort_order integer not null default 0,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()

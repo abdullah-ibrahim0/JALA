@@ -172,6 +172,7 @@ export function CategoryManager({
               nameAr: null,
               imagePath: null,
               active: true,
+              showOnHomepage: false,
               sortOrder: categories.length,
             })
           }
@@ -349,6 +350,24 @@ export function CategoryManager({
                 />
                 {t("active")}
               </label>
+              {/* Only departments get a homepage tile — children live in the menu. */}
+              {editing.parentId === null && (
+                <label className="flex items-start gap-2 text-sm">
+                  <Checkbox
+                    className="mt-0.5"
+                    checked={editing.showOnHomepage}
+                    onCheckedChange={(on) =>
+                      set("showOnHomepage", on === true)
+                    }
+                  />
+                  <span>
+                    {t("showOnHomepage")}
+                    <span className="block text-xs text-muted-foreground">
+                      {t("showOnHomepageHint")}
+                    </span>
+                  </span>
+                </label>
+              )}
               <div className="flex items-center justify-between gap-2 pt-2">
                 {editing.id ? (
                   <Button
@@ -442,8 +461,9 @@ function SortableRow({
             </span>
           </p>
         </button>
-        <div className="mt-1 flex gap-1">
+        <div className="mt-1 flex flex-wrap gap-1">
           {!c.active && <Badge variant="outline">{tCommon("no")}</Badge>}
+          {c.showOnHomepage && <Badge>{t("onHomepage")}</Badge>}
         </div>
         {children}
       </div>

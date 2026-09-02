@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { UNDEFINED_COLUMN } from "@/shared/lib/postgres-errors";
 import { z } from "zod";
 import { createClient } from "@/shared/lib/supabase/server";
 import { getStaffSession } from "../auth/api/session";
@@ -318,7 +319,7 @@ export async function saveCategoryAction(
   try {
     await requireStaff();
     const supabase = await createClient();
-    const row = {
+    const base = {
       slug: c.slug,
       parent_id: c.parentId,
       name_en: c.nameEn,
@@ -327,20 +328,36 @@ export async function saveCategoryAction(
       active: c.active,
       sort_order: c.sortOrder,
     };
+    // `show_on_homepage` arrives with supabase/homepage-curation.sql. Save the rest
+    // rather than failing outright when the owner hasn't applied it yet.
+    const row = { ...base, show_on_homepage: c.showOnHomepage };
     if (c.id) {
-      const { error } = await supabase
+      let { error } = await supabase
         .from("categories")
         .update(row)
         .eq("id", c.id);
+      if (error?.code === UNDEFINED_COLUMN) {
+        ({ error } = await supabase
+          .from("categories")
+          .update(base)
+          .eq("id", c.id));
+      }
       if (error) return { ok: false, error: error.message };
       revalidateStore();
       return { ok: true, id: c.id };
     }
-    const { data, error } = await supabase
+    let { data, error } = await supabase
       .from("categories")
       .insert(row)
       .select("id")
       .single();
+    if (error?.code === UNDEFINED_COLUMN) {
+      ({ data, error } = await supabase
+        .from("categories")
+        .insert(base)
+        .select("id")
+        .single());
+    }
     if (error) return { ok: false, error: error.message };
     revalidateStore();
     return { ok: true, id: z.object({ id: z.string() }).parse(data).id };

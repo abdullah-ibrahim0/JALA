@@ -88,7 +88,9 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
   // Lazy initializer: the plugin instance is created once, never during re-renders.
   const [autoplay] = useState(() =>
     Autoplay({
-      delay: 6000,
+      // 8s: long enough to read a headline and reach the CTA without the banner
+      // moving out from under you. 6s tested as hurried.
+      delay: 8000,
       stopOnInteraction: false,
       stopOnMouseEnter: true,
       stopOnFocusIn: true,
@@ -134,7 +136,10 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
     >
       <Carousel
         setApi={setApi}
-        opts={{ loop: true, direction, align: "start" }}
+        // `duration` is what embla-carousel-fade animates over (Embla's own unit,
+        // roughly ms/10). The default 25 dissolves in a quarter-second and reads as a
+        // flicker between two full-bleed colour blocks; 55 is a deliberate dissolve.
+        opts={{ loop: true, direction, align: "start", duration: 55 }}
         plugins={[autoplay, fade]}
         className="group/hero"
       >
@@ -143,13 +148,21 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
             const tone = TONE[slide.tone];
             return (
               <CarouselItem key={slide.key} className="ps-0">
+                {/*
+                  A pure opacity crossfade between two flat colour blocks reads as a
+                  flicker — nothing moves, so nothing feels intentional. `data-active`
+                  lets the incoming slide's copy settle upward and its media ease out
+                  of a slow push-in. Transform and opacity only, motion-safe, so
+                  reduced-motion users land straight on the final state.
+                */}
                 <article
+                  data-active={index === current ? "true" : undefined}
                   className={cn(
-                    "relative grid overflow-hidden rounded-3xl md:grid-cols-[1.1fr_0.9fr] md:h-[480px]",
+                    "group/slide relative grid overflow-hidden rounded-3xl md:grid-cols-[1.1fr_0.9fr] md:h-[480px]",
                     tone.block,
                   )}
                 >
-                  <div className="relative z-10 flex flex-col items-start justify-center gap-4 p-8 sm:p-12">
+                  <div className="relative z-10 flex flex-col items-start justify-center gap-4 p-8 sm:p-12 motion-safe:translate-y-2 motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-out motion-safe:group-data-[active=true]/slide:translate-y-0">
                     <p
                       className={cn(
                         "text-xs font-bold tracking-widest uppercase",
@@ -186,7 +199,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                   <div className="relative flex h-80 items-center justify-center p-6 sm:h-96 sm:p-10 md:h-full">
                     {slide.video && (
                       <video
-                        className="relative h-64 w-auto max-w-full rounded-2xl object-cover shadow-2xl sm:h-80 lg:h-[380px] aspect-[3/4]"
+                        className="relative h-64 w-auto max-w-full rounded-2xl object-cover shadow-2xl sm:h-80 lg:h-[380px] aspect-[3/4] motion-safe:scale-[1.03] motion-safe:transition-transform motion-safe:duration-[1400ms] motion-safe:ease-out motion-safe:group-data-[active=true]/slide:scale-100"
                         poster={slide.video.poster}
                         autoPlay={!reducedMotion}
                         muted
@@ -207,7 +220,8 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                     {slide.productImage && !slide.video && (
                       <div
                         className={cn(
-                          "relative h-64 aspect-[4/5] overflow-hidden rounded-2xl shadow-2xl sm:h-80 lg:h-[380px] motion-safe:transition-transform motion-safe:duration-700 group-hover/hero:-rotate-1",
+                          "relative h-64 aspect-[4/5] overflow-hidden rounded-2xl shadow-2xl sm:h-80 lg:h-[380px] group-hover/hero:-rotate-1",
+                          "motion-safe:scale-[1.03] motion-safe:transition-transform motion-safe:duration-[1400ms] motion-safe:ease-out motion-safe:group-data-[active=true]/slide:scale-100",
                           tone.frame,
                         )}
                       >

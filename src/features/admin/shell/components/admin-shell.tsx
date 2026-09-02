@@ -3,8 +3,10 @@
 import {
   ChartLineUp,
   ChatCircleDots,
+  DotsThreeOutline,
   Gift,
   HouseLine,
+  List,
   ListChecks,
   Package,
   Receipt,
@@ -17,9 +19,16 @@ import {
 } from "@phosphor-icons/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useTransition } from "react";
+import { useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { setAdminLocaleAction, signOutAction } from "../../auth/actions";
 import { Wordmark } from "@/shared/ui/storefront/wordmark";
 import { cn } from "@/lib/utils";
@@ -45,8 +54,18 @@ export const ADMIN_NAV: AdminNavItem[] = [
 ];
 
 /**
+ * The four the owner touches daily. Everything else lives in the drawer — a 10-cell
+ * bottom bar on a 390px phone gives each tab 39px, under the 44px touch minimum, and
+ * truncates every label to nothing.
+ */
+const MOBILE_PRIMARY = ["dashboard", "orders", "products", "consultations"];
+
+/**
  * Admin chrome (BRIEF §11): sidebar on ≥1024px, bottom tabs on phones (the owner runs
  * this from a phone as often as a laptop). Locale switch + logout in the top bar.
+ *
+ * Phones get four primary tabs plus a "More" drawer holding every enabled page — the
+ * bottom bar alone could not reach Categories, Offers, Homepage, Shipping or Settings.
  */
 export function AdminShell({
   children,
@@ -61,10 +80,13 @@ export function AdminShell({
   const locale = useLocale();
   const pathname = usePathname();
   const [pending, startTransition] = useTransition();
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const items = ADMIN_NAV.filter((i) => enabledKeys.includes(i.key));
-  const mobileItems = items.slice(0, 5);
+  const mobileItems = items.filter((i) => MOBILE_PRIMARY.includes(i.key));
   const isActive = (href: string) =>
     href === "/admin" ? pathname === "/admin" : pathname.startsWith(href);
+  // "More" reads as current whenever the open page isn't one of the four tabs.
+  const inDrawerOnly = !mobileItems.some((i) => isActive(i.href));
 
   return (
     <div className="flex min-h-dvh">
@@ -116,6 +138,23 @@ export function AdminShell({
         {/* Top bar */}
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-border bg-card/95 px-4 backdrop-blur-sm lg:px-6">
           <div className="flex items-center gap-2 lg:hidden">
+            <Sheet open={drawerOpen} onOpenChange={setDrawerOpen}>
+              <SheetTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label={t("nav.openMenu")}
+                  className="-ms-2"
+                >
+                  <List size={22} aria-hidden="true" />
+                </Button>
+              </SheetTrigger>
+              <AdminNavDrawer
+                items={items}
+                isActive={isActive}
+                onNavigate={() => setDrawerOpen(false)}
+              />
+            </Sheet>
             <Wordmark size="sm" animate={false} />
             <span className="rounded-full bg-secondary px-2 py-0.5 text-[11px] font-bold tracking-wider uppercase">
               {t("badge")}
@@ -155,12 +194,12 @@ export function AdminShell({
         <main className="flex-1 p-4 lg:p-6">{children}</main>
       </div>
 
-      {/* Mobile tabs */}
+      {/* Mobile tabs: four primary destinations + everything else in the drawer */}
       <nav
         aria-label={t("nav.label")}
         className="fixed inset-x-0 bottom-0 z-30 grid h-16 border-t border-border bg-card pb-[env(safe-area-inset-bottom)] lg:hidden"
         style={{
-          gridTemplateColumns: `repeat(${mobileItems.length}, minmax(0, 1fr))`,
+          gridTemplateColumns: `repeat(${mobileItems.length + 1}, minmax(0, 1fr))`,
         }}
       >
         {mobileItems.map(({ key, href, icon: NavIcon }) => (
@@ -181,7 +220,97 @@ export function AdminShell({
             <span className="max-w-full truncate px-1">{t(`nav.${key}`)}</span>
           </Link>
         ))}
+        <Sheet open={drawerOpen} onOpenChange={setDrawerOpen}>
+          <SheetTrigger asChild>
+            <button
+              type="button"
+              aria-current={inDrawerOnly ? "page" : undefined}
+              className={cn(
+                "flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium",
+                inDrawerOnly ? "text-magenta" : "text-muted-foreground",
+              )}
+            >
+              <DotsThreeOutline
+                size={22}
+                weight={inDrawerOnly ? "fill" : "regular"}
+                aria-hidden="true"
+              />
+              <span className="max-w-full truncate px-1">{t("nav.more")}</span>
+            </button>
+          </SheetTrigger>
+          <AdminNavDrawer
+            items={items}
+            isActive={isActive}
+            onNavigate={() => setDrawerOpen(false)}
+          />
+        </Sheet>
       </nav>
     </div>
+  );
+}
+
+/**
+ * Every enabled admin page, reachable from a phone. Slides from the START edge so it
+ * flips with the locale, and closes on navigation so the owner isn't left with a panel
+ * over the page they just opened.
+ */
+function AdminNavDrawer({
+  items,
+  isActive,
+  onNavigate,
+}: {
+  items: AdminNavItem[];
+  isActive: (href: string) => boolean;
+  onNavigate: () => void;
+}) {
+  const t = useTranslations("admin");
+
+  return (
+    <SheetContent side="start" className="flex w-72 flex-col gap-0 p-0">
+      <SheetHeader className="border-b border-border">
+        <SheetTitle className="flex items-center gap-2">
+          <Wordmark size="sm" animate={false} />
+          <span className="rounded-full bg-secondary px-2 py-0.5 text-[11px] font-bold tracking-wider uppercase">
+            {t("badge")}
+          </span>
+        </SheetTitle>
+      </SheetHeader>
+      <nav
+        aria-label={t("nav.label")}
+        className="scrollbar-thin flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto p-3"
+      >
+        {items.map(({ key, href, icon: NavIcon }) => (
+          <Link
+            key={key}
+            href={href}
+            onClick={onNavigate}
+            aria-current={isActive(href) ? "page" : undefined}
+            className={cn(
+              "flex h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors",
+              isActive(href)
+                ? "bg-primary text-primary-foreground"
+                : "text-foreground hover:bg-accent",
+            )}
+          >
+            <NavIcon
+              size={20}
+              weight={isActive(href) ? "fill" : "regular"}
+              aria-hidden="true"
+            />
+            {t(`nav.${key}`)}
+          </Link>
+        ))}
+      </nav>
+      <div className="border-t border-border p-3">
+        <Link
+          href="/"
+          onClick={onNavigate}
+          className="flex h-11 items-center gap-3 rounded-xl px-3 text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
+        >
+          <Storefront size={20} aria-hidden="true" />
+          {t("nav.viewStore")}
+        </Link>
+      </div>
+    </SheetContent>
   );
 }

@@ -32,7 +32,8 @@
     "menu": "Menu",
     "language": "العربية",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "allOf": "All {category}"
   },
   "announcement": {
     "freeShipping": "Free shipping on orders over {amount}",
@@ -87,7 +88,13 @@
     "railNext": "Scroll forward",
     "searchBar": "Search products, brands, concerns",
     "newBadge": "New",
-    "heroEyebrowBrand": "Skincare & beauty"
+    "heroEyebrowBrand": "Skincare & beauty",
+    "allBrands": "All {count, number} brands",
+    "consultationPoint": {
+      "free": "Completely free — no purchase needed, no pressure to buy.",
+      "fast": "A real person answers on WhatsApp, usually the same day.",
+      "honest": "If nothing we stock suits you, we'll tell you so."
+    }
   },
   "concerns": {
     "title": "Shop by concern",
@@ -106,7 +113,7 @@
     "sortPriceHigh": "Price: high to low",
     "empty": "No products here yet",
     "emptyHint": "Check back soon — new stock lands weekly.",
-    "results": "{count} products",
+    "results": "{count, number} products",
     "filters": "Filters",
     "clearAll": "Clear all",
     "filterCategory": "Category",
@@ -119,15 +126,24 @@
     "searchBrands": "Search brands",
     "loadMore": "Load more",
     "loading": "Loading…",
-    "showing": "{shown} of {total}",
+    "showing": "{shown, number} of {total, number}",
     "sortBestSellers": "Best sellers",
-    "showResults": "Show {count} products",
+    "showResults": "Show {count, number} products",
     "presetUnder": "Under {amount}",
-    "presetOver": "Over {amount}"
+    "presetOver": "Over {amount}",
+    "noBrandMatches": "No brand matches that search",
+    "moreBrands": "{count, plural, =0 {} one {# more brand — search to find it} other {# more brands — search to find one}}"
   },
   "brandsPage": {
     "title": "All brands",
-    "searchPlaceholder": "Find a brand"
+    "searchPlaceholder": "Find a brand",
+    "subtitle": "Every house we carry, A to Z.",
+    "clearSearch": "Clear search",
+    "popular": "Most stocked",
+    "jumpTo": "Jump to letter",
+    "count": "{count, plural, =0 {No brands} one {# brand} other {# brands}}",
+    "noMatches": "No brand matches “{query}”",
+    "productCount": "{count, plural, =0 {No products} one {# product} other {# products}}"
   },
   "offersPage": {
     "title": "Offers & discounts",
@@ -267,7 +283,10 @@
     "sent": "Request sent — we'll reach out within a day",
     "sticky": "Free consultation",
     "stickyProduct": "Ask about this product",
-    "disclaimer": "Our advice is product guidance from experience, not medical advice."
+    "disclaimer": "Our advice is product guidance from experience, not medical advice.",
+    "formCta": "Send a request instead",
+    "floatingCta": "Free consultation",
+    "floatingAria": "Chat with us on WhatsApp — free consultation"
   },
   "footer": {
     "tagline": "Authentic skincare and beauty, delivered across Egypt.",
@@ -326,7 +345,9 @@
       "shipping": "Shipping",
       "consultations": "Consultations",
       "settings": "Settings",
-      "viewStore": "View store"
+      "viewStore": "View store",
+      "more": "More",
+      "openMenu": "Open admin menu"
     },
     "common": {
       "viewAll": "View all",
@@ -569,7 +590,10 @@
       "products": "{count} products",
       "empty": "No categories yet",
       "confirmDelete": "Delete this category? Only possible when it has no products.",
-      "dragHandle": "Drag {name}"
+      "dragHandle": "Drag {name}",
+      "showOnHomepage": "Show on the homepage",
+      "showOnHomepageHint": "Gives this department a tile in the homepage “Shop by category” grid. Sub-categories always live in the header menu instead.",
+      "onHomepage": "On homepage"
     },
     "offers": {
       "title": "Offers",

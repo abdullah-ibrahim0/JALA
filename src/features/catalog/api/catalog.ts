@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { createClient } from "@/shared/lib/supabase/server";
+import { UNDEFINED_COLUMN } from "@/shared/lib/postgres-errors";
 
 export { toCardData } from "../card-data";
 import { isUnbrandedBrand } from "../house-brand";
@@ -261,13 +262,14 @@ const brandRow = z.object({
   name_ar: z.string().nullable(),
   logo_path: z.string().nullable(),
   featured: z.boolean(),
+  products: z.array(z.object({ count: z.number() })),
 });
 
 export async function getBrands(): Promise<Brand[]> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("brands")
-    .select("id, slug, name_en, name_ar, logo_path, featured")
+    .select("id, slug, name_en, name_ar, logo_path, featured, products(count)")
     .eq("active", true)
     .order("sort_order");
   if (error) throw new Error(`brands: ${error.message}`);
@@ -285,6 +287,7 @@ export async function getBrands(): Promise<Brand[]> {
         nameAr: b.name_ar,
         logoPath: b.logo_path,
         featured: b.featured,
+        productCount: b.products[0]?.count ?? 0,
       }))
   );
 }
@@ -301,22 +304,44 @@ const categoryRow = z.object({
   name_ar: z.string().nullable(),
   image_path: z.string().nullable(),
   parent_id: z.string().nullable(),
+  // Absent until supabase/homepage-curation.sql is applied — see below.
+  show_on_homepage: z.boolean().optional(),
   products: z.array(z.object({ count: z.number() })),
 });
 
+const CATEGORY_COLUMNS =
+  "id, slug, name_en, name_ar, image_path, parent_id, products(count)";
+/**
+ * `show_on_homepage` arrives with supabase/homepage-curation.sql. Until the owner
+ * runs it the column isn't there and PostgREST rejects the whole select, so we retry
+ * without it — every stocked department then shows on the homepage, which is the
+ * intended default anyway. The capability is remembered per process, so the retry
+ * costs one extra request on cold start rather than one per render.
+ */
+let categoriesHaveHomepageFlag: boolean | null = null;
+
 export async function getCategories(): Promise<Category[]> {
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("categories")
-    .select(
-      "id, slug, name_en, name_ar, image_path, parent_id, products(count)",
-    )
-    .eq("active", true)
-    .order("sort_order");
-  if (error) throw new Error(`categories: ${error.message}`);
+
+  const query = (withFlag: boolean) =>
+    supabase
+      .from("categories")
+      .select(withFlag ? `${CATEGORY_COLUMNS}, show_on_homepage` : CATEGORY_COLUMNS)
+      .eq("active", true)
+      .order("sort_order");
+
+  let result = await query(categoriesHaveHomepageFlag !== false);
+  if (result.error?.code === UNDEFINED_COLUMN) {
+    categoriesHaveHomepageFlag = false;
+    result = await query(false);
+  } else if (!result.error) {
+    categoriesHaveHomepageFlag ??= true;
+  }
+  if (result.error) throw new Error(`categories: ${result.error.message}`);
+
   return z
     .array(categoryRow)
-    .parse(data)
+    .parse(result.data)
     .map((c) => ({
       id: c.id,
       slug: c.slug,
@@ -325,6 +350,7 @@ export async function getCategories(): Promise<Category[]> {
       imagePath: c.image_path,
       parentId: c.parent_id,
       productCount: c.products[0]?.count ?? 0,
+      showOnHomepage: c.show_on_homepage ?? false,
     }));
 }
 

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { UNDEFINED_COLUMN } from "@/shared/lib/postgres-errors";
 import { createClient } from "@/shared/lib/supabase/server";
 
 /** Admin catalog reads — includes INACTIVE rows (staff RLS) and translation coverage. */
@@ -360,6 +361,8 @@ export const adminCategorySchema = z.object({
   imagePath: z.string().nullable(),
   active: z.boolean(),
   sortOrder: z.number().int(),
+  /** Homepage grid tile. Only meaningful for top-level departments. */
+  showOnHomepage: z.boolean(),
 });
 export type AdminCategoryInput = z.infer<typeof adminCategorySchema>;
 export type AdminCategoryRow = AdminCategoryInput & {
@@ -376,22 +379,35 @@ const categoryRow = z.object({
   image_path: z.string().nullable(),
   active: z.boolean(),
   sort_order: z.number(),
+  // Absent until supabase/homepage-curation.sql is applied.
+  show_on_homepage: z.boolean().optional(),
 });
+
+const ADMIN_CATEGORY_COLUMNS =
+  "id, slug, parent_id, name_en, name_ar, image_path, active, sort_order";
 
 export async function listAdminCategories(): Promise<AdminCategoryRow[]> {
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("categories")
-    .select(
-      "id, slug, parent_id, name_en, name_ar, image_path, active, sort_order",
-    )
-    .order("sort_order")
-    .order("name_en");
-  if (error) throw new Error(`admin categories: ${error.message}`);
+  const query = (withFlag: boolean) =>
+    supabase
+      .from("categories")
+      .select(
+        withFlag
+          ? `${ADMIN_CATEGORY_COLUMNS}, show_on_homepage`
+          : ADMIN_CATEGORY_COLUMNS,
+      )
+      .order("sort_order")
+      .order("name_en");
+
+  // Same graceful degradation as the storefront read — see getCategories().
+  let result = await query(true);
+  if (result.error?.code === UNDEFINED_COLUMN) result = await query(false);
+  if (result.error) throw new Error(`admin categories: ${result.error.message}`);
+
   const counts = await countProductsBy("category_id");
   return z
     .array(categoryRow)
-    .parse(data)
+    .parse(result.data)
     .map((c) => ({
       id: c.id,
       slug: c.slug,
@@ -401,6 +417,7 @@ export async function listAdminCategories(): Promise<AdminCategoryRow[]> {
       imagePath: c.image_path,
       active: c.active,
       sortOrder: c.sort_order,
+      showOnHomepage: c.show_on_homepage ?? false,
       productCount: counts.get(c.id) ?? 0,
     }));
 }
