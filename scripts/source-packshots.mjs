@@ -23,7 +23,7 @@
  * recorded with its reason so a human can review what was left behind.
  */
 import { existsSync } from "node:fs";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { repoRoot } from "./lib/load-env.mjs";
 import { normalizePackshotBuffer } from "./normalize-product-images.mjs";
@@ -51,11 +51,16 @@ const BRAND = arg("brand");
 const DOMAIN = arg("domain");
 const LIMIT = Number(arg("limit", "0")) || Infinity;
 const DRY_RUN = has("dry-run");
+const REVALIDATE = has("revalidate");
 const DELAY_MS = Number(arg("delay", "400"));
 
-if (!BRAND || !DOMAIN) {
+if (!BRAND || (!DOMAIN && !REVALIDATE)) {
   console.error(
-    "usage: node scripts/source-packshots.mjs --brand <slug> --domain <official-domain> [--dry-run] [--limit N]",
+    [
+      "usage:",
+      "  node scripts/source-packshots.mjs --brand <slug> --domain <official-domain> [--dry-run] [--limit N]",
+      "  node scripts/source-packshots.mjs --brand <slug> --revalidate",
+    ].join("\n"),
   );
   process.exit(1);
 }
@@ -76,7 +81,38 @@ const NOISE =
 
 /** Titles that aren't the product at all: freebies, testers, samples. */
 const NOT_A_PRODUCT =
-  /\[gift\]|\bfree gift\b|\bgift with\b|\bsample\b|\btester\b|\bdeluxe mini\b|\bgiveaway\b/i;
+  /\[gift\]|\bfree gift\b|\bgift with\b|\btester\b|\bdeluxe mini\b|\bgiveaway\b/i;
+
+/**
+ * Words that change what the product IS, so they can never be waved through as the
+ * "one extra descriptor" a subset match allows. A first pass matched our
+ * "…Eau de Parfum Sample" SKU to the 50ml full-size bottle, and our "Powder Puff
+ * Duo" to a single puff, because "sample" and "duo" looked like ordinary extra words.
+ */
+const IDENTITY_WORDS = new Set([
+  "sample",
+  "mini",
+  "travel",
+  "deluxe",
+  "refill",
+  "duo",
+  "trio",
+  "set",
+  "kit",
+  "pack",
+  "bundle",
+  "tester",
+  "gift",
+  "value",
+]);
+
+/**
+ * Shopify feeds split shades and sizes into separate products, marked after a
+ * separator: "Cheeks Out Freestyle Cream Blush — Riri", "KAYALI Vanilla | 28".
+ * Our catalog carries the multi-shade parent, so a subset match against one of
+ * those is an arbitrary shade pick, not a match.
+ */
+const VARIANT_SUFFIX = /\s+[—–|:]\s*(.+)$/;
 
 const UK_US = [
   [/\bcolour\b/g, "color"],
@@ -119,6 +155,16 @@ function normalizeTitle(raw, brandName) {
 function stem(token) {
   if (token.length < 5) return token;
   return token.replace(/(?:ing|ers|er|ed|es|s)$/, "");
+}
+
+/** The trailing shade/size designator, if the title carries one. */
+function variantOf(raw, brandName) {
+  const match = VARIANT_SUFFIX.exec(raw);
+  if (!match) return { present: false, tokens: new Set() };
+  return {
+    present: true,
+    tokens: tokenSet(normalizeTitle(match[1], brandName)),
+  };
 }
 
 const tokenSet = (s) =>
@@ -191,11 +237,23 @@ function isMatch(ours, theirs) {
   const shared = [...a].filter((t) => b.has(t));
   if (shared.length < 2) return false;
 
+  // A shade/size listing measured against our multi-shade parent product. Accept
+  // only when our own title names the same shade; when the designator is initials
+  // or punctuation that normalizes away ("— H.B.I.C."), there is nothing to verify
+  // against, and unverifiable is a skip.
+  if (theirs.variant.present && !ours.variant.present) {
+    if (theirs.variant.tokens.size === 0) return false;
+    for (const token of theirs.variant.tokens) if (!a.has(token)) return false;
+  }
+
   const extraOurs = [...a].filter((t) => !b.has(t));
   const extraTheirs = [...b].filter((t) => !a.has(t));
 
   if (extraOurs.length === 0 || extraTheirs.length === 0) {
     if (Math.max(extraOurs.length, extraTheirs.length) > 1) return false;
+    const extra = [...extraOurs, ...extraTheirs];
+    // "…Eau de Parfum" is not "…Eau de Parfum Sample"; a puff is not a Duo.
+    if (extra.some((t) => IDENTITY_WORDS.has(t))) return false;
   } else if (
     extraOurs.length !== 1 ||
     extraTheirs.length !== 1 ||
@@ -262,15 +320,75 @@ async function downloadImage(url) {
 
 /* -------------------------------------------------------------------- main */
 
+/**
+ * Re-judge an existing staged run against the current rules, offline.
+ *
+ * The matcher got stricter twice after runs had already been staged, so anything
+ * staged under the older rules has to be re-examined before it reaches the manifest.
+ * Each entry records the exact source title it matched, which is all the matcher
+ * needs — no refetch. Entries that no longer qualify have their image deleted and
+ * move to `skipped` with the reason.
+ */
+async function revalidate(brand) {
+  const path = join(STAGING_DIR, `${BRAND}.json`);
+  if (!existsSync(path)) {
+    console.log(`no staged run for ${BRAND}`);
+    return;
+  }
+  const catalog = JSON.parse(await readFile(CATALOG_PATH, "utf8"));
+  const bySlug = new Map(catalog.products.map((p) => [p.slug, p]));
+  const run = JSON.parse(await readFile(path, "utf8"));
+
+  const kept = [];
+  let pruned = 0;
+  for (const entry of run.matched ?? []) {
+    const sourceTitle = /matched "(.+)"\s*$/.exec(entry.notes ?? "")?.[1];
+    const product = bySlug.get(entry.slug);
+    if (!sourceTitle || !product) {
+      kept.push(entry); // nothing to re-judge against; leave it for a human
+      continue;
+    }
+    const ours = {
+      raw: product.nameEn,
+      norm: normalizeTitle(product.nameEn, brand.nameEn),
+      variant: variantOf(product.nameEn, brand.nameEn),
+      category: product.categorySlug,
+    };
+    const theirs = {
+      raw: sourceTitle,
+      norm: normalizeTitle(sourceTitle, brand.nameEn),
+      variant: variantOf(sourceTitle, brand.nameEn),
+      url: entry.sourcePage ?? "",
+    };
+    if (isMatch(ours, theirs)) {
+      kept.push(entry);
+      continue;
+    }
+    pruned += 1;
+    if (entry.path) await rm(join(repoRoot, "public", entry.path), { force: true });
+    (run.skipped ??= []).push({
+      slug: entry.slug,
+      reason: `revalidated: "${product.nameEn}" vs "${sourceTitle}" is no longer an unambiguous match`,
+    });
+    console.log(`  PRUNE ${product.nameEn}\n           <- ${sourceTitle}`);
+  }
+
+  run.matched = kept;
+  await writeFile(path, JSON.stringify(run, null, 2) + "\n");
+  console.log(`${BRAND}: kept ${kept.length}, pruned ${pruned}`);
+}
+
 async function main() {
   const catalog = JSON.parse(await readFile(CATALOG_PATH, "utf8"));
-  const manifest = JSON.parse(await readFile(MANIFEST_PATH, "utf8"));
   // The 28 K-beauty brands from supabase/seed.sql predate the import and aren't in
   // catalog.brands, but their products are — fall back to a name from the slug.
   const brand = catalog.brands.find((b) => b.slug === BRAND) ?? {
     slug: BRAND,
     nameEn: BRAND.replace(/-/g, " "),
   };
+  if (REVALIDATE) return revalidate(brand);
+
+  const manifest = JSON.parse(await readFile(MANIFEST_PATH, "utf8"));
 
   const wanted = catalog.products
     .filter((p) => p.brandSlug === BRAND)
@@ -289,6 +407,7 @@ async function main() {
   const indexed = theirs.map((p) => ({
     raw: p.title,
     norm: normalizeTitle(p.title, brand.nameEn),
+    variant: variantOf(p.title, brand.nameEn),
     url: `https://${DOMAIN}/products/${p.handle}`,
     image: p.images?.[0]?.src ?? null,
   }));
@@ -299,6 +418,7 @@ async function main() {
     const ours = {
       raw: product.nameEn,
       norm: normalizeTitle(product.nameEn, brand.nameEn),
+      variant: variantOf(product.nameEn, brand.nameEn),
       category: product.categorySlug,
     };
     const hits = indexed.filter((t) => t.image && isMatch(ours, t));

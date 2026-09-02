@@ -73,6 +73,7 @@ export default async function ShopPage({
           nameEn: b.nameEn,
           featured: b.featured,
           productCount: b.productCount,
+          logoPath: b.logoPath,
         }))}
         categories={categoryFacets}
         concerns={SKIN_CONCERNS.map((slug) => ({

@@ -209,6 +209,43 @@ export async function normalizePackshot(
   };
 }
 
+/** Same pipeline as normalizePackshot, but returns WebP bytes for direct Storage upload. */
+export async function normalizePackshotBuffer(
+  input,
+  { trim = false, margin = 0.08 } = {},
+) {
+  const src = await prepare(input, trim);
+  const m = trim ? margin : 0;
+  const box = {
+    width: Math.round(CANVAS.width * (1 - 2 * m)),
+    height: Math.round(CANVAS.height * (1 - 2 * m)),
+  };
+  const scale = Math.min(
+    box.width / src.width,
+    box.height / src.height,
+    MAX_UPSCALE,
+  );
+  const width = Math.max(1, Math.round(src.width * scale));
+  const height = Math.max(1, Math.round(src.height * scale));
+  const left = Math.floor((CANVAS.width - width) / 2);
+  const top = Math.floor((CANVAS.height - height) / 2);
+
+  const data = await sharp(src.data)
+    .resize(width, height, { fit: "fill", kernel: sharp.kernel.lanczos3 })
+    .flatten({ background: WHITE })
+    .extend({
+      top,
+      bottom: CANVAS.height - height - top,
+      left,
+      right: CANVAS.width - width - left,
+      background: WHITE,
+    })
+    .webp({ quality: WEBP_QUALITY })
+    .toBuffer();
+
+  return { data, width: CANVAS.width, height: CANVAS.height };
+}
+
 async function planRawDir(rawDir, outDir) {
   let entries;
   try {

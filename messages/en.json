@@ -132,7 +132,7 @@
     "presetUnder": "Under {amount}",
     "presetOver": "Over {amount}",
     "noBrandMatches": "No brand matches that search",
-    "moreBrands": "{count, plural, =0 {} one {# more brand — search to find it} other {# more brands — search to find one}}"
+    "moreBrands": "{count, plural, =0 {} one {# more below} other {# more below}}"
   },
   "brandsPage": {
     "title": "All brands",

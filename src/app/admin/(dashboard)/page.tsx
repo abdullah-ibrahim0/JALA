@@ -37,28 +37,38 @@ export default async function AdminHomePage() {
     <div className="mx-auto flex max-w-6xl flex-col gap-6">
       <h1 className="text-2xl font-bold">{t("dashboard.title")}</h1>
 
+      {/*
+        Values are pinned to the bottom of each tile. On a 390px phone
+        "Awaiting payment check" wraps to two lines and its neighbour doesn't, so a
+        top-aligned number sat a line lower than the one beside it. The type also
+        steps down on mobile: LE 125,400 at text-3xl overflows a half-width tile.
+      */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {tiles.map((tile) => {
           const body = (
             <>
-              <p className="text-sm text-muted-foreground">{tile.label}</p>
+              <p className="text-xs text-muted-foreground sm:text-sm">
+                {tile.label}
+              </p>
               <p
-                className={`price mt-1 text-3xl font-bold ${tile.accent ? "text-magenta" : ""}`}
+                className={`price mt-2 truncate text-2xl font-bold sm:text-3xl ${tile.accent ? "text-magenta" : ""}`}
               >
                 {tile.value}
               </p>
             </>
           );
+          const shell =
+            "flex min-w-0 flex-col justify-between rounded-2xl bg-card p-4 shadow-sm";
           return tile.href ? (
             <Link
               key={tile.label}
               href={tile.href}
-              className="rounded-2xl bg-card p-4 shadow-sm transition-shadow hover:shadow-md"
+              className={`${shell} transition-shadow hover:shadow-md`}
             >
               {body}
             </Link>
           ) : (
-            <div key={tile.label} className="rounded-2xl bg-card p-4 shadow-sm">
+            <div key={tile.label} className={shell}>
               {body}
             </div>
           );
@@ -98,7 +108,7 @@ export default async function AdminHomePage() {
                         {formatDate(o.createdAt, locale)}
                       </p>
                     </div>
-                    <div className="text-end">
+                    <div className="shrink-0 text-end">
                       <p className="price text-sm font-semibold">
                         {formatPrice(o.totalEgp)}
                       </p>
@@ -137,7 +147,7 @@ export default async function AdminHomePage() {
                     </p>
                   </div>
                   <span
-                    className={`price rounded-full px-2.5 py-1 text-xs font-bold ${v.stockQty === 0 ? "bg-destructive/10 text-destructive" : "bg-warning/10 text-warning"}`}
+                    className={`price shrink-0 rounded-full px-2.5 py-1 text-xs font-bold ${v.stockQty === 0 ? "bg-destructive/10 text-destructive" : "bg-warning/10 text-warning"}`}
                   >
                     {v.stockQty}
                   </span>

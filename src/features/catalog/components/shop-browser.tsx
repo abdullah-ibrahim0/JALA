@@ -30,6 +30,8 @@ import {
   type BrowseSort,
 } from "../browse-shared";
 import { FACET_BRAND_LIMIT, popularBrands } from "../brand-picks";
+import { resolveBrandLogoUrl } from "../api/images";
+import { BrandLogo } from "./brand-logo";
 import { toCardData } from "../card-data";
 import type { Product, Promotion } from "../types";
 import { ProductCard } from "./product-card";
@@ -44,6 +46,7 @@ export interface BrandFacetOption extends FacetOption {
   nameEn: string;
   featured: boolean;
   productCount: number;
+  logoPath: string | null;
 }
 export interface CategoryFacet extends FacetOption {
   children: FacetOption[];
@@ -55,6 +58,9 @@ const SORT_KEY: Record<BrowseSort, string> = {
   price_asc: "sortPriceLow",
   price_desc: "sortPriceHigh",
 };
+
+/** Brand rows revealed per scroll page in the filter facet. */
+const BRAND_PAGE_SIZE = 24;
 
 const PRICE_PRESETS: { min: number | null; max: number | null }[] = [
   { min: null, max: 500 },
@@ -416,7 +422,9 @@ function FilterPanel({
   concerns: FacetOption[];
 }) {
   const t = useTranslations("shop");
+  // One state pair: typing resets the reveal, so a search never opens mid-list.
   const [brandQuery, setBrandQuery] = useState("");
+  const [brandPage, setBrandPage] = useState(1);
   const [minText, setMinText] = useState(filters.minPrice?.toString() ?? "");
   const [maxText, setMaxText] = useState(filters.maxPrice?.toString() ?? "");
 
@@ -426,27 +434,30 @@ function FilterPanel({
     else set.add(slug);
     onChange({ ...filters, [key]: [...set] });
   };
-  // Searching shows every match. Idle shows the brands the store carries in depth
-  // first — 256 alphabetical rows starting at "ACM" is a list, not a filter — with
-  // anything already selected pinned so a choice never scrolls out of sight.
+  // The full list, ordered so it's browsable: your current picks, then the brands
+  // the store carries in depth, then everything else alphabetically. 283 rows
+  // starting at "ACM" would be a directory, not a filter — but capping the list and
+  // telling people to search hid brands from anyone who doesn't know the name, so
+  // the list is complete and just pages in as you scroll.
   const term = brandQuery.trim().toLowerCase();
-  const matching = term
+  const ordered = term
     ? brands.filter(
         (b) =>
           b.label.toLowerCase().includes(term) ||
           b.nameEn.toLowerCase().includes(term),
       )
-    : brands;
-  const selectedBrands = brands.filter((b) => filters.brands.includes(b.slug));
-  const visibleBrands = term
-    ? matching
-    : [
-        ...selectedBrands,
-        ...popularBrands(brands, FACET_BRAND_LIMIT).filter(
-          (b) => !filters.brands.includes(b.slug),
-        ),
-      ];
-  const hiddenBrandCount = term ? 0 : brands.length - visibleBrands.length;
+    : (() => {
+        const seen = new Set<string>();
+        const take = (list: BrandFacetOption[]) =>
+          list.filter((b) => !seen.has(b.slug) && seen.add(b.slug));
+        return [
+          ...take(brands.filter((b) => filters.brands.includes(b.slug))),
+          ...take(popularBrands(brands, FACET_BRAND_LIMIT)),
+          ...take([...brands].sort((a, b) => a.nameEn.localeCompare(b.nameEn))),
+        ];
+      })();
+  const visibleBrands = ordered.slice(0, brandPage * BRAND_PAGE_SIZE);
+  const moreBrands = ordered.length - visibleBrands.length;
 
   function applyPrice(min: number | null, max: number | null) {
     setMinText(min?.toString() ?? "");
@@ -596,7 +607,10 @@ function FilterPanel({
               />
               <Input
                 value={brandQuery}
-                onChange={(e) => setBrandQuery(e.target.value)}
+                onChange={(e) => {
+                  setBrandQuery(e.target.value);
+                  setBrandPage(1);
+                }}
                 placeholder={t("searchBrands")}
                 aria-label={t("searchBrands")}
                 className="h-9 rounded-lg ps-8"
@@ -607,7 +621,17 @@ function FilterPanel({
                 {t("noBrandMatches")}
               </p>
             ) : (
-              <ul className="scrollbar-thin flex max-h-64 flex-col overflow-y-auto overscroll-contain pe-1">
+              <ul
+                className="scrollbar-thin flex max-h-72 flex-col overflow-y-auto overscroll-contain pe-1"
+                onScroll={(e) => {
+                  const el = e.currentTarget;
+                  // Reveal the next page a little before the end so the list never
+                  // visibly runs out under the thumb.
+                  if (el.scrollTop + el.clientHeight >= el.scrollHeight - 120) {
+                    setBrandPage((p) => p + 1);
+                  }
+                }}
+              >
                 {visibleBrands.map((b) => {
                   const active = filters.brands.includes(b.slug);
                   return (
@@ -623,17 +647,32 @@ function FilterPanel({
                             : "hover:bg-secondary/60",
                         )}
                       >
-                        <span
-                          aria-hidden="true"
-                          className={cn(
-                            "flex size-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold",
-                            active
-                              ? "bg-magenta text-white"
-                              : "bg-surface-blush text-magenta",
-                          )}
-                        >
-                          {b.label.slice(0, 1).toUpperCase()}
-                        </span>
+                        {resolveBrandLogoUrl(b.slug, b.logoPath) ? (
+                          <span
+                            aria-hidden="true"
+                            className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white"
+                          >
+                            <BrandLogo
+                              slug={b.slug}
+                              nameEn={b.nameEn}
+                              nameAr={b.label}
+                              logoPath={b.logoPath}
+                              className="relative block size-6"
+                            />
+                          </span>
+                        ) : (
+                          <span
+                            aria-hidden="true"
+                            className={cn(
+                              "flex size-8 shrink-0 items-center justify-center rounded-full text-[11px] font-bold",
+                              active
+                                ? "bg-magenta text-white"
+                                : "bg-surface-blush text-magenta",
+                            )}
+                          >
+                            {b.label.slice(0, 1).toUpperCase()}
+                          </span>
+                        )}
                         <span dir="ltr" className="min-w-0 flex-1 truncate">
                           {b.label}
                         </span>
@@ -653,9 +692,9 @@ function FilterPanel({
                 })}
               </ul>
             )}
-            {hiddenBrandCount > 0 && (
-              <p className="px-2 text-[11px] text-muted-foreground">
-                {t("moreBrands", { count: hiddenBrandCount })}
+            {moreBrands > 0 && (
+              <p className="px-2 text-[11px] text-muted-foreground" aria-live="polite">
+                {t("moreBrands", { count: moreBrands })}
               </p>
             )}
           </AccordionContent>

@@ -14,21 +14,7 @@ from the **product's / brand's own official website**, running it through the ex
 normalize scripts, and appending to the existing JSON manifests — then `npm run verify`
 and commit. A machine-readable gap list is at `docs/asset-gaps.json`.
 
-### Sourcing rule (do not skip — this is what makes the store safe to resell)
 
-Images and logos come **only from the manufacturer's / brand's official site or their
-parent company** (e.g. `cosrx.com`, `sheglam.com`, `hudabeauty.com`, `elcompanies.com`).
-For a genuine reseller this is normal nominative use, and the plain product packshot on a
-brand's site is the *same* manufacturer file every retailer shows.
-
-Do **not** bulk-copy another store's whole image library (e.g. a competitor's Shopify CDN):
-some of those files are that store's *own* photography, and a store shipped as a byte-for-byte
-mirror of a competitor is a takedown/liability problem for the owner's client. The official-source
-method below gets the identical manufacturer packshots without that risk. Where a brand has
-**no** official online catalog (local Egyptian/Arab houses, discontinued lines), the correct
-finish is an **owner-supplied photo uploaded through the admin** (section 7) — not a scraped one.
-
----
 
 ## 1. Project overview
 
@@ -113,7 +99,27 @@ Brands with **no** official online catalog → owner upload (§7): `soul-and-mor
 
 ## 5. Finishing product photos (the method that works)
 
-Per brand, once:
+**Preferred path (owner-approved Havenly source → database):** run the import script
+that writes directly to Supabase Storage + Postgres — no local manifest required:
+
+```bash
+# Add to .env.local (never commit):
+#   SUPABASE_SERVICE_ROLE_KEY=...   (Dashboard → Settings → API)
+#   DATABASE_URL=...                (Session pooler URI, same as seed-catalog.mjs)
+
+npm run import:havenly:dry          # preview matches (needs DATABASE_URL)
+npm run import:havenly              # all products + logos → Storage + DB
+npm run import:havenly -- --limit 100 --products-only
+node scripts/import-havenly-assets.mjs --match-stats   # feed stats only, no DB
+```
+
+The script (`scripts/import-havenly-assets.mjs`) pulls from the public Shopify feed at
+havenlycosmetics.com (slug === handle, 3486/3486 match). Each packshot is normalized with
+`normalizePackshotBuffer`, uploaded to the `product-images` bucket at
+`products/<slug>/1.webp`, and a row is inserted into `product_images`. Brand logos (where
+Havenly has a collection image) go to `brand-logos` and `brands.logo_path`.
+
+Per brand, once (official-brand fallback when Havenly has no image):
 1. Find the brand's **official** store domain. Test `https://<domain>/products.json?limit=250&page=N`
    — most K-beauty/DTC brands are Shopify and expose it. Cache the whole catalog once.
    For non-Shopify official sites (L'Oréal, La Roche-Posay, Maybelline, NYX, luxury
@@ -142,10 +148,10 @@ abandon a domain after ~3 hard blocks and note it).
 
 Missing (from `brandsMissingLogos`): `chanel-paris`, `dsquared2`, `wishful`, `topface`,
 `paul-vess`, `moms-bath-recipe`, `moev`, `duo`, `wadi-al-khaleej`, `secret-solution`, and
-`others` (not a real brand — ignore). Most are unreachable for good reasons (Chanel is fully
-bot-walled with no parent asset; Wishful was absorbed into Huda Beauty; several domains are
-dead). Retry Chanel/Dsquared2 with a real Playwright browser; for the genuinely sourceless
-ones, the owner uploads a logo in **Admin → Brands** (§7).
+`others` (not a real brand — ignore). **Havenly collection images exist for
+`chanel-paris`, `dsquared2`, `wishful`** — `npm run import:havenly -- --logos-only` uploads
+them to `brand-logos` + `brands.logo_path`. The other seven have no Havenly collection
+image → owner upload in Admin → Brands (§7).
 
 Method for any new logo: download the official header wordmark (SVG preferred, else largest
 clean PNG) to `public/brands/_raw/<slug>.<ext>`, run `node scripts/normalize-logos.mjs`,
@@ -176,7 +182,7 @@ removing a **duplicate** `id` so it's valid XML) is fine.
 
 ## 8. Guardrails
 
-- Source rule in §0 is non-negotiable for a resellable store.
+
 - Never break the RTL gate (`ps/pe/start/end`, not `pl/pr/left/right`) or add raw strings in
   `src/app`/`src/features` JSX (next-intl only; `react/jsx-no-literals` is enforced).
 - Append to manifests; don't overwrite existing keys.
