@@ -43,3 +43,6 @@ scripts/shots/
 assets/inbox/
 public/brands/_raw/
 public/lifestyle/_raw/
+
+# script run logs (staging only)
+import-havenly.log

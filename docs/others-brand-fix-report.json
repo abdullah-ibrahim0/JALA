@@ -1,0 +1,460 @@
+{
+  "generatedAt": "2026-09-02T16:25:28.424Z",
+  "apply": true,
+  "addedBrands": [],
+  "moves": [
+    {
+      "slug": "theyre-real-lengthening-mascara",
+      "nameEn": "They're Real! Lengthening Mascara",
+      "from": "others",
+      "brandSlug": "benefit-cosmetics",
+      "brandName": "Benefit Cosmetics",
+      "reason": "manual map",
+      "shortDescEn": "Benefit Cosmetics's brow essential for natural-looking definition that lasts.",
+      "shortDescAr": "حواجب مرتبة وطبيعية مع Benefit Cosmetics — تحديد يدوم."
+    },
+    {
+      "slug": "makeup-revolution-bright-light-highlighter",
+      "nameEn": "Makeup Revolution Bright Light Highlighter",
+      "from": "others",
+      "brandSlug": "revolution",
+      "brandName": "Revolution",
+      "reason": "manual map",
+      "shortDescEn": "A blush from Revolution for a natural flush that blends in seconds.",
+      "shortDescAr": "بلاشر من Revolution لتوهج طبيعي يندمج في ثوانٍ."
+    },
+    {
+      "slug": "axis-y-complete-no-stress-physical-sunscreen-spf50-pa",
+      "nameEn": "[AXIS-Y] Complete No-Stress Physical Sunscreen (SPF50+/PA++++)",
+      "from": "others",
+      "brandSlug": "axis-y",
+      "brandName": "axis-y",
+      "reason": "manual map",
+      "shortDescEn": "Daily sun protection from Axis-y — comfortable under makeup, no white cast drama.",
+      "shortDescAr": "واقي شمس يومي من Axis-y — مريح تحت المكياج وملمسه خفيف."
+    },
+    {
+      "slug": "the-retinol-0-5-oil-20ml",
+      "nameEn": "The Retinol 0.5 Oil",
+      "from": "others",
+      "brandSlug": "the-ordinary",
+      "brandName": "The Ordinary",
+      "reason": "manual map",
+      "shortDescEn": "The Ordinary's set bundles complementary products in one box.",
+      "shortDescAr": "سِت من The Ordinary يجمع منتجات متكاملة في علبة واحدة."
+    },
+    {
+      "slug": "the-green-bundle",
+      "nameEn": "THE GREEN BUNDLE",
+      "from": "others",
+      "brandSlug": "the-ordinary",
+      "brandName": "The Ordinary",
+      "reason": "manual map",
+      "shortDescEn": "A treatment mask from The Ordinary for a focused boost whenever your skin needs it.",
+      "shortDescAr": "ماسك علاجي من The Ordinary لدفعة مركزة وقت ما بشرتك تحتاجها."
+    },
+    {
+      "slug": "liquid-lip-fix",
+      "nameEn": "Mo Liquid Lip Fix",
+      "from": "others",
+      "brandSlug": "mo-barcelona",
+      "brandName": "MO BARCELONA",
+      "reason": "manual map",
+      "shortDescEn": "MO BARCELONA's lip colour glides on smoothly and stays comfortable.",
+      "shortDescAr": "أحمر شفاه من MO BARCELONA ينزلق بنعومة ويفضل مريح."
+    },
+    {
+      "slug": "retro-matte-lipstick",
+      "nameEn": "Mo Retro Matte Lipstick",
+      "from": "others",
+      "brandSlug": "mo-barcelona",
+      "brandName": "MO BARCELONA",
+      "reason": "manual map",
+      "shortDescEn": "MO BARCELONA's lip colour glides on smoothly and stays comfortable.",
+      "shortDescAr": "أحمر شفاه من MO BARCELONA ينزلق بنعومة ويفضل مريح."
+    },
+    {
+      "slug": "haus-labs-by-lady-gaga-color-fuse-blush",
+      "nameEn": "Haus Labs by Lady Gaga Color Fuse Blush",
+      "from": "others",
+      "brandSlug": "haus-labs",
+      "brandName": "Haus Labs",
+      "reason": "manual map",
+      "shortDescEn": "Haus Labs's moisturizer — the step that seals your routine and keeps skin balanced.",
+      "shortDescAr": "مرطب من Haus Labs — الخطوة اللي تقفل روتينك وتحافظ على توازن البشرة."
+    },
+    {
+      "slug": "loreal-paris-true-match-nude-plumping-tinted-serum",
+      "nameEn": "Loreal Paris True Match Nude Plumping Tinted Serum",
+      "from": "others",
+      "brandSlug": "lore-al-paris",
+      "brandName": "L'Oréal Paris",
+      "reason": "manual map",
+      "shortDescEn": "A lightweight serum from L'Oréal Paris — concentrated care that absorbs fast and layers easily under moisturizer.",
+      "shortDescAr": "سيروم خفيف من L'Oréal Paris بتركيز عالٍ من المكونات الفعالة لروتينك اليومي."
+    },
+    {
+      "slug": "kiko-lip-volume",
+      "nameEn": "KIKO Lip Volume",
+      "from": "others",
+      "brandSlug": "kiko",
+      "brandName": "Kiko",
+      "reason": "manual map",
+      "shortDescEn": "Kiko's nail essential for a clean, salon-style finish at home.",
+      "shortDescAr": "أساسي للأظافر من Kiko لنتيجة أنيقة في البيت."
+    },
+    {
+      "slug": "charlotte-tillbury-flawless-filter",
+      "nameEn": "Charlotte Tillbury HOLLYWOOD FLAWLESS FILTER (Mini Size)",
+      "from": "others",
+      "brandSlug": "charlotte-tilbury",
+      "brandName": "Charlotte Tilbury",
+      "reason": "manual map",
+      "shortDescEn": "A complexion base from Charlotte Tilbury — even coverage that layers without caking.",
+      "shortDescAr": "أساس من Charlotte Tilbury يوحّد لون البشرة بتغطية طبيعية من غير تكتل."
+    },
+    {
+      "slug": "champagne-toast-fine-fragrance-mist-236ml",
+      "nameEn": "Bath & Body Works Champagne Toast Fine Fragrance Mist 236 ml",
+      "from": "others",
+      "brandSlug": "bath-body-works",
+      "brandName": "Bath & Body Works",
+      "reason": "manual map",
+      "shortDescEn": "Bath & Body Works's mist layers a soft scent that never feels heavy.",
+      "shortDescAr": "ميست من Bath & Body Works بعطر ناعم غير ثقيل."
+    },
+    {
+      "slug": "lancome-idole-mini-set-eau-de-parfum-5ml-lash-idole-mascara-2-5ml",
+      "nameEn": "Lancôme Idôle Mini Set (Eau de Parfum 5ml + Lash Idôle Mascara 2.5ml)",
+      "from": "others",
+      "brandSlug": "lanco-me",
+      "brandName": "Lancôme",
+      "reason": "manual map",
+      "shortDescEn": "A fragrance from Lancôme that lingers — a scent you notice and remember.",
+      "shortDescAr": "عطر مميز من Lancôme — رائحة تلفت الانتباه وتفضل معاكي."
+    },
+    {
+      "slug": "eucerin-roughness-relief-body-lotion-unscented-body-lotion",
+      "nameEn": "Eucerin Roughness Relief Body Lotion, Unscented Body Lotion",
+      "from": "others",
+      "brandSlug": "eucerin",
+      "brandName": "Eucerin",
+      "reason": "manual map",
+      "shortDescEn": "A body moisturizer from Eucerin that keeps rough, dry skin soft without a greasy film.",
+      "shortDescAr": "مرطب جسم من Eucerin يسيب البشرة الخشنة ناعمة من غير ملمس دهني."
+    },
+    {
+      "slug": "laroche-uvmune-400-tinted-fluid-spf50",
+      "nameEn": "LaRoche uvmune 400 tinted fluid spf50+",
+      "from": "others",
+      "brandSlug": "la-roche-posay",
+      "brandName": "La Roche-Posay",
+      "reason": "manual map",
+      "shortDescEn": "La Roche-Posay's sunscreen for everyday wear: light texture, serious protection.",
+      "shortDescAr": "حماية يومية من الشمس من La Roche-Posay بقوام خفيف يناسب الاستخدام كل يوم."
+    },
+    {
+      "slug": "revolution-reloaded-palette-iconic-3-0",
+      "nameEn": "Makeup Revolution Reloaded Palette Iconic 3.0",
+      "from": "others",
+      "brandSlug": "revolution",
+      "brandName": "Revolution",
+      "reason": "manual map",
+      "shortDescEn": "A blush from Revolution for a natural flush that blends in seconds.",
+      "shortDescAr": "بلاشر من Revolution لتوهج طبيعي يندمج في ثوانٍ."
+    },
+    {
+      "slug": "makeup-revolution-reloaded-palette-fundamental",
+      "nameEn": "Makeup Revolution Reloaded Palette Fundamental",
+      "from": "others",
+      "brandSlug": "revolution",
+      "brandName": "Revolution",
+      "reason": "manual map",
+      "shortDescEn": "A blush from Revolution for a natural flush that blends in seconds.",
+      "shortDescAr": "بلاشر من Revolution لتوهج طبيعي يندمج في ثوانٍ."
+    },
+    {
+      "slug": "makeup-revolution-reloaded-provocative",
+      "nameEn": "Makeup Revolution Reloaded Provocative",
+      "from": "others",
+      "brandSlug": "revolution",
+      "brandName": "Revolution",
+      "reason": "manual map",
+      "shortDescEn": "A blush from Revolution for a natural flush that blends in seconds.",
+      "shortDescAr": "بلاشر من Revolution لتوهج طبيعي يندمج في ثوانٍ."
+    },
+    {
+      "slug": "embryolisse-lait-creme-concentre-daily-face-and-body-cream",
+      "nameEn": "EMBRYOLISSE Lait-Crème Concentré - Daily Face and Body Cream",
+      "from": "others",
+      "brandSlug": "embryolisse",
+      "brandName": "Embryolisse",
+      "reason": "manual map",
+      "shortDescEn": "A daily face-and-body cream from Embryolisse that hydrates and softens in one step.",
+      "shortDescAr": "كريم يومي للوجه والجسم من Embryolisse يرطب وينعّم في خطوة واحدة."
+    },
+    {
+      "slug": "the-prisme-libre-blush-perfecto-mini-lip-balm-kit-o-set",
+      "nameEn": "Givenchy Le Look Perfecto (The Prisme Libre Blush & Perfecto Mini Lip Balm)",
+      "from": "others",
+      "brandSlug": "givenchy",
+      "brandName": "Givenchy",
+      "reason": "manual map",
+      "shortDescEn": "A set from Givenchy — the pieces are chosen to work together (details per item inside).",
+      "shortDescAr": "مجموعة من Givenchy — القطع مختارة لتكمل بعضها."
+    },
+    {
+      "slug": "manuka-shea-moisture",
+      "nameEn": "manuka shea moisture Honey and Yogurt Hydrate",
+      "from": "others",
+      "brandSlug": "sheamoisture",
+      "brandName": "SheaMoisture",
+      "reason": "manual map",
+      "shortDescEn": "A honey-and-yogurt body moisturizer from SheaMoisture that keeps skin soft without a greasy film.",
+      "shortDescAr": "مرطب جسم بالعسل والزبادي من SheaMoisture يسيب البشرة ناعمة من غير ملمس دهني."
+    },
+    {
+      "slug": "sheamoisture-jamaican-black-castor",
+      "nameEn": "SheaMoistureJamaican Black Castor Oil Strengthen, Restore Treatment Masque",
+      "from": "others",
+      "brandSlug": "sheamoisture",
+      "brandName": "SheaMoisture",
+      "reason": "manual map",
+      "shortDescEn": "A treatment masque from SheaMoisture with Jamaican black castor oil — deep weekly care for softer, stronger-looking hair.",
+      "shortDescAr": "ماسك علاجي من SheaMoisture بزيت الخروع الأسود الجامايكي — عناية عميقة أسبوعية لشعر أنعم وأقوى."
+    },
+    {
+      "slug": "badgal-bounce-fuller-fluffier-volumizing-mascara",
+      "nameEn": "BADgal Bounce FULLER volumizing mascara",
+      "from": "others",
+      "brandSlug": "benefit-cosmetics",
+      "brandName": "Benefit Cosmetics",
+      "reason": "manual map",
+      "shortDescEn": "Benefit Cosmetics's brow essential for natural-looking definition that lasts.",
+      "shortDescAr": "حواجب مرتبة وطبيعية مع Benefit Cosmetics — تحديد يدوم."
+    },
+    {
+      "slug": "vanilla-28-all-over-body-spray",
+      "nameEn": "Vanilla | 28 All Over Body Spray",
+      "from": "others",
+      "brandSlug": "kayali",
+      "brandName": "KAYALI",
+      "reason": "manual map",
+      "shortDescEn": "A signature scent from KAYALI with clear presence and lasting sillage.",
+      "shortDescAr": "عطر من KAYALI بحضور واضح وثبات وفوحان يدوم."
+    },
+    {
+      "slug": "make-up-for-ever-artist-color-pencil-magic-minis-set",
+      "nameEn": "Makeup Forever Artist Color Pencil Magic Minis Set ( sold separately )",
+      "from": "others",
+      "brandSlug": "make-up-for-ever",
+      "brandName": "MAKE UP FOR EVER",
+      "reason": "manual map",
+      "shortDescEn": "A palette from MAKE UP FOR EVER — coordinated shades that work together in one place.",
+      "shortDescAr": "باليتة من MAKE UP FOR EVER — درجات متناسقة تكمل بعضها في مكان واحد."
+    },
+    {
+      "slug": "centella-tone-brightening-boosting-toner",
+      "nameEn": "Centella Tone Brightening Boosting Toner",
+      "from": "others",
+      "brandSlug": "skin1004",
+      "brandName": "skin1004",
+      "reason": "manual map",
+      "shortDescEn": "Skin1004's toner pads for a quick prep step: swipe after cleansing to smooth and refresh.",
+      "shortDescAr": "بادات من Skin1004 تمسحيها بعد التنظيف لتنعيم البشرة وتحضيرها لباقي الروتين."
+    },
+    {
+      "slug": "charlottes-magic-serum-crystal-elixir",
+      "nameEn": "Charlotte's Magic Serum Crystal Elixir",
+      "from": "others",
+      "brandSlug": "charlotte-tilbury",
+      "brandName": "Charlotte Tilbury",
+      "reason": "manual map",
+      "shortDescEn": "Charlotte Tilbury's serum — fast-absorbing and layered easily under moisturizer, day or night.",
+      "shortDescAr": "سيروم من Charlotte Tilbury سريع الامتصاص ويوضع بسهولة تحت المرطب صباحًا أو مساءً."
+    },
+    {
+      "slug": "make-up-for-ever-primer-pore-minimizer",
+      "nameEn": "MAKE UP FOR EVER PRIMER PORE MINIMIZER",
+      "from": "others",
+      "brandSlug": "make-up-for-ever",
+      "brandName": "MAKE UP FOR EVER",
+      "reason": "manual map",
+      "shortDescEn": "MAKE UP FOR EVER's mist gives a quick hit of hydration any time of day.",
+      "shortDescAr": "ميست من MAKE UP FOR EVER لدفعة ترطيب سريعة في أي وقت."
+    },
+    {
+      "slug": "olehenriksen-pout-preserve-hydrating-peptide-lip-treatment",
+      "nameEn": "OLEHENRIKSEN Pout Preserve Hydrating Peptide Lip Treatment",
+      "from": "others",
+      "brandSlug": "ole-henriksen",
+      "brandName": "Ole Henriksen",
+      "reason": "manual map",
+      "shortDescEn": "Ole Henriksen's hair treatment — focused care for scalp and strands.",
+      "shortDescAr": "تريتمنت من Ole Henriksen — عناية مركزة للفروة والشعر."
+    },
+    {
+      "slug": "tatcha-the-silk-serum",
+      "nameEn": "Tatcha The Silk Serum",
+      "from": "others",
+      "brandSlug": "tatcha",
+      "brandName": "Tatcha",
+      "reason": "manual map",
+      "shortDescEn": "A silky serum from Tatcha that absorbs fast and layers easily under moisturizer, day or night.",
+      "shortDescAr": "سيروم حريري من Tatcha سريع الامتصاص ويتحط بسهولة تحت المرطب صباحًا أو مساءً."
+    },
+    {
+      "slug": "acure-brightening-facial-scrub",
+      "nameEn": "ACURE Brightening Facial Scrub",
+      "from": "others",
+      "brandSlug": "acure",
+      "brandName": "ACURE",
+      "reason": "manual map",
+      "shortDescEn": "A gentle facial scrub from ACURE that polishes away dull surface skin and leaves texture smoother.",
+      "shortDescAr": "مقشر للوجه من ACURE يشيل الطبقة الباهتة برفق ويسيب البشرة أنعم ملمسًا."
+    },
+    {
+      "slug": "bobbi-brown-vitamin-enriched-face-base",
+      "nameEn": "Bobbi Brown Vitamin Enriched Face Base",
+      "from": "others",
+      "brandSlug": "bobbi-brown",
+      "brandName": "Bobbi Brown",
+      "reason": "manual map",
+      "shortDescEn": "A rich moisturizer-and-primer in one from Bobbi Brown that hydrates and preps skin so makeup sits smoothly.",
+      "shortDescAr": "مرطب وبرايمر في منتج واحد من Bobbi Brown يرطب البشرة ويجهّزها عشان المكياج يمشي عليها بسلاسة."
+    },
+    {
+      "slug": "ariana-grande-ari-eau-de-parfum-spray",
+      "nameEn": "Ariana Grande Ari Eau de Parfum Spray",
+      "from": "others",
+      "brandSlug": "ariana-grande",
+      "brandName": "Ariana Grande",
+      "reason": "manual map",
+      "shortDescEn": "An eau de parfum from Ariana Grande — a sweet floral-fruity spray with a soft, lasting trail.",
+      "shortDescAr": "او دو بارفان من Ariana Grande — رشة زهرية فاكهية حلوة بأثر ناعم وثابت."
+    },
+    {
+      "slug": "tower-28-shineon-lip-jelly",
+      "nameEn": "Tower 28 ShineOn Lip Jelly",
+      "from": "others",
+      "brandSlug": "tower28",
+      "brandName": "Tower28",
+      "reason": "manual map",
+      "shortDescEn": "A set from Tower28 — the pieces are chosen to work together (details per item inside).",
+      "shortDescAr": "مجموعة من Tower28 — القطع مختارة لتكمل بعضها."
+    },
+    {
+      "slug": "mielle-organics-rosemary-mint-strengthening-hair-masque",
+      "nameEn": "Mielle Organics Rosemary Mint Strengthening Hair Masque",
+      "from": "others",
+      "brandSlug": "mielle",
+      "brandName": "Mielle",
+      "reason": "manual map",
+      "shortDescEn": "Mielle's hair treatment — focused care for scalp and strands.",
+      "shortDescAr": "تريتمنت من Mielle — عناية مركزة للفروة والشعر."
+    },
+    {
+      "slug": "delicia-drench™-body-butter",
+      "nameEn": "DELÍCIA DRENCH™ BODY BUTTER",
+      "from": "others",
+      "brandSlug": "sol-de-janeiro",
+      "brandName": "Sol de Janeiro",
+      "reason": "manual map",
+      "shortDescEn": "Sol de Janeiro's body oil for glow and softness after every shower.",
+      "shortDescAr": "زيت جسم من Sol de Janeiro للمعان ونعومة بعد كل استحمام."
+    },
+    {
+      "slug": "fenty-killawatt-freestyle-highlighter-wattabrat",
+      "nameEn": "Fenty Killawatt Freestyle Highlighter Wattabrat",
+      "from": "others",
+      "brandSlug": "fenty-beauty",
+      "brandName": "Fenty Beauty",
+      "reason": "manual map",
+      "shortDescEn": "Fenty Beauty's blush — buildable colour that wakes the whole face up.",
+      "shortDescAr": "بلاشر من Fenty Beauty بلون قابل للبناء يفتّح الوجه كله."
+    },
+    {
+      "slug": "milk-lip-cheek-cream-blush-stick-lip-color",
+      "nameEn": "Milk Lip + Cheek Cream Blush Stick & Lip Color",
+      "from": "others",
+      "brandSlug": "milk",
+      "brandName": "Milk",
+      "reason": "manual map",
+      "shortDescEn": "Milk's lip treatment — daily softness for dry or chapped lips.",
+      "shortDescAr": "ترطيب شفاه من Milk — نعومة يومية للشفاه الجافة أو المتشققة."
+    }
+  ],
+  "unbranded": [
+    {
+      "slug": "cute-bow-quilted-makeup-bag",
+      "nameEn": "Cute Bow Quilted Makeup Bag",
+      "reason": "no brand owner — bundle or accessory",
+      "shortDescEn": "A quilted makeup bag with a bow — simple, practical, keeps your essentials in one place.",
+      "shortDescAr": "شنطة مكياج مبطّنة بفيونكة — بسيطة وعملية وتلمّ أساسياتك في مكان واحد."
+    },
+    {
+      "slug": "glow-and-grip-bundle-1st-edition",
+      "nameEn": "GLOW AND GRIP BUNDLE 1ST EDITION",
+      "reason": "no brand owner — bundle or accessory",
+      "shortDescEn": "A curated bundle — the pieces are picked to work together (details per item inside).",
+      "shortDescAr": "باقة مختارة — القطع متكاملة مع بعضها (تفاصيل كل قطعة جوّه)."
+    },
+    {
+      "slug": "pocket-glow-mini-bundle",
+      "nameEn": "POCKET GLOW MINI BUNDLE",
+      "reason": "no brand owner — bundle or accessory",
+      "shortDescEn": "A pocket-size bundle — a full look in minis you can carry anywhere.",
+      "shortDescAr": "باقة بحجم الجيب — لوك كامل بأحجام ميني تنفع تتنقل معاكي في أي مكان."
+    },
+    {
+      "slug": "k-beauty-glow-minis-bundle",
+      "nameEn": "K-BEAUTY GLOW MINIS bundle",
+      "reason": "no brand owner — bundle or accessory",
+      "shortDescEn": "A bundle of complementary K-beauty minis in one box.",
+      "shortDescAr": "باقة تجمع منتجات كيّه بيوتي متكاملة بأحجام ميني في علبة واحدة."
+    },
+    {
+      "slug": "glow-and-gripe-bundle-shimmer-edition",
+      "nameEn": "GLOW AND GRIP BUNDLE SHIMMER EDITION",
+      "reason": "no brand owner — bundle or accessory",
+      "shortDescEn": "A curated bundle — the pieces are picked to work together (details per item inside).",
+      "shortDescAr": "باقة مختارة — القطع متكاملة مع بعضها (تفاصيل كل قطعة جوّه)."
+    },
+    {
+      "slug": "the-youth-system™-6-piece-minis-kit",
+      "nameEn": "The Youth System™ 6-Piece Minis Kit",
+      "reason": "no brand owner — bundle or accessory",
+      "shortDescEn": "A six-piece minis kit — a full routine in travel sizes.",
+      "shortDescAr": "كيت من 6 قطع ميني — روتين كامل بأحجام سفر."
+    },
+    {
+      "slug": "hair-repair-serum",
+      "nameEn": "Hair Repair Serum honey infused",
+      "reason": "no brand owner — bundle or accessory",
+      "shortDescEn": "A lightweight honey-infused hair serum that smooths ends and calms frizz.",
+      "shortDescAr": "سيروم شعر خفيف بخلاصة العسل ينعّم الأطراف ويهدّي الهيشان."
+    },
+    {
+      "slug": "snail-glow-duo",
+      "nameEn": "Snail Glow Duo",
+      "reason": "no brand owner — bundle or accessory",
+      "shortDescEn": "A two-piece snail-mucin duo — cleanse and treat in one box.",
+      "shortDescAr": "ديو من قطعتين بخلاصة الحلزون — تنظيف وعناية في علبة واحدة."
+    },
+    {
+      "slug": "satin-set-1",
+      "nameEn": "Satin Set",
+      "reason": "no brand owner — bundle or accessory",
+      "shortDescEn": "A satin set — gentle on hair and skin while you sleep.",
+      "shortDescAr": "سِت ساتان — لطيف على الشعر والبشرة وإنتي نايمة."
+    },
+    {
+      "slug": "all-about-snail-kit-4-step",
+      "nameEn": "ALL ABOUT SNAIL KIT 4-step",
+      "reason": "no brand owner — bundle or accessory",
+      "shortDescEn": "A four-step snail-mucin routine kit in one box.",
+      "shortDescAr": "كيت من 4 خطوات بخلاصة الحلزون في علبة واحدة."
+    }
+  ],
+  "unresolved": []
+}

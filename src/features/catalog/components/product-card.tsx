@@ -9,6 +9,7 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { publicImageUrlClient } from "@/features/catalog/api/images";
 import { pickLocalized } from "@/shared/lib/localized";
+import { displayBrandName } from "../house-brand";
 import { Price } from "@/shared/ui/storefront/price";
 import { ProductImage } from "@/shared/ui/storefront/product-image";
 import type { ProductCardData } from "../types";
@@ -30,10 +31,10 @@ export function ProductCard({ data }: { data: ProductCardData }) {
 
   const { product, price, isFromPrice, isNew } = data;
   const name = pickLocalized(locale, product.nameEn, product.nameAr);
-  const brandName = pickLocalized(
-    locale,
-    product.brand.nameEn,
-    product.brand.nameAr,
+  // null for the import's un-branded bucket — the card then shows no brand line.
+  const brandName = displayBrandName(
+    product.brand.slug,
+    pickLocalized(locale, product.brand.nameEn, product.brand.nameAr),
   );
   const image = product.images[0]
     ? publicImageUrlClient("product-images", product.images[0].path)
@@ -51,7 +52,8 @@ export function ProductCard({ data }: { data: ProductCardData }) {
       productSlug: product.slug,
       nameEn: product.nameEn,
       nameAr: product.nameAr,
-      brandName: product.brand.nameEn,
+      brandName:
+        displayBrandName(product.brand.slug, product.brand.nameEn) ?? "",
       variantLabelEn: defaultVariant.labelEn,
       variantLabelAr: defaultVariant.labelAr,
       imagePath: product.images[0]?.path ?? null,
@@ -67,7 +69,10 @@ export function ProductCard({ data }: { data: ProductCardData }) {
           <ProductImage
             src={image}
             alt={name}
-            brandName={product.brand.nameEn}
+            brandName={
+              displayBrandName(product.brand.slug, product.brand.nameEn) ??
+              undefined
+            }
             zoom
             className="rounded-2xl bg-card"
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
@@ -123,9 +128,11 @@ export function ProductCard({ data }: { data: ProductCardData }) {
       </div>
 
       <div className="flex flex-1 flex-col gap-1 px-1 pt-3">
-        <p className="text-[11px] font-bold tracking-wider text-muted-foreground uppercase">
-          {brandName}
-        </p>
+        {brandName && (
+          <p className="text-[11px] font-bold tracking-wider text-muted-foreground uppercase">
+            {brandName}
+          </p>
+        )}
         <h3 className="line-clamp-2 text-sm font-medium leading-snug">
           <Link
             href={`/p/${product.slug}`}

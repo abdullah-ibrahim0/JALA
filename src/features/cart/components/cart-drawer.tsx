@@ -60,9 +60,11 @@ export function CartDrawer() {
                   />
                 </div>
                 <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                  <p className="text-[11px] font-bold tracking-wider text-muted-foreground uppercase">
-                    {item.brandName}
-                  </p>
+                  {item.brandName && (
+                    <p className="text-[11px] font-bold tracking-wider text-muted-foreground uppercase">
+                      {item.brandName}
+                    </p>
+                  )}
                   <p className="line-clamp-2 text-sm font-semibold leading-snug">
                     {name}
                   </p>

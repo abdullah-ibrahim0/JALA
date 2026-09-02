@@ -13,6 +13,7 @@ import { ProductDetail } from "@/features/catalog/components/product-detail";
 import { ProductRail } from "@/features/catalog/components/home-sections";
 import type { Locale } from "@/i18n/routing";
 import { pickLocalized } from "@/shared/lib/localized";
+import { isUnbrandedBrand } from "@/features/catalog/house-brand";
 
 export async function generateMetadata({
   params,
@@ -24,7 +25,9 @@ export async function generateMetadata({
   if (!product) return {};
   const name = pickLocalized(locale as Locale, product.nameEn, product.nameAr);
   return {
-    title: `${name} — ${product.brand.nameEn}`,
+    title: isUnbrandedBrand(product.brand.slug)
+      ? name
+      : `${name} — ${product.brand.nameEn}`,
     description:
       pickLocalized(
         locale as Locale,
@@ -86,7 +89,7 @@ export default async function ProductPage({
           promotions={promotions}
         />
       )}
-      {related.length > 0 && (
+      {related.length > 0 && !isUnbrandedBrand(product.brand.slug) && (
         <ProductRail
           title={t("sameBrand", { brand: product.brand.nameEn })}
           href={`/b/${product.brand.slug}`}

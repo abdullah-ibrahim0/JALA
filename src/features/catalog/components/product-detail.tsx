@@ -25,6 +25,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { formatPrice } from "@/shared/lib/format";
 import { pickLocalized } from "@/shared/lib/localized";
+import { displayBrandName } from "../house-brand";
 import { whatsappLink } from "@/shared/lib/phone";
 import { computeEffectivePrice } from "@/shared/lib/pricing";
 import { Price } from "@/shared/ui/storefront/price";
@@ -83,10 +84,10 @@ export function ProductDetail({
   );
 
   const name = pickLocalized(locale, product.nameEn, product.nameAr);
-  const brandName = pickLocalized(
-    locale,
-    product.brand.nameEn,
-    product.brand.nameAr,
+  // null for the import's un-branded bucket — the PDP then shows no brand link.
+  const brandName = displayBrandName(
+    product.brand.slug,
+    pickLocalized(locale, product.brand.nameEn, product.brand.nameAr),
   );
   const shortDesc = pickLocalized(
     locale,
@@ -135,7 +136,8 @@ export function ProductDetail({
         productSlug: product.slug,
         nameEn: product.nameEn,
         nameAr: product.nameAr,
-        brandName: product.brand.nameEn,
+        brandName:
+          displayBrandName(product.brand.slug, product.brand.nameEn) ?? "",
         variantLabelEn: selected.labelEn,
         variantLabelAr: selected.labelAr,
         imagePath: shown?.path ?? product.images[0]?.path ?? null,
@@ -236,12 +238,14 @@ export function ProductDetail({
       {/* Buy panel */}
       <div className="flex min-w-0 flex-col gap-5 lg:sticky lg:top-32 lg:self-start">
         <div>
-          <Link
-            href={`/b/${product.brand.slug}`}
-            className="text-xs font-bold tracking-wider text-magenta uppercase hover:underline"
-          >
-            {brandName}
-          </Link>
+          {brandName && (
+            <Link
+              href={`/b/${product.brand.slug}`}
+              className="text-xs font-bold tracking-wider text-magenta uppercase hover:underline"
+            >
+              {brandName}
+            </Link>
+          )}
           <h1 className="font-display mt-1.5 text-3xl leading-tight sm:text-4xl">
             {name}
           </h1>

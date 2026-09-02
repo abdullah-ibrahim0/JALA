@@ -2,6 +2,7 @@ import { z } from "zod";
 import { createClient } from "@/shared/lib/supabase/server";
 
 export { toCardData } from "../card-data";
+import { isUnbrandedBrand } from "../house-brand";
 import { shippedProductImages } from "./images";
 import type {
   Brand,
@@ -270,17 +271,22 @@ export async function getBrands(): Promise<Brand[]> {
     .eq("active", true)
     .order("sort_order");
   if (error) throw new Error(`brands: ${error.message}`);
-  return z
-    .array(brandRow)
-    .parse(data)
-    .map((b) => ({
-      id: b.id,
-      slug: b.slug,
-      nameEn: b.name_en,
-      nameAr: b.name_ar,
-      logoPath: b.logo_path,
-      featured: b.featured,
-    }));
+  return (
+    z
+      .array(brandRow)
+      .parse(data)
+      // The import's catch-all bucket is not a brand — it never reaches /brands, the
+      // homepage strip, the shop facet, or /b/<slug> (see house-brand.ts).
+      .filter((b) => !isUnbrandedBrand(b.slug))
+      .map((b) => ({
+        id: b.id,
+        slug: b.slug,
+        nameEn: b.name_en,
+        nameAr: b.name_ar,
+        logoPath: b.logo_path,
+        featured: b.featured,
+      }))
+  );
 }
 
 export async function getBrandBySlug(slug: string): Promise<Brand | null> {

@@ -83,9 +83,11 @@ export function WishlistView() {
                 />
               </Link>
               <div className="px-1.5">
-                <p className="text-[11px] font-bold tracking-wider text-muted-foreground uppercase">
-                  {pickLocalized(locale, card.brandNameEn, card.brandNameAr)}
-                </p>
+                {card.brandNameEn && (
+                  <p className="text-[11px] font-bold tracking-wider text-muted-foreground uppercase">
+                    {pickLocalized(locale, card.brandNameEn, card.brandNameAr)}
+                  </p>
+                )}
                 <Link
                   href={`/p/${card.slug}`}
                   className="line-clamp-2 text-sm font-semibold hover:text-magenta"

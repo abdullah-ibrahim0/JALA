@@ -1,0 +1,219 @@
+{
+  "generatedAt": "2026-09-02T16:39:24.307Z",
+  "apply": false,
+  "db": {
+    "brands": 284,
+    "categories": 33,
+    "products": 3509
+  },
+  "catalog": {
+    "brands": 263,
+    "products": 3486
+  },
+  "missingBrands": [
+    {
+      "slug": "eucerin",
+      "nameEn": "Eucerin",
+      "sortOrder": 100
+    },
+    {
+      "slug": "embryolisse",
+      "nameEn": "Embryolisse",
+      "sortOrder": 100
+    },
+    {
+      "slug": "sheamoisture",
+      "nameEn": "SheaMoisture",
+      "sortOrder": 100
+    },
+    {
+      "slug": "tatcha",
+      "nameEn": "Tatcha",
+      "sortOrder": 100
+    },
+    {
+      "slug": "acure",
+      "nameEn": "ACURE",
+      "sortOrder": 100
+    },
+    {
+      "slug": "bobbi-brown",
+      "nameEn": "Bobbi Brown",
+      "sortOrder": 100
+    },
+    {
+      "slug": "ariana-grande",
+      "nameEn": "Ariana Grande",
+      "sortOrder": 100
+    }
+  ],
+  "missingCategories": [],
+  "brandDrift": [
+    {
+      "slug": "eucerin-roughness-relief-body-lotion-unscented-body-lotion",
+      "from": "others",
+      "to": "eucerin"
+    },
+    {
+      "slug": "embryolisse-lait-creme-concentre-daily-face-and-body-cream",
+      "from": "others",
+      "to": "embryolisse"
+    },
+    {
+      "slug": "manuka-shea-moisture",
+      "from": "others",
+      "to": "sheamoisture"
+    },
+    {
+      "slug": "sheamoisture-jamaican-black-castor",
+      "from": "others",
+      "to": "sheamoisture"
+    },
+    {
+      "slug": "tatcha-the-silk-serum",
+      "from": "others",
+      "to": "tatcha"
+    },
+    {
+      "slug": "acure-brightening-facial-scrub",
+      "from": "others",
+      "to": "acure"
+    },
+    {
+      "slug": "bobbi-brown-vitamin-enriched-face-base",
+      "from": "others",
+      "to": "bobbi-brown"
+    },
+    {
+      "slug": "ariana-grande-ari-eau-de-parfum-spray",
+      "from": "others",
+      "to": "ariana-grande"
+    }
+  ],
+  "categoryDrift": [
+    {
+      "slug": "tirtir-mask-fit-red-cushion",
+      "from": "makeup",
+      "to": "face-makeup"
+    }
+  ],
+  "brokenCopy": [
+    {
+      "slug": "cute-bow-quilted-makeup-bag",
+      "shortDescEn": "A quilted makeup bag with a bow — simple, practical, keeps your essentials in one place.",
+      "shortDescAr": "شنطة مكياج مبطّنة بفيونكة — بسيطة وعملية وتلمّ أساسياتك في مكان واحد."
+    },
+    {
+      "slug": "glow-and-grip-bundle-1st-edition",
+      "shortDescEn": "A curated bundle — the pieces are picked to work together (details per item inside).",
+      "shortDescAr": "باقة مختارة — القطع متكاملة مع بعضها (تفاصيل كل قطعة جوّه)."
+    },
+    {
+      "slug": "pocket-glow-mini-bundle",
+      "shortDescEn": "A pocket-size bundle — a full look in minis you can carry anywhere.",
+      "shortDescAr": "باقة بحجم الجيب — لوك كامل بأحجام ميني تنفع تتنقل معاكي في أي مكان."
+    },
+    {
+      "slug": "k-beauty-glow-minis-bundle",
+      "shortDescEn": "A bundle of complementary K-beauty minis in one box.",
+      "shortDescAr": "باقة تجمع منتجات كيّه بيوتي متكاملة بأحجام ميني في علبة واحدة."
+    },
+    {
+      "slug": "glow-and-gripe-bundle-shimmer-edition",
+      "shortDescEn": "A curated bundle — the pieces are picked to work together (details per item inside).",
+      "shortDescAr": "باقة مختارة — القطع متكاملة مع بعضها (تفاصيل كل قطعة جوّه)."
+    },
+    {
+      "slug": "eucerin-roughness-relief-body-lotion-unscented-body-lotion",
+      "shortDescEn": "A body moisturizer from Eucerin that keeps rough, dry skin soft without a greasy film.",
+      "shortDescAr": "مرطب جسم من Eucerin يسيب البشرة الخشنة ناعمة من غير ملمس دهني."
+    },
+    {
+      "slug": "embryolisse-lait-creme-concentre-daily-face-and-body-cream",
+      "shortDescEn": "A daily face-and-body cream from Embryolisse that hydrates and softens in one step.",
+      "shortDescAr": "كريم يومي للوجه والجسم من Embryolisse يرطب وينعّم في خطوة واحدة."
+    },
+    {
+      "slug": "manuka-shea-moisture",
+      "shortDescEn": "A honey-and-yogurt body moisturizer from SheaMoisture that keeps skin soft without a greasy film.",
+      "shortDescAr": "مرطب جسم بالعسل والزبادي من SheaMoisture يسيب البشرة ناعمة من غير ملمس دهني."
+    },
+    {
+      "slug": "sheamoisture-jamaican-black-castor",
+      "shortDescEn": "A treatment masque from SheaMoisture with Jamaican black castor oil — deep weekly care for softer, stronger-looking hair.",
+      "shortDescAr": "ماسك علاجي من SheaMoisture بزيت الخروع الأسود الجامايكي — عناية عميقة أسبوعية لشعر أنعم وأقوى."
+    },
+    {
+      "slug": "the-youth-system™-6-piece-minis-kit",
+      "shortDescEn": "A six-piece minis kit — a full routine in travel sizes.",
+      "shortDescAr": "كيت من 6 قطع ميني — روتين كامل بأحجام سفر."
+    },
+    {
+      "slug": "hair-repair-serum",
+      "shortDescEn": "A lightweight honey-infused hair serum that smooths ends and calms frizz.",
+      "shortDescAr": "سيروم شعر خفيف بخلاصة العسل ينعّم الأطراف ويهدّي الهيشان."
+    },
+    {
+      "slug": "snail-glow-duo",
+      "shortDescEn": "A two-piece snail-mucin duo — cleanse and treat in one box.",
+      "shortDescAr": "ديو من قطعتين بخلاصة الحلزون — تنظيف وعناية في علبة واحدة."
+    },
+    {
+      "slug": "tatcha-the-silk-serum",
+      "shortDescEn": "A silky serum from Tatcha that absorbs fast and layers easily under moisturizer, day or night.",
+      "shortDescAr": "سيروم حريري من Tatcha سريع الامتصاص ويتحط بسهولة تحت المرطب صباحًا أو مساءً."
+    },
+    {
+      "slug": "acure-brightening-facial-scrub",
+      "shortDescEn": "A gentle facial scrub from ACURE that polishes away dull surface skin and leaves texture smoother.",
+      "shortDescAr": "مقشر للوجه من ACURE يشيل الطبقة الباهتة برفق ويسيب البشرة أنعم ملمسًا."
+    },
+    {
+      "slug": "satin-set-1",
+      "shortDescEn": "A satin set — gentle on hair and skin while you sleep.",
+      "shortDescAr": "سِت ساتان — لطيف على الشعر والبشرة وإنتي نايمة."
+    },
+    {
+      "slug": "bobbi-brown-vitamin-enriched-face-base",
+      "shortDescEn": "A rich moisturizer-and-primer in one from Bobbi Brown that hydrates and preps skin so makeup sits smoothly.",
+      "shortDescAr": "مرطب وبرايمر في منتج واحد من Bobbi Brown يرطب البشرة ويجهّزها عشان المكياج يمشي عليها بسلاسة."
+    },
+    {
+      "slug": "ariana-grande-ari-eau-de-parfum-spray",
+      "shortDescEn": "An eau de parfum from Ariana Grande — a sweet floral-fruity spray with a soft, lasting trail.",
+      "shortDescAr": "او دو بارفان من Ariana Grande — رشة زهرية فاكهية حلوة بأثر ناعم وثابت."
+    },
+    {
+      "slug": "all-about-snail-kit-4-step",
+      "shortDescEn": "A four-step snail-mucin routine kit in one box.",
+      "shortDescAr": "كيت من 4 خطوات بخلاصة الحلزون في علبة واحدة."
+    }
+  ],
+  "productsNotInDb": [],
+  "productsNotInCatalog": [
+    "cosrx-low-ph-good-morning-gel-cleanser",
+    "anua-heartleaf-77-soothing-toner",
+    "anua-heartleaf-pore-control-cleansing-oil",
+    "beauty-of-joseon-relief-sun-rice-probiotics",
+    "beauty-of-joseon-glow-deep-serum",
+    "medicube-zero-pore-pads-2",
+    "medicube-collagen-niacinamide-jelly-cream",
+    "torriden-dive-in-serum",
+    "round-lab-1025-dokdo-toner",
+    "round-lab-birch-juice-moisturizing-sunscreen",
+    "isntree-hyaluronic-acid-toner-plus",
+    "axis-y-dark-spot-correcting-glow-serum",
+    "im-from-rice-toner",
+    "purito-daily-soft-touch-sunscreen",
+    "skin1004-madagascar-centella-ampoule",
+    "tocobo-bio-watery-sun-cream",
+    "mary-and-may-lemon-niacinamide-wash-off-pack",
+    "glow-recipe-watermelon-glow-niacinamide-dew-drops",
+    "numbuzin-no3-skin-softening-serum",
+    "paulas-choice-2-bha-liquid-exfoliant",
+    "arencia-fresh-green-grinding-cleanser",
+    "farmstay-ceramide-firming-eye-cream",
+    "cosrx-advanced-snail-96-mucin-power-essence"
+  ],
+  "bucketDeactivated": false
+}

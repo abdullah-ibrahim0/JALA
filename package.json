@@ -14,6 +14,14 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "verify": "npm run typecheck && npm run lint && npm run lint:rtl && npm run test",
+    "import:havenly": "node scripts/import-havenly-assets.mjs",
+    "import:havenly:dry": "node scripts/import-havenly-assets.mjs --dry-run",
+    "fix:others-brands": "node scripts/fix-others-brands.mjs --dry-run",
+    "fix:others-brands:apply": "node scripts/fix-others-brands.mjs --apply",
+    "reconcile": "node scripts/reconcile-catalog.mjs",
+    "reconcile:sql": "node scripts/reconcile-catalog.mjs --sql",
+    "reconcile:apply": "node scripts/reconcile-catalog.mjs --apply",
+    "test:reconcile-sql": "node scripts/test-reconcile-sql.mjs",
     "prepare": "simple-git-hooks"
   },
   "simple-git-hooks": {

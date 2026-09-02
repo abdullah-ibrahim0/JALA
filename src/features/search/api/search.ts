@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 import { createClient } from "@/shared/lib/supabase/client";
+import { isUnbrandedBrand } from "@/features/catalog/house-brand";
 
 /** Typo-tolerant bilingual search via the search_catalog RPC (BRIEF §6.2, §8.6). */
 
@@ -43,5 +44,10 @@ export async function searchCatalog(query: string): Promise<SearchResults> {
     p_query: query,
   });
   if (error) throw new Error(`search: ${error.message}`);
-  return result.parse(data);
+  const parsed = result.parse(data);
+  return {
+    ...parsed,
+    // The import's catch-all bucket is not a brand (see house-brand.ts).
+    brands: parsed.brands.filter((b) => !isUnbrandedBrand(b.slug)),
+  };
 }

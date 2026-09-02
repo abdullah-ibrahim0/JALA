@@ -94,9 +94,11 @@ export function CartView({
                 />
               </Link>
               <div className="flex min-w-0 flex-1 flex-col gap-1">
-                <p className="text-xs text-muted-foreground">
-                  {item.brandName}
-                </p>
+                {item.brandName && (
+                  <p className="text-xs text-muted-foreground">
+                    {item.brandName}
+                  </p>
+                )}
                 <Link
                   href={`/p/${item.productSlug}`}
                   className="line-clamp-2 text-sm font-medium hover:text-magenta"

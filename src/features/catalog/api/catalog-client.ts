@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 import { createClient } from "@/shared/lib/supabase/client";
+import { displayBrandName } from "../house-brand";
 
 /**
  * Browser-side catalog reads for client-only state (wishlist ids live in
@@ -12,7 +13,11 @@ const cardRow = z.object({
   slug: z.string(),
   name_en: z.string(),
   name_ar: z.string().nullable(),
-  brand: z.object({ name_en: z.string(), name_ar: z.string().nullable() }),
+  brand: z.object({
+    slug: z.string(),
+    name_en: z.string(),
+    name_ar: z.string().nullable(),
+  }),
   variants: z.array(
     z.object({
       price_egp: z.number(),
@@ -42,7 +47,7 @@ export async function getWishlistCards(ids: string[]): Promise<WishlistCard[]> {
   const { data, error } = await supabase
     .from("products")
     .select(
-      "id, slug, name_en, name_ar, brand:brands (name_en, name_ar), variants:product_variants (price_egp, stock_qty, is_default, active), images:product_images (path, sort_order)",
+      "id, slug, name_en, name_ar, brand:brands (slug, name_en, name_ar), variants:product_variants (price_egp, stock_qty, is_default, active), images:product_images (path, sort_order)",
     )
     .in("id", ids)
     .eq("active", true);
@@ -61,8 +66,9 @@ export async function getWishlistCards(ids: string[]): Promise<WishlistCard[]> {
         slug: row.slug,
         nameEn: row.name_en,
         nameAr: row.name_ar,
-        brandNameEn: row.brand.name_en,
-        brandNameAr: row.brand.name_ar,
+        // "" for the import's un-branded bucket — the card then shows no brand line.
+        brandNameEn: displayBrandName(row.brand.slug, row.brand.name_en) ?? "",
+        brandNameAr: displayBrandName(row.brand.slug, row.brand.name_ar) ?? "",
         priceEgp: primary?.price_egp ?? 0,
         inStock: variants.some((v) => v.stock_qty > 0),
         imagePath: image?.path ?? null,

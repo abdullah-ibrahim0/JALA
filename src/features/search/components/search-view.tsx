@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { publicImageUrlClient } from "@/features/catalog/api/images";
 import { BrandLogo } from "@/features/catalog/components/brand-logo";
+import { isUnbrandedBrandName } from "@/features/catalog/house-brand";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { formatPrice } from "@/shared/lib/format";
@@ -231,9 +232,11 @@ export function SearchView() {
                         <p className="line-clamp-1 text-sm font-medium">
                           {pickLocalized(locale, p.name_en, p.name_ar)}
                         </p>
-                        <p className="text-xs text-muted-foreground">
-                          {p.brand_name}
-                        </p>
+                        {!isUnbrandedBrandName(p.brand_name) && (
+                          <p className="text-xs text-muted-foreground">
+                            {p.brand_name}
+                          </p>
+                        )}
                       </div>
                       {p.price_from != null && (
                         <span className="price text-sm font-semibold">
