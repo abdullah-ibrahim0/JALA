@@ -31,34 +31,22 @@ import {
 } from "@/components/ui/sheet";
 import { setAdminLocaleAction, signOutAction } from "../../auth/actions";
 import { Wordmark } from "@/shared/ui/storefront/wordmark";
+import { ADMIN_NAV, MOBILE_PRIMARY, type AdminNavEntry } from "../nav";
 import { cn } from "@/lib/utils";
 
-export interface AdminNavItem {
-  key: string;
-  href: string;
-  icon: Icon;
-}
-
-/** Only routes that exist ship in the nav — no dead links (BRIEF §0.5). */
-export const ADMIN_NAV: AdminNavItem[] = [
-  { key: "dashboard", href: "/admin", icon: ChartLineUp },
-  { key: "orders", href: "/admin/orders", icon: Receipt },
-  { key: "products", href: "/admin/products", icon: Package },
-  { key: "brands", href: "/admin/brands", icon: Tag },
-  { key: "categories", href: "/admin/categories", icon: ListChecks },
-  { key: "offers", href: "/admin/offers", icon: Gift },
-  { key: "homepage", href: "/admin/homepage", icon: HouseLine },
-  { key: "shipping", href: "/admin/shipping", icon: Truck },
-  { key: "consultations", href: "/admin/consultations", icon: ChatCircleDots },
-  { key: "settings", href: "/admin/settings", icon: Sliders },
-];
-
-/**
- * The four the owner touches daily. Everything else lives in the drawer — a 10-cell
- * bottom bar on a 390px phone gives each tab 39px, under the 44px touch minimum, and
- * truncates every label to nothing.
- */
-const MOBILE_PRIMARY = ["dashboard", "orders", "products", "consultations"];
+/** Icons are presentation; the nav model itself is data in ../nav.ts. */
+const NAV_ICONS: Record<string, Icon> = {
+  dashboard: ChartLineUp,
+  orders: Receipt,
+  products: Package,
+  brands: Tag,
+  categories: ListChecks,
+  offers: Gift,
+  homepage: HouseLine,
+  shipping: Truck,
+  consultations: ChatCircleDots,
+  settings: Sliders,
+};
 
 /**
  * Admin chrome (BRIEF §11): sidebar on ≥1024px, bottom tabs on phones (the owner runs
@@ -102,26 +90,29 @@ export function AdminShell({
           className="flex flex-1 flex-col gap-0.5 p-3"
           aria-label={t("nav.label")}
         >
-          {items.map(({ key, href, icon: NavIcon }) => (
-            <Link
-              key={key}
-              href={href}
-              aria-current={isActive(href) ? "page" : undefined}
-              className={cn(
-                "flex h-10 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors",
-                isActive(href)
-                  ? "bg-primary text-primary-foreground"
-                  : "text-foreground hover:bg-accent",
-              )}
-            >
-              <NavIcon
-                size={20}
-                weight={isActive(href) ? "fill" : "regular"}
-                aria-hidden="true"
-              />
-              {t(`nav.${key}`)}
-            </Link>
-          ))}
+          {items.map(({ key, href }) => {
+            const NavIcon = NAV_ICONS[key];
+            return (
+              <Link
+                key={key}
+                href={href}
+                aria-current={isActive(href) ? "page" : undefined}
+                className={cn(
+                  "flex h-10 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors",
+                  isActive(href)
+                    ? "bg-primary text-primary-foreground"
+                    : "text-foreground hover:bg-accent",
+                )}
+              >
+                <NavIcon
+                  size={20}
+                  weight={isActive(href) ? "fill" : "regular"}
+                  aria-hidden="true"
+                />
+                {t(`nav.${key}`)}
+              </Link>
+            );
+          })}
         </nav>
         <div className="border-t border-border p-3">
           <Link
@@ -202,24 +193,29 @@ export function AdminShell({
           gridTemplateColumns: `repeat(${mobileItems.length + 1}, minmax(0, 1fr))`,
         }}
       >
-        {mobileItems.map(({ key, href, icon: NavIcon }) => (
-          <Link
-            key={key}
-            href={href}
-            aria-current={isActive(href) ? "page" : undefined}
-            className={cn(
-              "flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium",
-              isActive(href) ? "text-magenta" : "text-muted-foreground",
-            )}
-          >
-            <NavIcon
-              size={22}
-              weight={isActive(href) ? "fill" : "regular"}
-              aria-hidden="true"
-            />
-            <span className="max-w-full truncate px-1">{t(`nav.${key}`)}</span>
-          </Link>
-        ))}
+        {mobileItems.map(({ key, href }) => {
+          const NavIcon = NAV_ICONS[key];
+          return (
+            <Link
+              key={key}
+              href={href}
+              aria-current={isActive(href) ? "page" : undefined}
+              className={cn(
+                "flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium",
+                isActive(href) ? "text-magenta" : "text-muted-foreground",
+              )}
+            >
+              <NavIcon
+                size={22}
+                weight={isActive(href) ? "fill" : "regular"}
+                aria-hidden="true"
+              />
+              <span className="max-w-full truncate px-1">
+                {t(`nav.${key}`)}
+              </span>
+            </Link>
+          );
+        })}
         <Sheet open={drawerOpen} onOpenChange={setDrawerOpen}>
           <SheetTrigger asChild>
             <button
@@ -259,7 +255,7 @@ function AdminNavDrawer({
   isActive,
   onNavigate,
 }: {
-  items: AdminNavItem[];
+  items: AdminNavEntry[];
   isActive: (href: string) => boolean;
   onNavigate: () => void;
 }) {
@@ -279,27 +275,30 @@ function AdminNavDrawer({
         aria-label={t("nav.label")}
         className="scrollbar-thin flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto p-3"
       >
-        {items.map(({ key, href, icon: NavIcon }) => (
-          <Link
-            key={key}
-            href={href}
-            onClick={onNavigate}
-            aria-current={isActive(href) ? "page" : undefined}
-            className={cn(
-              "flex h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors",
-              isActive(href)
-                ? "bg-primary text-primary-foreground"
-                : "text-foreground hover:bg-accent",
-            )}
-          >
-            <NavIcon
-              size={20}
-              weight={isActive(href) ? "fill" : "regular"}
-              aria-hidden="true"
-            />
-            {t(`nav.${key}`)}
-          </Link>
-        ))}
+        {items.map(({ key, href }) => {
+          const NavIcon = NAV_ICONS[key];
+          return (
+            <Link
+              key={key}
+              href={href}
+              onClick={onNavigate}
+              aria-current={isActive(href) ? "page" : undefined}
+              className={cn(
+                "flex h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors",
+                isActive(href)
+                  ? "bg-primary text-primary-foreground"
+                  : "text-foreground hover:bg-accent",
+              )}
+            >
+              <NavIcon
+                size={20}
+                weight={isActive(href) ? "fill" : "regular"}
+                aria-hidden="true"
+              />
+              {t(`nav.${key}`)}
+            </Link>
+          );
+        })}
       </nav>
       <div className="border-t border-border p-3">
         <Link

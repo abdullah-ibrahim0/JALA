@@ -46,3 +46,6 @@ public/lifestyle/_raw/
 
 # script run logs (staging only)
 import-havenly.log
+
+# packshot sourcing staging (merged into product-images.json, then deleted)
+scripts/data/packshot-staging/
