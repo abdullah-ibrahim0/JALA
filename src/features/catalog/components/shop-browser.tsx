@@ -92,19 +92,27 @@ export function ShopBrowser({
   concerns: FacetOption[];
 }) {
   const t = useTranslations("shop");
+  const tCommon = useTranslations("common");
   // One state object so stale responses can be dropped with a pure functional
   // update: a fetch only lands if the filters it was issued for are still current.
+  //
+  // `error` matters as much as the data. Both fetches used to swallow failures and
+  // keep whatever was on screen, which left the chips saying "Deodorants, in stock"
+  // above a grid of mascara and cleansers, with nothing to click and no hint that
+  // anything had gone wrong. A grid that contradicts the filters is worse than no
+  // grid, so a failed filter fetch now replaces it with a retry.
   const [browse, setBrowse] = useState({
     filters: initialFilters,
     products: initialProducts,
     total: initialTotal,
+    error: null as null | "filter" | "more",
   });
-  const { filters, products, total } = browse;
+  const { filters, products, total, error } = browse;
   const [appending, startAppend] = useTransition();
   const [replacing, startReplace] = useTransition();
 
   function applyFilters(next: BrowseFilters) {
-    setBrowse((s) => ({ ...s, filters: next }));
+    setBrowse((s) => ({ ...s, filters: next, error: null }));
     window.history.replaceState(
       null,
       "",
@@ -115,11 +123,16 @@ export function ShopBrowser({
         const page = await browsePage(next, 0);
         setBrowse((s) =>
           s.filters === next
-            ? { filters: next, products: page.products, total: page.total }
+            ? {
+                filters: next,
+                products: page.products,
+                total: page.total,
+                error: null,
+              }
             : s,
         );
       } catch {
-        /* keep the current list; the next interaction retries */
+        setBrowse((s) => (s.filters === next ? { ...s, error: "filter" } : s));
       }
     });
   }
@@ -136,11 +149,15 @@ export function ShopBrowser({
                 ...s,
                 products: [...s.products, ...page.products],
                 total: page.total,
+                error: null,
               }
             : s,
         );
       } catch {
-        /* button stays; tapping again retries */
+        // The grid is still valid for these filters — only the next page failed.
+        setBrowse((s) =>
+          s.filters === forFilters ? { ...s, error: "more" } : s,
+        );
       }
     });
   }
@@ -239,9 +256,12 @@ export function ShopBrowser({
       <div className="flex min-w-0 flex-col gap-4">
         <div className="flex flex-wrap items-center gap-2">
           <p className="me-auto text-sm" aria-live="polite">
-            <span className="price font-display text-lg font-bold">
-              {t("results", { count: total })}
-            </span>
+            {/* A count from the previous filters would contradict the error panel. */}
+            {error !== "filter" && (
+              <span className="price font-display text-lg font-bold">
+                {t("results", { count: total })}
+              </span>
+            )}
           </p>
           <Sheet>
             <SheetTrigger asChild>
@@ -326,7 +346,21 @@ export function ShopBrowser({
           </div>
         )}
 
-        {cards.length === 0 && !replacing ? (
+        {error === "filter" ? (
+          <div className="mx-auto flex max-w-md flex-col items-center gap-3 rounded-2xl bg-surface-blush px-6 py-14 text-center">
+            <p className="font-display text-2xl font-semibold">
+              {t("errorTitle")}
+            </p>
+            <p className="text-muted-foreground">{t("errorBody")}</p>
+            <Button
+              type="button"
+              className="mt-1 rounded-full"
+              onClick={() => applyFilters({ ...filters })}
+            >
+              {tCommon("retry")}
+            </Button>
+          </div>
+        ) : cards.length === 0 && !replacing ? (
           <div className="mx-auto flex max-w-md flex-col items-center gap-3 rounded-2xl bg-surface-blush px-6 py-14 text-center">
             <p className="font-display text-2xl font-semibold">{t("empty")}</p>
             <p className="text-muted-foreground">{t("emptyHint")}</p>
@@ -345,7 +379,13 @@ export function ShopBrowser({
           </div>
         )}
 
-        {products.length < total && (
+        {error === "more" && (
+          <p className="py-2 text-center text-sm text-muted-foreground">
+            {t("errorBody")}
+          </p>
+        )}
+
+        {error !== "filter" && products.length < total && (
           <div className="flex flex-col items-center gap-2 py-4">
             <Button
               type="button"
@@ -693,7 +733,10 @@ function FilterPanel({
               </ul>
             )}
             {moreBrands > 0 && (
-              <p className="px-2 text-[11px] text-muted-foreground" aria-live="polite">
+              <p
+                className="px-2 text-[11px] text-muted-foreground"
+                aria-live="polite"
+              >
                 {t("moreBrands", { count: moreBrands })}
               </p>
             )}
