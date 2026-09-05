@@ -1,7 +1,8 @@
 {
   "metadata": {
     "title": "JALA — Skincare & beauty, delivered across Egypt",
-    "description": "Shop authentic skincare and beauty from COSRX, Beauty of Joseon, Anua, medicube and more. Cash on delivery or InstaPay, shipping to all 27 governorates."
+    "description": "Shop authentic skincare and beauty from COSRX, Beauty of Joseon, Anua, medicube and more. Cash on delivery or InstaPay, shipping to all 27 governorates.",
+    "storeName": "JALA"
   },
   "common": {
     "brand": "JALA",
@@ -41,6 +42,7 @@
     "dismiss": "Dismiss announcement"
   },
   "search": {
+    "title": "Search",
     "placeholder": "Search products and brands",
     "recent": "Recent searches",
     "clearRecent": "Clear",

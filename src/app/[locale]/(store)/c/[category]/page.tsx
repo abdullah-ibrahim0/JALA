@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import {
@@ -8,6 +9,20 @@ import {
 import { ProductGrid } from "@/features/catalog/components/product-grid";
 import type { Locale } from "@/i18n/routing";
 import { pickLocalized } from "@/shared/lib/localized";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; category: string }>;
+}): Promise<Metadata> {
+  const { locale, category: slug } = await params;
+  const categories = await getCategories().catch(() => []);
+  const category = categories.find((c) => c.slug === slug);
+  if (!category) return {};
+  return {
+    title: pickLocalized(locale as Locale, category.nameEn, category.nameAr),
+  };
+}
 
 export default async function CategoryPage({
   params,

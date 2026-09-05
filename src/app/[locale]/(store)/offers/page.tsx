@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import {
   getActivePromotions,
@@ -8,6 +9,11 @@ import { ProductGrid } from "@/features/catalog/components/product-grid";
 import { Link } from "@/i18n/navigation";
 
 /** Offers page — only products with a REAL computed saving right now (BRIEF §8.2 #4). */
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("offersPage");
+  return { title: t("title") };
+}
+
 export default async function OffersPage({
   params,
 }: {

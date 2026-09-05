@@ -23,6 +23,7 @@
     "reconcile:apply": "node scripts/reconcile-catalog.mjs --apply",
     "test:reconcile-sql": "node scripts/test-reconcile-sql.mjs",
     "qa": "node scripts/qa-storefront.mjs",
+    "qa:routes": "node scripts/qa-routes.mjs",
     "icons": "node scripts/make-icons.mjs",
     "prepare": "simple-git-hooks"
   },

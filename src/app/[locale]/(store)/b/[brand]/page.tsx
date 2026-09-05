@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import {
@@ -9,6 +10,16 @@ import { BrandLogo } from "@/features/catalog/components/brand-logo";
 import { ProductGrid } from "@/features/catalog/components/product-grid";
 import type { Locale } from "@/i18n/routing";
 import { pickLocalized } from "@/shared/lib/localized";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; brand: string }>;
+}): Promise<Metadata> {
+  const { brand: slug } = await params;
+  const brand = await getBrandBySlug(slug).catch(() => null);
+  return brand ? { title: brand.nameEn } : {};
+}
 
 export default async function BrandPage({
   params,

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getLocale, getTranslations, setRequestLocale } from "next-intl/server";
 import { browsePageServer } from "@/features/catalog/api/browse";
 import {
@@ -15,6 +16,11 @@ import type { Locale } from "@/i18n/routing";
 import { SKIN_CONCERNS } from "@/shared/lib/concerns";
 import { pickLocalized } from "@/shared/lib/localized";
 import { safeQuery } from "@/shared/lib/safe-query";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("shop");
+  return { title: t("title") };
+}
 
 export default async function ShopPage({
   params,

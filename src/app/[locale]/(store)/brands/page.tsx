@@ -1,8 +1,14 @@
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getBrands } from "@/features/catalog/api/catalog";
 import { BrandDirectory } from "@/features/catalog/components/brand-directory";
 import type { Locale } from "@/i18n/routing";
 import { pickLocalized } from "@/shared/lib/localized";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("brandsPage");
+  return { title: t("title") };
+}
 
 export default async function BrandsPage({
   params,

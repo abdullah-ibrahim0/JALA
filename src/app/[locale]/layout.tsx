@@ -20,7 +20,12 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "metadata" });
   return {
-    title: t("title"),
+    // `default` is the home page and anything that doesn't title itself; `template`
+    // appends the store name to pages that do, so a tab reads "Shop · JALA".
+    title: {
+      default: t("title"),
+      template: `%s · ${t("storeName")}`,
+    },
     description: t("description"),
   };
 }

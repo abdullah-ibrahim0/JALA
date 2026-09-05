@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { loadSettings } from "@/features/catalog/api/load-settings";
 import { ConsultationForm } from "@/features/consultation/components/consultation-form";
 import { whatsappLink } from "@/shared/lib/phone";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("consultation");
+  return { title: t("title") };
+}
 
 export default async function ConsultationPage({
   params,
