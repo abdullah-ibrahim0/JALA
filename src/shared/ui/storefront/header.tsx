@@ -6,6 +6,7 @@ import {
   List,
   MagnifyingGlass,
   ShoppingBagOpen,
+  UserCircle,
 } from "@phosphor-icons/react";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
@@ -53,9 +54,12 @@ export interface HeaderCategory extends HeaderNavItem {
 export function Header({
   navItems,
   categories,
+  signedIn = false,
 }: {
   navItems: HeaderNavItem[];
   categories: HeaderCategory[];
+  /** Only changes the account icon's weight — nothing here is access control. */
+  signedIn?: boolean;
 }) {
   const t = useTranslations();
   const cartCount = useCartCount();
@@ -135,6 +139,13 @@ export function Header({
                 ))}
               </Accordion>
               <span className="my-2 block border-t border-border" />
+              <Link
+                href="/account"
+                className="block rounded-xl px-3 py-2.5 text-base font-semibold transition-colors hover:bg-accent"
+                onClick={() => setMenuOpen(false)}
+              >
+                {signedIn ? t("nav.account") : t("nav.signIn")}
+              </Link>
               {navItems.map((item) => (
                 <Link
                   key={item.href}
@@ -179,6 +190,24 @@ export function Header({
           >
             <Link href="/wishlist" aria-label={t("nav.wishlist")}>
               <Heart size={21} aria-hidden="true" />
+            </Link>
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            asChild
+            className="hidden sm:inline-flex"
+          >
+            <Link
+              href="/account"
+              aria-label={signedIn ? t("nav.account") : t("nav.signIn")}
+            >
+              <UserCircle
+                size={21}
+                weight={signedIn ? "fill" : "regular"}
+                className={signedIn ? "text-magenta" : undefined}
+                aria-hidden="true"
+              />
             </Link>
           </Button>
           <Button variant="ghost" size="icon" asChild className="relative">

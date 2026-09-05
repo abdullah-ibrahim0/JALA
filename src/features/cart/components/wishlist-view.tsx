@@ -1,6 +1,6 @@
 "use client";
 
-import { Heart } from "@phosphor-icons/react";
+import { Heart, ShoppingBagOpen } from "@phosphor-icons/react";
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
@@ -17,12 +17,17 @@ import type { Locale } from "@/i18n/routing";
 import { formatPrice } from "@/shared/lib/format";
 import { pickLocalized } from "@/shared/lib/localized";
 import { ProductImage } from "@/shared/ui/storefront/product-image";
+import { useCartStore } from "../store";
+import { useCartUiStore } from "../ui-store";
 import { useWishlistStore } from "../wishlist-store";
 
 /** Wishlist page: guest-first (ids in localStorage), product data fetched client-side. */
 export function WishlistView() {
   const t = useTranslations("wishlist");
+  const tCommon = useTranslations("common");
   const locale = useLocale() as Locale;
+  const addItem = useCartStore((s) => s.addItem);
+  const openDrawer = useCartUiStore((s) => s.openDrawer);
   const ids = useWishlistStore((s) => s.productIds);
   const toggle = useWishlistStore((s) => s.toggle);
   const [cards, setCards] = useState<WishlistCard[] | null>(null);
@@ -40,6 +45,22 @@ export function WishlistView() {
       cancelled = true;
     };
   }, [ids]);
+
+  function addToCart(card: WishlistCard) {
+    if (!card.variantId) return;
+    addItem({
+      variantId: card.variantId,
+      productSlug: card.slug,
+      nameEn: card.nameEn,
+      nameAr: card.nameAr,
+      brandName: card.brandNameEn,
+      variantLabelEn: card.variantLabelEn ?? "",
+      variantLabelAr: card.variantLabelAr,
+      imagePath: card.imagePath,
+      unitPriceEgp: card.priceEgp,
+    });
+    openDrawer();
+  }
 
   if (cards !== null && cards.length === 0) {
     return (
@@ -98,21 +119,37 @@ export function WishlistView() {
                   {formatPrice(card.priceEgp)}
                 </p>
               </div>
-              <Button
-                type="button"
-                variant="secondary"
-                size="sm"
-                onClick={() => toggle(card.id)}
-                className="w-full"
-              >
-                <Heart
-                  size={16}
-                  weight="fill"
-                  className="text-magenta"
-                  aria-hidden="true"
-                />
-                {t("title")}
-              </Button>
+              {/* The point of a wishlist is buying from it. Adding is primary;
+                  removing is the quiet secondary action beside it. */}
+              <div className="flex gap-1.5">
+                <Button
+                  type="button"
+                  size="sm"
+                  disabled={!card.variantId}
+                  onClick={() => addToCart(card)}
+                  className="min-w-0 flex-1 gap-1.5"
+                >
+                  <ShoppingBagOpen size={15} aria-hidden="true" />
+                  <span className="truncate">
+                    {card.variantId ? t("addToCart") : tCommon("outOfStock")}
+                  </span>
+                </Button>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  aria-label={t("remove", { name })}
+                  onClick={() => toggle(card.id)}
+                  className="shrink-0 px-2.5"
+                >
+                  <Heart
+                    size={16}
+                    weight="fill"
+                    className="text-magenta"
+                    aria-hidden="true"
+                  />
+                </Button>
+              </div>
             </li>
           );
         })}

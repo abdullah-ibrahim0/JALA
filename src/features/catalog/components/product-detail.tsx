@@ -2,6 +2,7 @@
 
 import {
   ChatCircleDots,
+  Heart,
   Minus,
   Money,
   Plus,
@@ -21,6 +22,7 @@ import { Button } from "@/components/ui/button";
 import { publicImageUrlClient } from "@/features/catalog/api/images";
 import { useCartStore } from "@/features/cart/store";
 import { useCartUiStore } from "@/features/cart/ui-store";
+import { useWishlistStore } from "@/features/cart/wishlist-store";
 import { Link, useRouter } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { formatPrice } from "@/shared/lib/format";
@@ -58,6 +60,8 @@ export function ProductDetail({
   const locale = useLocale() as Locale;
   const addItem = useCartStore((s) => s.addItem);
   const openDrawer = useCartUiStore((s) => s.openDrawer);
+  const wishlisted = useWishlistStore((s) => s.productIds.includes(product.id));
+  const toggleWishlist = useWishlistStore((s) => s.toggle);
   const router = useRouter();
 
   const inStockDefault =
@@ -381,15 +385,37 @@ export function ProductDetail({
             {stock === 0 ? t("common.backSoon") : t("product.addToCart")}
           </Button>
         </div>
-        <Button
-          type="button"
-          size="lg"
-          onClick={buyNow}
-          disabled={!selected || stock === 0}
-          className="h-12 w-full text-base active:scale-[0.99]"
-        >
-          {t("product.buyNow")}
-        </Button>
+        <div className="flex gap-3">
+          <Button
+            type="button"
+            size="lg"
+            onClick={buyNow}
+            disabled={!selected || stock === 0}
+            className="h-12 flex-1 text-base active:scale-[0.99]"
+          >
+            {t("product.buyNow")}
+          </Button>
+          <Button
+            type="button"
+            size="lg"
+            variant="secondary"
+            aria-pressed={wishlisted}
+            aria-label={
+              wishlisted
+                ? t("product.removeFromWishlist")
+                : t("product.addToWishlist")
+            }
+            onClick={() => toggleWishlist(product.id)}
+            className="h-12 w-12 shrink-0 p-0 active:scale-[0.97]"
+          >
+            <Heart
+              size={20}
+              weight={wishlisted ? "fill" : "regular"}
+              className={wishlisted ? "text-magenta" : undefined}
+              aria-hidden="true"
+            />
+          </Button>
+        </div>
 
         {consultHref && (
           <Button

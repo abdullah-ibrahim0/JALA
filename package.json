@@ -22,6 +22,8 @@
     "reconcile:sql": "node scripts/reconcile-catalog.mjs --sql",
     "reconcile:apply": "node scripts/reconcile-catalog.mjs --apply",
     "test:reconcile-sql": "node scripts/test-reconcile-sql.mjs",
+    "qa": "node scripts/qa-storefront.mjs",
+    "icons": "node scripts/make-icons.mjs",
     "prepare": "simple-git-hooks"
   },
   "simple-git-hooks": {

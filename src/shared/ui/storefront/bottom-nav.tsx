@@ -1,10 +1,11 @@
 "use client";
 
 import {
-  ChatCircleDots,
+  Heart,
   House,
   MagnifyingGlass,
   ShoppingBagOpen,
+  UserCircle,
 } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { useCartCount } from "@/features/cart/store";
@@ -16,20 +17,27 @@ import { cn } from "@/lib/utils";
  * destination here, not a floating bubble (BRIEF §10). Pages must keep
  * pb-[calc(64px+env(safe-area-inset-bottom))] so content never hides behind it.
  */
-export function BottomNav() {
+export function BottomNav({ signedIn = false }: { signedIn?: boolean }) {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const cartCount = useCartCount();
 
+  // Five is the ceiling (Material). Consultation keeps its slot because it is the
+  // owner's differentiator; the wishlist earns one now that it actually persists.
   const items = [
     { href: "/", icon: House, label: t("home") },
     { href: "/search", icon: MagnifyingGlass, label: t("search") },
-    { href: "/consultation", icon: ChatCircleDots, label: t("consultation") },
+    { href: "/wishlist", icon: Heart, label: t("wishlist") },
     {
       href: "/cart",
       icon: ShoppingBagOpen,
       label: t("cart"),
       badge: cartCount,
+    },
+    {
+      href: "/account",
+      icon: UserCircle,
+      label: signedIn ? t("account") : t("signIn"),
     },
   ] as const;
 
@@ -38,7 +46,7 @@ export function BottomNav() {
       aria-label={t("menu")}
       className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] md:hidden"
     >
-      <div className="grid h-16 grid-cols-4">
+      <div className="grid h-16 grid-cols-5">
         {items.map(({ href, icon: Icon, label, ...rest }) => {
           const active =
             href === "/" ? pathname === "/" : pathname.startsWith(href);

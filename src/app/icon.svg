@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="JALA">
+  <!--
+    JALA app mark. The wordmark (shared/ui/storefront/wordmark.tsx) is magenta letters
+    with a dress-pink petal dotting the last letter; at 16px a four-letter wordmark is
+    mud, so the mark keeps the two things that identify it — the J and the petal — on
+    the brand's action colour.
+    Palette: magenta #C81169, dress pink #F2ABCE (globals.css, v4.1).
+  -->
+  <rect width="512" height="512" rx="116" fill="#C81169"/>
+  <path
+    d="M336 152 V300 A76 76 0 0 1 184 300"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="86"
+    stroke-linecap="round"
+  />
+  <circle cx="398" cy="132" r="44" fill="#F2ABCE"/>
+</svg>

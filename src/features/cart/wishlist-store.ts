@@ -7,6 +7,9 @@ interface WishlistState {
   productIds: string[];
   toggle: (productId: string) => void;
   has: (productId: string) => boolean;
+  /** Used by the account sync after merging guest and server lists. */
+  replaceAll: (productIds: string[]) => void;
+  clear: () => void;
 }
 
 export const useWishlistStore = create<WishlistState>()(
@@ -20,6 +23,8 @@ export const useWishlistStore = create<WishlistState>()(
             : [...state.productIds, productId],
         })),
       has: (productId) => get().productIds.includes(productId),
+      replaceAll: (productIds) => set({ productIds: [...new Set(productIds)] }),
+      clear: () => set({ productIds: [] }),
     }),
     {
       name: "jala-wishlist",

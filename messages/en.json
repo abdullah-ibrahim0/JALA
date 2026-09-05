@@ -33,7 +33,8 @@
     "language": "العربية",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "allOf": "All {category}"
+    "allOf": "All {category}",
+    "signIn": "Sign in"
   },
   "announcement": {
     "freeShipping": "Free shipping on orders over {amount}",
@@ -314,7 +315,9 @@
     "empty": "Nothing saved yet",
     "emptyHint": "Tap the heart on any product to keep it here for later.",
     "emptyCta": "Browse products",
-    "count": "{count, plural, one {# saved item} two {# saved items} few {# saved items} many {# saved items} other {# saved items}}"
+    "count": "{count, plural, one {# saved item} two {# saved items} few {# saved items} many {# saved items} other {# saved items}}",
+    "addToCart": "Add to cart",
+    "remove": "Remove {name} from your wishlist"
   },
   "admin": {
     "title": "JALA Admin",
@@ -721,5 +724,49 @@
       "announcementHint": "Short. Empty hides the bar.",
       "saved": "Settings saved"
     }
+  },
+  "account": {
+    "title": "Your account",
+    "subtitle": "Your details, your orders, and everything you've saved.",
+    "signedOutTitle": "Sign in to JALA",
+    "signedOutSubtitle": "Keep your basket and your saved products on every device you use.",
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "fullName": "Your name",
+    "email": "Email",
+    "password": "Password",
+    "phone": "Mobile number",
+    "passwordHint": "At least 8 characters.",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "submitting": "Just a moment…",
+    "noAccount": "New here?",
+    "haveAccount": "Already have an account?",
+    "signOut": "Sign out",
+    "greeting": "Hi {name}",
+    "friend": "there",
+    "saved": "Saved",
+    "ordersTitle": "Your orders",
+    "noOrders": "No orders yet.",
+    "startShopping": "Start shopping",
+    "itemCount": "{count, plural, =0 {No items} one {# item} other {# items}}",
+    "confirmTitle": "Check your inbox",
+    "confirmBody": "We sent a confirmation link to {email}. Open it and you're in.",
+    "whyTitle": "Why sign in?",
+    "guestNote": "You don't have to. Browsing, your basket and checkout all work without an account.",
+    "why": {
+      "cart": "Your basket follows you from your phone to your laptop.",
+      "wishlist": "Saved products stay saved, even if you clear your browser.",
+      "orders": "Every order in one place, with its status."
+    },
+    "error": {
+      "invalid_email": "That email doesn't look right.",
+      "weak_password": "Passwords need at least 8 characters.",
+      "invalid_credentials": "That email and password don't match.",
+      "email_taken": "There's already an account with that email — sign in instead.",
+      "rate_limited": "Too many tries. Wait a minute and try again.",
+      "unknown": "Something went wrong. Nothing was saved — try again."
+    },
+    "linkExpired": "That link has expired or was already used. Sign in below, or create your account again."
   }
 }

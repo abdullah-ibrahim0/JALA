@@ -1,5 +1,7 @@
 import { cookies } from "next/headers";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getCustomerSession } from "@/features/account/api/session";
+import { AccountSync } from "@/features/account/components/account-sync";
 import { getCategories } from "@/features/catalog/api/catalog";
 import {
   buildCategoryTree,
@@ -30,9 +32,10 @@ export default async function StoreLayout({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations();
-  const [settings, categories] = await Promise.all([
+  const [settings, categories, session] = await Promise.all([
     loadSettings(),
     getCategories().catch(() => []),
+    getCustomerSession().catch(() => null),
   ]);
 
   const message =
@@ -71,7 +74,11 @@ export default async function StoreLayout({
   return (
     <div className="flex min-h-dvh flex-col pb-[calc(64px+env(safe-area-inset-bottom))] md:pb-0">
       {announcement && <AnnouncementBar message={announcement} />}
-      <Header navItems={navItems} categories={categoryTree} />
+      <Header
+        navItems={navItems}
+        categories={categoryTree}
+        signedIn={session !== null}
+      />
       <main className="flex-1">{children}</main>
       <Footer
         whatsappHref={
@@ -81,7 +88,10 @@ export default async function StoreLayout({
           settings.whatsappNumber ? formatPhone(settings.whatsappNumber) : null
         }
       />
-      <BottomNav />
+      <BottomNav signedIn={session !== null} />
+      {/* Mirrors the cart and wishlist to the database while signed in; renders
+          nothing, and does nothing at all for guests. */}
+      <AccountSync userId={session?.userId ?? null} />
       <FloatingConsultation
         whatsappHref={
           settings.whatsappNumber ? whatsappLink(settings.whatsappNumber) : null

@@ -105,7 +105,10 @@ export function ProductCard({ data }: { data: ProductCardData }) {
           }
           aria-pressed={wishlisted}
           onClick={() => toggleWishlist(product.id)}
-          className="absolute end-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-card/90 text-foreground shadow-sm transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-ring"
+          // z-10 is load-bearing: the title link below stretches an ::after over the
+          // whole card, and without a stacking context above it every tap on the
+          // heart landed on the link and opened the product instead.
+          className="absolute end-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-card/90 text-foreground shadow-sm transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-ring"
         >
           <Heart
             size={18}

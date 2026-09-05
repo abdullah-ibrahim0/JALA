@@ -20,6 +20,9 @@ const cardRow = z.object({
   }),
   variants: z.array(
     z.object({
+      id: z.string(),
+      label_en: z.string(),
+      label_ar: z.string().nullable(),
       price_egp: z.number(),
       stock_qty: z.number(),
       is_default: z.boolean(),
@@ -39,6 +42,10 @@ export interface WishlistCard {
   priceEgp: number;
   inStock: boolean;
   imagePath: string | null;
+  /** Default sellable variant, so the wishlist can add straight to the cart. */
+  variantId: string | null;
+  variantLabelEn: string | null;
+  variantLabelAr: string | null;
 }
 
 export async function getWishlistCards(ids: string[]): Promise<WishlistCard[]> {
@@ -47,7 +54,7 @@ export async function getWishlistCards(ids: string[]): Promise<WishlistCard[]> {
   const { data, error } = await supabase
     .from("products")
     .select(
-      "id, slug, name_en, name_ar, brand:brands (slug, name_en, name_ar), variants:product_variants (price_egp, stock_qty, is_default, active), images:product_images (path, sort_order)",
+      "id, slug, name_en, name_ar, brand:brands (slug, name_en, name_ar), variants:product_variants (id, label_en, label_ar, price_egp, stock_qty, is_default, active), images:product_images (path, sort_order)",
     )
     .in("id", ids)
     .eq("active", true);
@@ -58,6 +65,10 @@ export async function getWishlistCards(ids: string[]): Promise<WishlistCard[]> {
     .map((row) => {
       const variants = row.variants.filter((v) => v.active);
       const primary = variants.find((v) => v.is_default) ?? variants[0] ?? null;
+      const sellable =
+        variants.find((v) => v.is_default && v.stock_qty > 0) ??
+        variants.find((v) => v.stock_qty > 0) ??
+        null;
       const image = [...row.images].sort(
         (a, b) => a.sort_order - b.sort_order,
       )[0];
@@ -72,6 +83,10 @@ export async function getWishlistCards(ids: string[]): Promise<WishlistCard[]> {
         priceEgp: primary?.price_egp ?? 0,
         inStock: variants.some((v) => v.stock_qty > 0),
         imagePath: image?.path ?? null,
+        // Prefer a variant that can actually be bought over the flagged default.
+        variantId: sellable?.id ?? null,
+        variantLabelEn: sellable?.label_en ?? null,
+        variantLabelAr: sellable?.label_ar ?? null,
       };
     });
 }
