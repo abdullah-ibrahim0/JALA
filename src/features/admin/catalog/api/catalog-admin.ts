@@ -34,8 +34,11 @@ const productListRow = z.object({
   featured: z.boolean(),
   best_seller: z.boolean(),
   updated_at: z.string(),
-  brand: z.object({ name_en: z.string() }),
-  category: z.object({ name_en: z.string() }),
+  // Nullable: a brand or category row can be invisible to the reader while the
+  // product is still listed. Requiring these threw during the RSC render and 500'd
+  // the whole products page (React #441) the moment one brand was deactivated.
+  brand: z.object({ name_en: z.string() }).nullable(),
+  category: z.object({ name_en: z.string() }).nullable(),
   variants: z.array(
     z.object({
       price_egp: z.number(),
@@ -73,8 +76,8 @@ export async function listAdminProducts(
         slug: r.slug,
         nameEn: r.name_en,
         nameAr: r.name_ar,
-        brandName: r.brand.name_en,
-        categoryName: r.category.name_en,
+        brandName: r.brand?.name_en ?? "—",
+        categoryName: r.category?.name_en ?? "—",
         active: r.active,
         featured: r.featured,
         bestSeller: r.best_seller,
@@ -446,7 +449,7 @@ const bulkRow = z.object({
   product: z.object({
     id: z.string(),
     name_en: z.string(),
-    brand: z.object({ name_en: z.string() }),
+    brand: z.object({ name_en: z.string() }).nullable(),
   }),
 });
 
@@ -468,7 +471,7 @@ export async function listVariantsForBulk(
       variantId: v.id,
       productId: v.product.id,
       productNameEn: v.product.name_en,
-      brandName: v.product.brand.name_en,
+      brandName: v.product.brand?.name_en ?? "—",
       labelEn: v.label_en,
       priceEgp: v.price_egp,
       compareAtPriceEgp: v.compare_at_price_egp,

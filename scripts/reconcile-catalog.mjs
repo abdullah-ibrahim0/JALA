@@ -214,10 +214,18 @@ function buildSql(report, deactivateBucket) {
 
   if (deactivateBucket) {
     out.push("-- 6. retire the catch-all bucket so it can never render as a brand");
-    out.push("--    (the storefront also guards this in src/features/catalog/house-brand.ts)");
-    out.push(
-      `update public.brands set active = false where slug = ${lit(BUCKET_SLUG)};`,
-    );
+    out.push("--    Guarded on the bucket being EMPTY. RLS `public_read_active` hides an");
+    out.push("--    inactive brand, and PostgREST then returns null for that product's");
+    out.push("--    brand embed — which used to fail the parse for a whole page of");
+    out.push("--    results. The storefront hides this bucket by slug anyway");
+    out.push("--    (src/features/catalog/house-brand.ts), so deactivating it buys");
+    out.push("--    nothing and costs every product still pointing at it.");
+    out.push(`update public.brands set active = false`);
+    out.push(` where slug = ${lit(BUCKET_SLUG)}`);
+    out.push("   and not exists (");
+    out.push("     select 1 from public.products p");
+    out.push(`      where p.brand_id = (select id from public.brands where slug = ${lit(BUCKET_SLUG)})`);
+    out.push("   );");
     out.push("");
   }
 
@@ -325,10 +333,14 @@ async function main() {
     .filter((p) => !catalogSlugs.has(p.slug))
     .map((p) => p.slug);
 
-  // 3. The bucket must never render as a brand; deactivating it drops it from
-  //    /brands, the homepage strip and the shop's brand facet.
+  // 3. The bucket should not render as a brand — but it is only safe to deactivate
+  //    once nothing points at it. An inactive brand is invisible under
+  //    `public_read_active`, so every product still on it gets a null brand embed.
+  //    The storefront hides the bucket by slug regardless (house-brand.ts).
   const bucket = brandBySlug.get(BUCKET_SLUG);
-  const bucketNeedsDeactivating = Boolean(bucket?.active);
+  const bucketId = bucket?.id;
+  const bucketStillUsed = dbProducts.some((p) => p.brand_id === bucketId);
+  const bucketNeedsDeactivating = Boolean(bucket?.active) && !bucketStillUsed;
 
   const summary = [
     ["brands to create", report.missingBrands.length],

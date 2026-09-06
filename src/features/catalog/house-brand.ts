@@ -12,7 +12,16 @@
  *
  * Pure and dependency-free so both server components and client components can use it.
  */
-const UNBRANDED_BRAND_SLUGS = new Set(["others"]);
+/**
+ * The slug every "this product has no usable brand" fallback uses. Data layers
+ * substitute it when the `brands` embed comes back null — a brand row can be
+ * invisible to the reader (RLS `public_read_active`) while the product is still
+ * public, and one null embed used to fail the whole array parse and empty an entire
+ * category page.
+ */
+export const UNBRANDED_SLUG = "others";
+
+const UNBRANDED_BRAND_SLUGS = new Set([UNBRANDED_SLUG]);
 
 /** true when this brand is a bucket, not a brand customers should see. */
 export function isUnbrandedBrand(slug: string): boolean {

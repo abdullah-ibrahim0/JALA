@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { shippedProductImages } from "./api/images";
+import { UNBRANDED_SLUG } from "./house-brand";
 import type { Product } from "./types";
 
 /** Filter state for the shop browser — serializable to/from the URL. */
@@ -111,12 +112,16 @@ const browseRow = z.object({
     best_seller: z.boolean(),
     featured: z.boolean(),
     created_at: z.string(),
-    brand: z.object({
-      id: z.string(),
-      slug: z.string(),
-      name_en: z.string(),
-      name_ar: z.string().nullable(),
-    }),
+    // Nullable for the same reason as api/catalog.ts: an invisible brand row must
+    // not fail the parse for the whole page of results.
+    brand: z
+      .object({
+        id: z.string(),
+        slug: z.string(),
+        name_en: z.string(),
+        name_ar: z.string().nullable(),
+      })
+      .nullable(),
     variants: z.array(browseVariant),
     images: z.array(
       z.object({
@@ -158,10 +163,10 @@ export function parseBrowseRows(data: unknown): BrowsePage {
     featured: r.featured,
     createdAt: r.created_at,
     brand: {
-      id: r.brand.id,
-      slug: r.brand.slug,
-      nameEn: r.brand.name_en,
-      nameAr: r.brand.name_ar,
+      id: r.brand?.id ?? "",
+      slug: r.brand?.slug ?? UNBRANDED_SLUG,
+      nameEn: r.brand?.name_en ?? "",
+      nameAr: r.brand?.name_ar ?? null,
     },
     variants: r.variants.map((v) => ({
       id: v.id,

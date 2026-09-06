@@ -3,7 +3,7 @@ import { createClient } from "@/shared/lib/supabase/server";
 import { UNDEFINED_COLUMN } from "@/shared/lib/postgres-errors";
 
 export { toCardData } from "../card-data";
-import { isUnbrandedBrand } from "../house-brand";
+import { isUnbrandedBrand, UNBRANDED_SLUG } from "../house-brand";
 import { shippedProductImages } from "./images";
 import type {
   Brand,
@@ -59,12 +59,17 @@ const productRow = z.object({
   best_seller: z.boolean(),
   featured: z.boolean(),
   created_at: z.string(),
-  brand: z.object({
-    id: z.string(),
-    slug: z.string(),
-    name_en: z.string(),
-    name_ar: z.string().nullable(),
-  }),
+  // Nullable: PostgREST returns null for a to-one embed whose row the reader can't
+  // see. Requiring it here meant one such product failed `z.array(...).parse()` and
+  // emptied the entire listing it appeared in.
+  brand: z
+    .object({
+      id: z.string(),
+      slug: z.string(),
+      name_en: z.string(),
+      name_ar: z.string().nullable(),
+    })
+    .nullable(),
   variants: z.array(variantRow),
   images: z.array(imageRow),
 });
@@ -136,10 +141,12 @@ function mapProduct(row: ProductRow): Product {
     featured: row.featured,
     createdAt: row.created_at,
     brand: {
-      id: row.brand.id,
-      slug: row.brand.slug,
-      nameEn: row.brand.name_en,
-      nameAr: row.brand.name_ar,
+      id: row.brand?.id ?? "",
+      // The sentinel makes isUnbrandedBrand() true, so the card, PDP and cart all
+      // render no brand line rather than an empty one.
+      slug: row.brand?.slug ?? UNBRANDED_SLUG,
+      nameEn: row.brand?.name_en ?? "",
+      nameAr: row.brand?.name_ar ?? null,
     },
     variants,
     images: [...shipped, ...uploaded],

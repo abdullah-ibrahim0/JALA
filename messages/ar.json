@@ -18,7 +18,9 @@
     "bestSeller": "الأكثر مبيعًا",
     "sale": "خصم",
     "from": "يبدأ من {price}",
-    "illustrative": "صورة توضيحية"
+    "illustrative": "صورة توضيحية",
+    "save": "حفظ",
+    "saving": "جارٍ الحفظ…"
   },
   "nav": {
     "home": "الرئيسية",

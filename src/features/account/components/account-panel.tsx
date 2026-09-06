@@ -105,7 +105,7 @@ export function AccountPanel({ session }: { session: CustomerSession }) {
         </div>
         <div className="sm:col-span-2">
           <Button type="submit" disabled={pending} className="h-11">
-            {pending ? tCommon("loading") : tCommon("save")}
+            {pending ? tCommon("saving") : tCommon("save")}
           </Button>
         </div>
       </form>

@@ -18,7 +18,9 @@
     "bestSeller": "Best seller",
     "sale": "Sale",
     "from": "From {price}",
-    "illustrative": "Illustrative"
+    "illustrative": "Illustrative",
+    "save": "Save",
+    "saving": "Saving…"
   },
   "nav": {
     "home": "Home",
