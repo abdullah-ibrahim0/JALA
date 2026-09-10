@@ -217,7 +217,23 @@ const CONCERN_KEYS = [
   "oiliness",
 ] as const;
 
-/** Shop-by-concern tiles — the section that separates a cosmetics store from a generic shop. */
+/**
+ * Shop-by-concern tiles — the section that separates a cosmetics store from a generic shop.
+ *
+ * A round portrait rather than the square photo tile the departments use, so the two
+ * photo sections above and below each other stay visually distinct. Round also crops
+ * kindly: these are faces, and a circle keeps the eye on the face rather than on
+ * whatever the frame's corners caught.
+ *
+ * Art direction is deliberate and worth keeping: every photo shows CARE or OUTCOME —
+ * clear skin, a cotton pad, a calm face — never the concern itself. Stock libraries
+ * are full of acne close-ups and frowning wrinkle shots; putting one on a shop tile
+ * tells a customer her skin is a problem, and edges toward the medical framing
+ * BRIEF §9 rules out. Provenance for all six is in lifestyle-images.json.
+ *
+ * The icon stays as the fallback, so a missing photo degrades to the old design
+ * instead of a hole.
+ */
 export async function ConcernTiles() {
   const t = await getTranslations("concerns");
   return (
@@ -229,16 +245,31 @@ export async function ConcernTiles() {
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {CONCERN_KEYS.map((key) => {
             const ConcernIcon = CONCERN_ICONS[key] ?? Sparkle;
+            const photo = lifestyleImage(`concern-${key}`);
             return (
               <Link
                 key={key}
                 href={`/concern/${key}`}
-                className="group flex flex-col items-center gap-3 rounded-xl border border-blush bg-card px-4 py-6 text-center font-medium transition-all hover:-translate-y-0.5 hover:border-magenta hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring"
+                className="group flex flex-col items-center gap-3 rounded-2xl border border-blush bg-card px-3 py-5 text-center font-medium transition-all hover:-translate-y-0.5 hover:border-magenta hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring"
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-surface-blush text-magenta transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                  <ConcernIcon size={26} weight="duotone" aria-hidden="true" />
+                {photo?.squarePath ? (
+                  <span className="relative block aspect-square w-20 overflow-hidden rounded-full ring-1 ring-blush transition-[box-shadow,transform] duration-300 group-hover:ring-2 group-hover:ring-magenta sm:w-24">
+                    <Image
+                      src={photo.squarePath}
+                      alt=""
+                      fill
+                      sizes="(max-width: 640px) 96px, 112px"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
+                    />
+                  </span>
+                ) : (
+                  <span className="flex size-20 items-center justify-center rounded-full bg-surface-blush text-magenta transition-colors group-hover:bg-primary group-hover:text-primary-foreground sm:size-24">
+                    <ConcernIcon size={30} weight="duotone" aria-hidden="true" />
+                  </span>
+                )}
+                <span className="text-sm leading-snug group-hover:text-magenta sm:text-base">
+                  {t(key)}
                 </span>
-                <span className="group-hover:text-magenta">{t(key)}</span>
               </Link>
             );
           })}

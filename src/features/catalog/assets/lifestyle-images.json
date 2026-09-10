@@ -337,5 +337,71 @@
     "license": "Pexels License",
     "alt_en": "Hand holding a jade facial-roller skincare tool over white fabric",
     "status": "ok"
+  },
+  "concern-acne": {
+    "path": "/lifestyle/concern-acne.webp",
+    "squarePath": "/lifestyle/concern-acne-sq.webp",
+    "photographer": "Anna Nekrashevich",
+    "sourcePage": "https://www.pexels.com/photo/6475980/",
+    "sourceUrl": "https://images.pexels.com/photos/6475980/pexels-photo-6475980.jpeg",
+    "license": "Pexels License",
+    "retrievedAt": "2026-09-10",
+    "alt_en": "Smiling woman applying a treatment serum to a breakout on her cheek",
+    "status": "ok"
+  },
+  "concern-pigmentation": {
+    "path": "/lifestyle/concern-pigmentation.webp",
+    "squarePath": "/lifestyle/concern-pigmentation-sq.webp",
+    "photographer": "Chermitove",
+    "sourcePage": "https://www.pexels.com/photo/3064717/",
+    "sourceUrl": "https://images.pexels.com/photos/3064717/pexels-photo-3064717.jpeg",
+    "license": "Pexels License",
+    "retrievedAt": "2026-09-10",
+    "alt_en": "Close-up of freckled, sun-spotted skin around a closed eye",
+    "status": "ok"
+  },
+  "concern-dryness": {
+    "path": "/lifestyle/concern-dryness.webp",
+    "squarePath": "/lifestyle/concern-dryness-sq.webp",
+    "photographer": "Ana Frontzek",
+    "sourcePage": "https://www.pexels.com/photo/28117004/",
+    "sourceUrl": "https://images.pexels.com/photos/28117004/pexels-photo-28117004.jpeg",
+    "license": "Pexels License",
+    "retrievedAt": "2026-09-10",
+    "alt_en": "A thick swatch of rich moisturising cream on bare skin",
+    "status": "ok"
+  },
+  "concern-aging": {
+    "path": "/lifestyle/concern-aging.webp",
+    "squarePath": "/lifestyle/concern-aging-sq.webp",
+    "photographer": "Shvets Production",
+    "sourcePage": "https://www.pexels.com/photo/9774708/",
+    "sourceUrl": "https://images.pexels.com/photos/9774708/pexels-photo-9774708.jpeg",
+    "license": "Pexels License",
+    "retrievedAt": "2026-09-10",
+    "alt_en": "Woman placing a gold hydrogel patch under her eye",
+    "status": "ok"
+  },
+  "concern-sensitivity": {
+    "path": "/lifestyle/concern-sensitivity.webp",
+    "squarePath": "/lifestyle/concern-sensitivity-sq.webp",
+    "photographer": "Rocketmann Productions",
+    "sourcePage": "https://www.pexels.com/photo/9507228/",
+    "sourceUrl": "https://images.pexels.com/photos/9507228/pexels-photo-9507228.jpeg",
+    "license": "Pexels License",
+    "retrievedAt": "2026-09-10",
+    "alt_en": "Calm face with eyes closed beside a soothing green leaf",
+    "status": "ok"
+  },
+  "concern-oiliness": {
+    "path": "/lifestyle/concern-oiliness.webp",
+    "squarePath": "/lifestyle/concern-oiliness-sq.webp",
+    "photographer": "Sora Shimazaki",
+    "sourcePage": "https://www.pexels.com/photo/5938273/",
+    "sourceUrl": "https://images.pexels.com/photos/5938273/pexels-photo-5938273.jpeg",
+    "license": "Pexels License",
+    "retrievedAt": "2026-09-10",
+    "alt_en": "Woman in a towel turban blotting her forehead",
+    "status": "ok"
   }
 }
