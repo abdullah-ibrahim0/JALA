@@ -3,6 +3,7 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import type { CartItem } from "./types";
+import { MAX_QTY_PER_LINE } from "./merge";
 
 /**
  * Guest-first cart (BRIEF §7.1): localStorage-backed, zero auth. Survives private-mode
@@ -32,7 +33,6 @@ function safeStorage(): Storage {
   }
 }
 
-const MAX_QTY_PER_LINE = 20;
 
 interface CartState {
   items: CartItem[];

@@ -67,3 +67,11 @@ describe("mergeCarts (BRIEF §7.1 — union, sum, no loss, no dupes)", () => {
     expect(mergeCarts([], [])).toEqual([]);
   });
 });
+
+describe("mergeCarts repeat sync", () => {
+  it("does not double lines on later syncs, and caps inflated quantities", () => {
+    const line = { variantId: "v", productSlug: "p", nameEn: "P", nameAr: null, brandName: "B", variantLabelEn: "", variantLabelAr: null, imagePath: null, unitPriceEgp: 1 };
+    expect(mergeCarts([{ ...line, quantity: 3 }], [{ ...line, quantity: 3 }], "max")[0].quantity).toBe(3);
+    expect(mergeCarts([{ ...line, quantity: 67802764 }], [], "max")[0].quantity).toBe(20);
+  });
+});

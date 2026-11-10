@@ -1,5 +1,6 @@
 "use client";
 
+import { forgetCartSync } from "./account-sync";
 import { SignOut } from "@phosphor-icons/react";
 import { useRouter } from "next/navigation";
 import { useId, useState, useTransition } from "react";
@@ -65,6 +66,7 @@ export function AccountPanel({ session }: { session: CustomerSession }) {
               // The cart and wishlist are safely on the server under this account.
               // Leaving them in localStorage would hand the next person on a shared
               // phone the previous shopper's basket.
+              forgetCartSync();
               useCartStore.getState().clear();
               useWishlistStore.getState().clear();
               router.refresh();

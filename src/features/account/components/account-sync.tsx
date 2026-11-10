@@ -12,6 +12,18 @@ import {
   writeServerWishlist,
 } from "../api/sync-client";
 
+const SYNCED_KEY = "jala-cart-synced-user";
+function readSyncedUser(): string | null {
+  try { return localStorage.getItem(SYNCED_KEY); } catch { return null; }
+}
+function writeSyncedUser(id: string): void {
+  try { localStorage.setItem(SYNCED_KEY, id); } catch {}
+}
+/** Called on sign-out so the next login sums the guest basket in again. */
+export function forgetCartSync(): void {
+  try { localStorage.removeItem(SYNCED_KEY); } catch {}
+}
+
 /** How long to coalesce rapid changes before writing to the database. */
 const WRITE_DEBOUNCE_MS = 800;
 
@@ -54,7 +66,14 @@ export function AccountSync({ userId }: { userId: string | null }) {
         ]);
         if (cancelled) return;
 
-        const cart = mergeCarts(useCartStore.getState().items, serverCart);
+        // Sum only on the first sync of this login on this device; afterwards local
+        // already mirrors the server and summing would double every line.
+        const firstSync = readSyncedUser() !== userId;
+        const cart = mergeCarts(
+          useCartStore.getState().items,
+          serverCart,
+          firstSync ? "sum" : "max",
+        );
         const wishlist = mergeWishlists(
           useWishlistStore.getState().productIds,
           serverWishlist,
@@ -68,6 +87,7 @@ export function AccountSync({ userId }: { userId: string | null }) {
           writeServerWishlist(wishlist),
         ]);
         if (cancelled) return;
+        writeSyncedUser(userId);
 
         // Only now is it safe to mirror local changes upward. Separate timers so a
         // cart edit can't cancel a pending wishlist write.
